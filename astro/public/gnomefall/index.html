@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gnomefall</title>
+<meta name="claude:search" content="Gnomefall is a 3D browser game: a deckbuilder and physics tower defence. Each wave the player draws a hand of cards, spends energy on towers, traps and spells, then knocks marching gnomes off a floating stone road. Runs have five levels with bosses, card keywords, gnome types with weaknesses, trinkets, a workshop, and a daily road with its own special rule.">
+<meta name="description" content="Deckbuilder with physics. Draw a hand each wave and knock the gnomes off the road.">
+<link rel="canonical" href="https://flwe.nl/gnomefall/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gnomefall">
+<meta property="og:description" content="Deckbuilder with physics. Draw a hand each wave and knock the gnomes off the road.">
+<meta property="og:url" content="https://flwe.nl/gnomefall/">
+<meta property="og:image" content="https://flwe.nl/gnomefall/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0f4f5c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 27Q10 18 14 4q2-3 5 1 2 13 9 22-12 5-24 0z' fill='%23d8232a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Grenze+Gotisch:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="pops" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <header>
+    <dl><div><dt>Level</dt><dd id="hLevel"></dd></div><div><dt>Wave</dt><dd id="hWave"></dd></div><div><dt>Lives</dt><dd id="hLives"></dd></div><div><dt>Gold</dt><dd id="hGold"></dd></div><div><dt>Score</dt><dd id="hScore">0</dd></div><div id="hTargetBox" hidden><dt>Target</dt><dd id="hTarget">0</dd></div></dl>
+    <nav><button id="bSpeed" aria-label="Game speed">1×</button><button id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></nav>
+  </header>
+  <aside id="foes"></aside>
+  <div id="chain" hidden><b id="chainN">0</b><span>Chain</span></div>
+  <div id="boss" hidden><span id="bossN"></span><b id="bossW">0%</b><i><u id="bossBar"></u></i></div>
+  <div id="banner" hidden></div>
+  <div id="tip" hidden></div>
+  <div id="info" hidden></div>
+  <footer>
+    <div id="left"><div id="energy"><b id="eNum">0</b><span>Energy</span></div><button id="bDraw" class="pile"><b id="nDraw">0</b><span>Draw</span></button></div>
+    <div id="hand"></div>
+    <div id="right"><button id="bStart" class="go" hidden>Start wave</button><button id="bDisc" class="pile"><b id="nDisc">0</b><span>Discard</span></button></div>
+  </footer>
+</div>
+
+<section id="title" class="screen">
+  <h1><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27Q10 18 14 4q2-3 5 1 2 13 10 22-13 5-26 0z" fill="#d8232a"/><path d="M3 27q13 5 26 0l.8 1.6Q16 34 2.200 28.600z" fill="#a5161d"/></svg>Gnomefall</h1>
+  <p id="status">Loading</p>
+  <div id="menu" hidden>
+    <button id="bBeat" class="go" hidden></button>
+    <button id="bCont" class="go" hidden></button>
+    <button id="bRandom" class="go">New run</button>
+    <div id="dbox"><button id="bDaily">Daily</button><p id="daily"></p></div>
+    <dl id="bests"></dl>
+  </div>
+</section>
+
+<section id="choice" class="screen veil" hidden>
+  <dl id="cFacts"></dl>
+  <h2 id="cTitle"></h2><p id="cNote" hidden></p>
+  <div id="cItems"></div>
+  <div class="row" id="cRow"></div>
+</section>
+
+<section id="deck" class="screen veil" hidden><h2 id="dTitle"></h2><dl id="dFacts"></dl><div id="deckList"></div><div class="row"><button id="bBack">Back</button></div></section>
+
+<section id="pause" class="screen veil" hidden>
+  <h2>Paused</h2>
+  <div class="col"><button id="bResume" class="go">Resume</button><button id="bSound">Sound on</button><button id="bGfx">Graphics: auto</button><button id="bMain">Save and exit</button><button id="bQuit">End run</button></div>
+</section>
+
+<section id="over" class="screen veil" hidden>
+  <div id="result">
+    <figure><canvas id="clip" width="480" height="270"></canvas><figcaption>Best moment</figcaption></figure>
+    <div><h2 id="oTitle">Wave 1</h2><p id="oScore">0</p><div id="oSquares"></div><dl id="oStats"></dl></div>
+  </div>
+  <div class="row"><button id="bAgain" class="go">Play again</button><button id="bCopy">Copy result</button><button id="bClip" hidden>Save clip</button><button id="bMenu">Menu</button></div>
+</section>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
