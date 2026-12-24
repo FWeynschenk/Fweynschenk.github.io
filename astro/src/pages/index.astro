@@ -1,36 +1,52 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import ProjectGroup from "../components/ProjectGroup.astro";
 
 const sections = [
   {
     title: "Games",
     projects: [
       {
-        title: "Fusebox",
-        href: "/fusebox/",
-        description: "3D cyberpunk bomb arena for 1 to 8 players. Play online, on one screen or against bots. Includes nine maps, five modes and a 20-level campaign. \n GitHub.",
-        descriptionLinks: {
-          "GitHub": "https://github.com/FWeynschenk/fusebox"
-        },
-        icon: "💣"
-      },
-      {
-        title: "Brasswind",
-        href: "/brasswind/",
-        description: "3D steampunk airship battles between two teams. Fly solo against bots or online, alone or with a pilot and gunner on one ship. Includes a tutorial. \n GitHub.",
-        descriptionLinks: {
-          "GitHub": "https://github.com/FWeynschenk/brasswind"
-        },
-        icon: "🎈"
-      },
-      {
-        title: "Gnomefall",
-        href: "/gnomefall/",
-        description: "3D physics tower defence with a deck of cards. Draw a hand each wave and knock the gnomes off the road. Includes a daily road with its own rule. \n GitHub.",
-        descriptionLinks: {
-          "GitHub": "https://github.com/FWeynschenk/gnomefall"
-        },
-        icon: "🍄"
+        title: "3D Browser Games",
+        projects: [
+          {
+            title: "Tektonika",
+            href: "/tektonika/",
+            description: "Lane brawler for two teams of up to three, drawn like a constructivist poster. Play online or against bots. Includes eight heroes, three maps and ten missions. Keyboard only. \n GitHub.",
+            descriptionLinks: {
+              "GitHub": "https://github.com/FWeynschenk/tektonika"
+            },
+            icon: "🏗️"
+          },
+          {
+            title: "Fusebox",
+            href: "/fusebox/",
+            description: "3D cyberpunk bomb arena for 1 to 8 players. Play online, on one screen or against bots. Includes nine maps, five modes and a 20-level campaign. \n GitHub.",
+            descriptionLinks: {
+              "GitHub": "https://github.com/FWeynschenk/fusebox"
+            },
+            icon: "💣"
+          },
+          {
+            title: "Brasswind",
+            href: "/brasswind/",
+            description: "3D steampunk airship battles between two teams. Fly solo against bots or online, alone or with a pilot and gunner on one ship. Includes a tutorial. \n GitHub.",
+            descriptionLinks: {
+              "GitHub": "https://github.com/FWeynschenk/brasswind"
+            },
+            icon: "🎈"
+          },
+          {
+            title: "Gnomefall",
+            href: "/gnomefall/",
+            description: "3D physics tower defence with a deck of cards. Draw a hand each wave and knock the gnomes off the road. Includes a daily road with its own rule. \n GitHub.",
+            descriptionLinks: {
+              "GitHub": "https://github.com/FWeynschenk/gnomefall"
+            },
+            icon: "🍄"
+          }
+        ]
       },
       {
         title: "Platedle",
@@ -189,37 +205,7 @@ const sections = [
         <h2 class="text-2xl font-bold text-slate-900 mb-6 border-b pb-2 border-slate-200">{section.title}</h2>
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {section.projects.map((project) => (
-            <div class="group relative block p-6 bg-white rounded-lg border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-300 transition-all duration-200">
-              <div class="flex items-center justify-between mb-4">
-                <span class="text-3xl">{project.icon}</span>
-                <span class="text-slate-300 group-hover:text-blue-500 transition-colors">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
-                  </svg>
-                </span>
-              </div>
-              <h3 class="text-lg font-medium text-slate-900 group-hover:text-blue-600 transition-colors">
-                <a href={project.href} target={project.href.startsWith('http') ? "_blank" : null} rel={project.href.startsWith('http') ? "noopener noreferrer" : null} class="focus:outline-none">
-                  <span class="absolute inset-0" aria-hidden="true"></span>
-                  {project.title}
-                </a>
-              </h3>
-              <p class="mt-2 text-sm text-slate-500 relative z-10 pointer-events-none">
-                {project.descriptionLinks ? (
-                  <>
-                    {project.description.split(new RegExp(`(${Object.keys(project.descriptionLinks).join('|')})`)).map((part) => (
-                       project.descriptionLinks[part] ? (
-                          <a href={project.descriptionLinks[part]} target="_blank" rel="noopener noreferrer" class="text-blue-500 hover:underline pointer-events-auto">{part}</a>
-                       ) : (
-                          part
-                       )
-                    ))}
-                  </>
-                ) : (
-                  project.description
-                )}
-              </p>
-            </div>
+            project.projects ? <ProjectGroup group={project} /> : <ProjectCard project={project} />
           ))}
         </div>
       </section>

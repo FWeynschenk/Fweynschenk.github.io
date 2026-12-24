@@ -1,0 +1,22 @@
+---
+// One card that opens to show several projects. Takes the full row while open.
+import ProjectCard from "./ProjectCard.astro";
+
+const { group } = Astro.props;
+---
+
+<details class="group/set bg-white rounded-lg border border-slate-200 shadow-sm hover:border-blue-300 hover:shadow-md open:shadow-sm open:border-slate-200 open:col-span-full transition-shadow duration-200">
+  <summary class="group/head block h-full group-open/set:h-auto p-6 rounded-lg cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+    <div class="flex items-center justify-between mb-4">
+      <span class="text-3xl">{group.projects.map((p) => p.icon).join(" ")}</span>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-300 group-hover/head:text-blue-500 group-open/set:rotate-180 transition" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+      </svg>
+    </div>
+    <h3 class="text-lg font-medium text-slate-900 group-hover/head:text-blue-600 transition-colors">{group.title}</h3>
+    <p class="mt-2 text-sm text-slate-500">{group.projects.map((p) => p.title).join(", ")}</p>
+  </summary>
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 px-6 pb-6">
+    {group.projects.map((project) => <ProjectCard project={project} />)}
+  </div>
+</details>
