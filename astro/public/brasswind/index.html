@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brasswind</title>
+<meta name="description" content="Steampunk airship battles in the browser. Fly alone or share a ship, solo or online.">
+<link rel="canonical" href="https://flwe.nl/brasswind/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brasswind">
+<meta property="og:description" content="Steampunk airship battles in the browser. Fly alone or share a ship, solo or online.">
+<meta property="og:url" content="https://flwe.nl/brasswind/">
+<meta property="og:image" content="https://flwe.nl/brasswind/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14181d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='11' rx='14' ry='8' fill='%23d9a24e'/%3E%3Cpath d='M8 23h16l-3 6H11z' fill='%236a4326'/%3E%3Cpath d='M10 18l1 5M22 18l-1 5' stroke='%23d9a24e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Federo&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="view"></canvas><canvas id="over"></canvas>
+
+<main id="hud" hidden>
+  <header id="score"><div class="side t0"><i></i><b id="s0">0</b></div><div class="mid"><b id="clock">0:00</b><span id="goal"></span></div><div class="side t1"><b id="s1">0</b><i></i></div></header>
+  <div id="wells"></div>
+  <ol id="feed"></ol>
+  <div id="toast" role="status"></div>
+  <section id="ship" aria-label="Ship"></section>
+  <section id="helm" aria-label="Helm">
+    <dl><div><dt>Speed</dt><dd id="hSpd">0</dd></div><div><dt>Altitude</dt><dd id="hAlt">0</dd></div></dl>
+    <div class="lever"><span>Throttle</span><i id="hThr"></i></div>
+    <div class="lever steam"><span><kbd>Shift</kbd>Boost</span><i id="hSteam"></i></div>
+    <div class="lever spec"><span><kbd>Q</kbd><em id="hSpecN"></em></span><i id="hSpec"></i></div>
+  </section>
+  <section id="guns" aria-label="Guns"></section>
+  <div id="chat"><ul id="log"></ul><form id="say" hidden><input id="sayIn" maxlength="140" autocomplete="off" aria-label="Team chat"></form></div>
+  <section id="coach" aria-label="Tutorial" hidden></section>
+  <div id="unlock" hidden>Click to aim</div>
+  <div id="big" hidden><b id="bigT"></b><span id="bigS"></span></div>
+</main>
+<section id="table" class="panel" hidden></section>
+
+<section id="title" hidden>
+  <div class="left">
+    <h1>Brasswind</h1>
+    <label class="name">Name<input id="name" maxlength="16" autocomplete="off" spellcheck="false"></label>
+    <div class="go"><button id="bQuick" class="main">Quick match</button><button id="bTut">Tutorial</button><button id="bSolo">Solo</button><button id="bHost">Private match</button></div>
+    <form id="join"><input id="code" maxlength="5" placeholder="Code" autocomplete="off" spellcheck="false" aria-label="Match code"><button>Join</button></form>
+    <div id="opts"></div>
+    <div class="foot"><button id="bKeys" class="link">Controls</button><button id="bSet" class="link">Settings</button></div>
+  </div>
+  <div class="right" id="fitTitle"></div>
+</section>
+<div id="status" role="status">Loading</div>
+<div id="modal" hidden><div class="panel" id="sheet" role="dialog" aria-modal="true"></div></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
