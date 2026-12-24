@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fusebox</title>
+<meta name="description" content="Bomb arena game for 1 to 8 players. Online, on one screen, or a 20-level campaign.">
+<link rel="canonical" href="https://flwe.nl/fusebox/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fusebox">
+<meta property="og:description" content="Bomb arena game for 1 to 8 players. Online, on one screen, or a 20-level campaign.">
+<meta property="og:url" content="https://flwe.nl/fusebox/">
+<meta property="og:image" content="https://flwe.nl/fusebox/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0e11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230c0e11'/%3E%3Ccircle cx='15' cy='19' r='9' fill='%23ffb02e'/%3E%3Cpath d='M20 11l4-5 3 2' stroke='%23ff4a26' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wdth,wght@62.5..100,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="tags" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <header id="top"><ol id="left"></ol><div id="mid"><b id="clock"></b><span id="goal"></span></div><ol id="right"></ol></header>
+  <div id="boss" hidden><span id="bossN"></span><i><b id="bossB"></b></i></div>
+  <div id="kits"></div>
+  <ul id="feed"></ul>
+  <button id="bPause" aria-label="Menu">Menu</button>
+</div>
+<div id="banner" role="status" hidden><b id="banA"></b><span id="banB"></span></div>
+<div id="touch" hidden><div id="stick"><i></i></div><button id="tA">Ability</button><button id="tB">Bomb</button></div>
+
+<main id="title" hidden>
+  <h1>Fusebox</h1>
+  <nav id="menu"></nav>
+  <section id="crew" aria-label="Players"></section>
+  <footer><button class="link" data-go="controls">Controls</button><button class="link" data-go="settings">Settings</button></footer>
+</main>
+<div id="modal" hidden><section id="sheet" role="dialog" aria-modal="true"></section></div>
+<div id="status" role="status">Loading</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
