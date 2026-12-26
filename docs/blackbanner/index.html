@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Black Banner</title>
+<meta name="description" content="Command a Qin army, then step into any soldier and fight in first person.">
+<link rel="canonical" href="https://flwe.nl/blackbanner/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Black Banner">
+<meta property="og:description" content="Command a Qin army, then step into any soldier and fight in first person.">
+<meta property="og:url" content="https://flwe.nl/blackbanner/">
+<meta property="og:image" content="https://flwe.nl/blackbanner/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0c0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 3h2v27H8z' fill='%239a7a3c'/%3E%3Cpath d='M10 4h15v19l-4-3-4 3-4-3-3 2z' fill='%23161414'/%3E%3Cpath d='M14 9h7v7h-7z' fill='none' stroke='%23b3261a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&family=Fanwood+Text:ital@0;1&family=Yuji+Boku&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="view" tabindex="0"></canvas>
+<div id="load"><p id="loadT">Raising the banners</p><i><u id="loadB"></u></i></div>
+
+<div id="hud" hidden>
+  <div id="score"><b id="nA"></b><div id="bal"><i id="balA"></i></div><b id="nB"></b><span id="sA"></span><span id="sB"></span></div>
+  <canvas id="map" width="360" height="296" aria-label="Map of the field"></canvas>
+  <div id="feed" aria-live="off"></div>
+  <div id="say" role="status"></div>
+  <div id="cross" hidden><i></i><i></i><i></i><i></i><u></u></div>
+  <div id="dirs" hidden><svg viewBox="-60 -60 120 120"><path d="M-44 -9L-54 0L-44 9"/><path d="M44 -9L54 0L44 9"/><path d="M-9 -44L0 -54L9 -44"/><path d="M-9 44L0 54L9 44"/></svg></div>
+  <div id="hurt"></div>
+  <div id="me" hidden><h2 id="meN"></h2><p id="meT"></p><div class="bar" id="hp"><i></i></div><div class="bar thin" id="st"><i></i></div><p id="meW"></p></div>
+  <div id="cmd"><div id="orders"></div><div id="units"></div></div>
+  <p id="hint"></p>
+  <div id="box" hidden></div>
+</div>
+
+<section id="menu" class="panel" hidden>
+  <header><span class="seal" aria-hidden="true">秦</span><div><h1>Black Banner</h1><p>Command the army of Qin. Then take any man’s place in the line.</p></div></header>
+  <div id="battles" role="radiogroup" aria-label="Battle"></div>
+  <p id="brief"></p>
+  <div class="opts"><label>Difficulty<select id="oLevel"></select></label><label>Army size<select id="oSize"><option value="0.6">Small</option><option value="1">Full</option><option value="1.35">Huge</option></select></label><label>Graphics<select id="oQ"></select></label></div>
+  <footer><button id="go" class="go">Take the field</button><button id="bHow">Controls</button><button id="bCred">Credits</button></footer>
+</section>
+
+<section id="pause" class="panel" hidden>
+  <h2>Paused</h2>
+  <div class="opts"><label>Sound<input id="oVol" type="range" min="0" max="1" step="0.05"></label><label>Mouse speed<input id="oSens" type="range" min="0.3" max="2.5" step="0.1"></label><label>Graphics<select id="oQ2"></select></label><label class="chk"><input id="oInv" type="checkbox"> Invert mouse</label></div>
+  <footer><button id="bRes" class="go">Back to the battle</button><button id="bHow2">Controls</button><button id="bQuit">Leave battle</button></footer>
+</section>
+
+<section id="how" class="panel wide" hidden>
+  <h2>Controls</h2>
+  <div class="cols"><div><h3>As a soldier</h3><dl id="k1"></dl></div><div><h3>From above</h3><dl id="k2"></dl></div><div><h3>Orders, in both views</h3><dl id="k3"></dl></div></div>
+  <footer><button id="bBack" class="go">Close</button></footer>
+</section>
+
+<section id="cred" class="panel wide" hidden><h2>Credits</h2><div id="credT"></div><footer><button id="bBack2" class="go">Close</button></footer></section>
+
+<section id="end" class="panel" hidden><h2 id="endT"></h2><p id="endP"></p><table id="endS"></table><footer><button id="bAgain" class="go">Fight again</button><button id="bMenu">Choose a battle</button></footer></section>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

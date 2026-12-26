@@ -1,0 +1,21 @@
+// Small shader helpers shared by the world, the army and the effects.
+import * as THREE from 'three'
+export const CLOUD = `varying vec3 bbWorld; uniform vec4 uCl; uniform float uTime;
+float ch(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); } float cn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(ch(i),ch(i+vec2(1,0)),f.x),mix(ch(i+vec2(0,1)),ch(i+vec2(1,1)),f.x),f.y); }
+float bbCloud(vec3 w){ vec2 p = w.xz*.0052+uCl.xy; float n = cn(p)*.6+cn(p*2.3)*.28+cn(p*5.1)*.12; return 1.-uCl.z*smoothstep(.46,.66,n); }\n`
+export const shared = { uCl: { value: new THREE.Vector4(0, 0, .5, 0) }, uTime: { value: 0 }, uWind: { value: new THREE.Vector4(.8, .6, 1, 0) }, uEye: { value: new THREE.Vector3() }, uFwd: { value: new THREE.Vector3() }, uSun: { value: new THREE.Vector3() }, uH: { value: null }, uTr: { value: null }, uSp: { value: null } }
+/** Per pixel tangent frame from derivatives, then apply normal n (OpenGL convention). */
+export const TBN = (uv, n) => `{ vec3 dp1 = dFdx(-vViewPosition), dp2 = dFdy(-vViewPosition); vec2 du1 = dFdx(${uv}), du2 = dFdy(${uv}); vec3 p2 = cross(dp2,normal), p1 = cross(normal,dp1); vec3 T = p2*du1.x+p1*du2.x, B = p2*du1.y+p1*du2.y; float iv = max(dot(T,T),dot(B,B)); if(iv > 0.){ iv = inversesqrt(iv); vec3 t = ${n}; normal = normalize(T*iv*t.x - B*iv*t.y + normal*t.z); } }`
+export const HEIGHT = `uniform highp sampler2D uH, uTr, uSp; float hAt(vec2 p){ vec2 q = clamp((p+320.)/1.25, 0., 511.99), f = fract(q); ivec2 i = ivec2(q); float a = texelFetch(uH,i,0).r, b = texelFetch(uH,i+ivec2(1,0),0).r, c = texelFetch(uH,i+ivec2(0,1),0).r, d = texelFetch(uH,i+ivec2(1,1),0).r; return f.x+f.y < 1. ? a+(b-a)*f.x+(c-a)*f.y : d+(c-d)*(1.-f.x)+(b-d)*(1.-f.y); }\n`
+/** Standard material with replaced chunks. r = {vHead, vNormal, vPos, fHead, map, rough, metal, normal, emissive} */
+export function surface(key, uni, r, opt = {}) {
+  const m = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, ...opt }); m.defines = { ...m.defines, BB_CLOUD: '', ...(r.trans ? { BB_TRANS: '' } : {}) }; m.customProgramCacheKey = () => key
+  m.onBeforeCompile = s => { Object.assign(s.uniforms, shared, uni); const V = (a, b) => { if (b) s.vertexShader = s.vertexShader.replace(a, b) }, F = (a, b) => { if (b) s.fragmentShader = s.fragmentShader.replace(a, b) }
+    V('#include <common>', '#include <common>\nvarying vec3 bbWorld;\n' + (r.vHead || '')); V('#include <beginnormal_vertex>', r.vNormal); V('#include <begin_vertex>', (r.vPos || '#include <begin_vertex>') + '\nbbWorld = (modelMatrix*vec4(transformed,1.)).xyz;')
+    F('#include <common>', '#include <common>\n' + CLOUD + (r.trans ? 'vec3 bbTrans;\n' : '') + (r.fHead || '')); F('#include <map_fragment>', r.map); F('#include <roughnessmap_fragment>', r.rough); F('#include <metalnessmap_fragment>', r.metal); F('#include <normal_fragment_maps>', r.normal); F('#include <emissivemap_fragment>', r.emissive) }
+  return m }
+export function depthFor(key, uni, r, opt = {}) { const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide, ...opt }); m.customProgramCacheKey = () => key + 'D'
+  m.onBeforeCompile = s => { Object.assign(s.uniforms, shared, uni); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n#define BB_DEPTH\n' + (r.vHead || '')).replace('#include <begin_vertex>', r.vNormalDepth ? r.vNormalDepth + '\n' + r.vPos : r.vPos || '#include <begin_vertex>'); if (r.dHead) s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + r.dHead).replace('#include <map_fragment>', r.dMap) }
+  return m }
+/** Instanced geometry sharing base attributes. */
+export function instanced(base, specs, cap) { const g = new THREE.InstancedBufferGeometry(); for (const k in base.attributes) g.setAttribute(k, base.attributes[k]); if (base.index) g.setIndex(base.index); const o = { g, cap, n: 0 }; for (const [k, s] of specs) { o[k] = new Float32Array(cap * s); const a = new THREE.InstancedBufferAttribute(o[k], s); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, a); o['$' + k] = a } o.flush = () => { g.instanceCount = o.n; for (const [k, s] of specs) { const a = o['$' + k]; a.clearUpdateRanges(); a.addUpdateRange(0, o.n * s); a.needsUpdate = true } }; return o }
