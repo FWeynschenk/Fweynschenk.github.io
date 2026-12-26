@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Smoosh Pit</title>
-<meta name="claude:search" content="Smoosh Pit is a mobile-first physics merge game. The player drops wobbly jelly monsters into a teal beast's mouth, and two of the same size smoosh into a bigger one, across 60 tuned levels and an endless mode. It has boosters, lives, a season pass, a piggy bank, skins and a shop that runs in test mode with no real payments. Similar to Suika or watermelon drop games, with a free-to-play economy.">
+<meta name="claude:search" content="Smoosh Pit is a mobile-first physics merge game. The player drops wobbly jelly monsters into a teal beast's mouth, and two of the same size smoosh into a bigger one, across 60 levels on a winding map through six worlds, and an endless mode. It has boosters, lives, a season pass, a piggy bank, skins and a shop that runs in test mode with no real payments. Similar to Suika or watermelon drop games, with a free-to-play economy.">
 <meta name="description" content="Drop jelly monsters, smoosh matching pairs, and try not to overfill the beast.">
 <link rel="canonical" href="https://flwe.nl/smooshpit/">
 <meta property="og:type" content="website">
@@ -22,11 +22,13 @@
 <body>
 <canvas id="view" aria-label="Game board"></canvas>
 
+<div id="map" hidden></div>
+
 <main id="home">
   <header class="bar"><button class="pill" id="hLives" aria-label="Lives"></button><button class="pill" id="hCoins" aria-label="Coins, open shop"></button><button class="round" id="hSet" aria-label="Settings"></button></header>
   <h1>Smoosh Pit</h1>
-  <div class="slot"></div>
-  <div id="tiles"></div>
+  <div class="slot"><div id="tiles"></div></div>
+  <button id="mile" hidden></button>
   <button class="go big" id="play"></button>
   <nav><button id="nShop"></button><button id="nEndless"></button><button id="nSkins"></button></nav>
 </main>

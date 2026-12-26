@@ -1,8 +1,9 @@
+import { PHYS } from './worlds.js';
 // Circle physics (position-based, substepped). No DOM: the tuning bot runs this same file.
 export const W = 360, H = 520, LINE = 104, SPAWN = 50, CORNER = 70;
 export const R = [15, 20, 26, 33, 41, 50, 60, 71, 83, 96];
 export const TOP = R.length - 1;
-const G = 1500, SUB = 6, VMAX = 1100;
+const SUB = 6, VMAX = 1100;
 
 export function rng(seed) {
   let a = seed >>> 0;
@@ -15,7 +16,8 @@ export function rng(seed) {
 }
 
 export class Sim {
-  constructor() {
+  constructor(phys = {}) {
+    this.phys = { ...PHYS, ...phys };
     this.bodies = [];
     this.pegs = [];      // {x, y, r, bounce, sway, x0}
     this.events = [];
@@ -44,15 +46,15 @@ export class Sim {
   }
 
   sub(h) {
-    this.t += h;
-    const B = this.bodies, hits = [];
+    this.t += h; this.h = h;
+    const B = this.bodies, hits = [], { g: G, drag, grip } = this.phys, slow = 1 - drag * h;
     let gx = 0, gy = G;
     if (this.shake > 0) { gx = Math.sin(this.t * 15) * 3200; gy = G * (0.1 + 0.9 * Math.cos(this.t * 23)); }
     for (const p of this.pegs) if (p.sway) p.x = p.x0 + Math.sin(this.t * 1.1) * p.sway;
     for (const b of B) {
       b.px = b.x; b.py = b.y;
       if (b.ice || b.dead) continue;
-      b.vx += gx * h; b.vy += gy * h;
+      b.vx = (b.vx + gx * h) * slow; b.vy = (b.vy + gy * h) * slow;
       b.x += b.vx * h; b.y += b.vy * h;
     }
     for (let i = 0; i < B.length; i++) {
@@ -109,7 +111,7 @@ export class Sim {
       if (a.dead || (b && b.dead)) continue;
       const tx = -ny, ty = nx;
       const rel = (a.vx - (b ? b.vx : 0)) * tx + (a.vy - (b ? b.vy : 0)) * ty + a.w * a.r + (b ? b.w * b.r : 0);
-      const f = rel * 0.06;
+      const f = rel * grip;
       if (!a.ice) { a.vx -= tx * f; a.vy -= ty * f; a.w -= f / a.r; }
       if (b && !b.ice) { b.vx += tx * f; b.vy += ty * f; b.w -= f / b.r; }
       if (bounce) { a.vx -= nx * bounce; a.vy -= ny * bounce; }
@@ -120,14 +122,15 @@ export class Sim {
     a.dead = b.dead = true;
     const t = a.t + 1, x = (a.x + b.x) / 2, y = (a.y + b.y) / 2;
     const n = this.add(t, x, y, { r: R[t] * 0.72, vx: (a.vx + b.vx) / 2, vy: (a.vy + b.vy) / 2 - 60, a: (a.a + b.a) / 2 });
-    n.px = x; n.py = y;
+    // Velocities are read back from positions, so a push is a shift of the previous position.
+    n.px = x - n.vx * this.h; n.py = y - n.vy * this.h;
     this.events.push({ e: 'merge', t, x, y, id: n.id });
     for (const c of this.bodies) {
       if (c.dead || c === n) continue;
       const dx = c.x - x, dy = c.y - y, d = Math.hypot(dx, dy) || 1, reach = R[t] + c.r + 14;
       if (d > reach) continue;
       if (c.ice) { c.ice = false; this.events.push({ e: 'thaw', x: c.x, y: c.y }); }
-      else { c.vx += dx / d * 70; c.vy += dy / d * 70; }
+      else { const k = this.phys.blast * this.h / d; c.px -= dx * k; c.py -= dy * k; }
     }
   }
 

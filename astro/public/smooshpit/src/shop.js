@@ -164,6 +164,12 @@ export async function settings() {
   }
 }
 
+export async function mile(n) {
+  const got = S.miles.includes(n), ready = S.level > n;
+  const r = await open(n % 10 ? 'Halfway gift' : 'Beast treasure', `<div class="big-loot">${loot(D.MILES(n)).replace(/(\d[\d,]* <svg.*?<\/svg>)/g, '<span>$1</span>')}</div>${got ? '<p class="mid">You already took this one.</p>' : ready ? '<button class="go" data-r="y">Take it</button>' : `<p class="mid">Win level ${n} to open it. ${n - S.level ? `${n - S.level + 1} levels to go.` : 'That is the level you are on.'}</p><button class="go" data-r="">OK</button>`}`);
+  if (r) { give(D.MILES(n)); S.miles.push(n); save(); sfx.coin(); toast('Gift taken'); track('milestone', { n }); }
+}
+
 export function tiles() {
   const t = [['daily', 'gift', 'Daily gift', S.daily.day !== dayKey() ? 'Ready' : 'Tomorrow', S.daily.day !== dayKey()]];
   if (S.level >= D.PASS.level) t.push(['season', 'flag', 'Season', `Step ${steps()}`, claimable().length > 0]);

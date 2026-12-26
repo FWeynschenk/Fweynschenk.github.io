@@ -6,7 +6,7 @@ export const seasonEnd = () => { const d = new Date(); return +new Date(d.getFul
 
 const fresh = () => ({
   level: 1, coins: 300, lives: LIVES.max, lifeAt: 0, tools: { pop: 0, grow: 0, shake: 0 }, seen: {},
-  streak: 0, fails: 0, piggy: 0, best: 0, daily: { day: '', n: 0 }, free: { day: '', n: 0 },
+  streak: 0, fails: 0, piggy: 0, best: 0, stars: {}, miles: [], daily: { day: '', n: 0 }, free: { day: '', n: 0 },
   season: { key: monthKey(), goo: 0, paid: false, got: [], gotPaid: [] },
   starterEnds: 0, starterDone: false, noads: false, skins: ['classic'], skin: 'classic',
   cap: 0, spent: { key: monthKey(), sum: 0 }, receipts: [], sound: true, buzz: true,

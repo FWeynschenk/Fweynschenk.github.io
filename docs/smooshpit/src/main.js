@@ -1,6 +1,9 @@
 import * as D from './data.js';
 import { S, save, tick, piggyOn, starterOn } from './save.js';
-import { level, endless } from './levels.js';
+import { level, endless, worldOf } from './levels.js';
+import { WORLDS } from './worlds.js';
+import { portrait } from './scenery.js';
+import * as map from './map.js';
 import { Run } from './run.js';
 import { R, W, H, TOP } from './sim.js';
 import { View } from './draw.js';
@@ -10,18 +13,50 @@ import { $, open, ico, face, hydrate, toast, stack, span, num } from './ui.js';
 import * as shop from './shop.js';
 
 const view = new View($('#view'));
-let run, mode = 'home', aim = W / 2, pick = '', busy = false, usedAd = false, pressed = false, look = null, shown = '';
+let run, cur = 1, mode = 'home', aim = W / 2, pick = '', busy = false, usedAd = false, pressed = false, look = null, shown = '';
 
-// ---- home: a pit of jellies to poke
+// ---- home: a title screen for new players, the map for everyone else
 function home() {
-  mode = 'home'; pick = ''; shown = '';
-  run = new Run(endless, 7);
-  [[8, 100, 300], [7, 262, 330], [6, 300, 190], [5, 60, 170], [4, 180, 150], [3, 250, 90], [2, 120, 60], [1, 200, 40], [0, 160, 20]].forEach(([t, x, y]) => run.sim.add(t, x, y));
-  for (let i = 0; i < 150; i++) run.update(1 / 60);
-  run.status = 'toy';
+  pick = ''; shown = '';
+  const title = S.level === 1;
+  mode = title ? 'home' : 'map';
+  if (title) {
+    view.setWorld(0);
+    run = new Run(endless, 7);
+    [[8, 100, 300], [7, 262, 330], [6, 300, 190], [5, 60, 170], [4, 180, 150], [3, 250, 90], [2, 120, 60], [1, 200, 40], [0, 160, 20]].forEach(([t, x, y]) => run.sim.add(t, x, y));
+    for (let i = 0; i < 150; i++) run.update(1 / 60);
+    run.status = 'toy';
+  }
   $('#home').hidden = false; $('#hud').hidden = true;
-  paint();
+  $('#map').hidden = title; $('#view').hidden = !title; $('#home h1').hidden = !title; $('#tiles').hidden = title; $('#mile').hidden = title;
+  if (!title) { map.build(); map.focus(); }
+  paint(true);
 }
+// After a win: walk to the next level, open what was earned, meet the next world.
+async function advance() {
+  const from = S.level - 1;
+  home(); map.build(from); map.focus();
+  await new Promise(r => setTimeout(r, 450));
+  if (from % 5 === 0 && map.mileOpen(from)) { await shop.mile(from); map.build(from); }
+  sfx.squeak(); await map.hop(S.level); paint(true);
+  await meet();
+  await start();
+}
+async function meet() {
+  const k = Math.floor((S.level - 1) / 10), w = worldOf(S.level);
+  if (!k || S.seen['world' + k]) return;
+  S.seen['world' + k] = 1; save();
+  await open(WORLDS[w].name, `<canvas class="portrait"></canvas><p class="mid"><b>This is ${WORLDS[w].beast}.</b> ${WORLDS[w].note}</p><button class="go" data-r="y">Let's go</button>`, { setup: d => portrait(d.querySelector('.portrait'), w) });
+}
+$('#map').onclick = e => {
+  const g = e.target.closest('[data-g]'), b = e.target.closest('[data-n]');
+  if (g) return go(async () => { await shop.mile(+g.dataset.g); map.build(); })();
+  if (!b) return; const n = +b.dataset.n;
+  if (n > S.level) { wake(); sfx.tap(); return toast(`Win level ${S.level}${n - S.level > 1 ? ` to ${n - 1}` : ''} first`); }
+  go(() => start(n))();
+};
+$('#mile').onclick = () => go(async () => { const n = map.nextMile(S.level); await shop.mile(n); })();
+addEventListener('resize', () => { if (mode === 'map') map.resized(); });
 let sig = '';
 function paint(force) {
   tick();
@@ -32,6 +67,8 @@ function paint(force) {
   $('#hCoins').innerHTML = `${ico('coin')}${num(S.coins)}`;
   $('#play').innerHTML = `Level ${S.level}${L.hard ? `<small>${['', 'Hard', 'Very hard'][L.hard]}</small>` : ''}`;
   $('#nEndless').innerHTML = `${ico('loop')} Endless`;
+  const mi = map.nextMile(S.level), left = mi - S.level + 1;
+  $('#mile').innerHTML = `<span><b>${mi % 10 ? 'Gift' : 'Beast treasure'}</b> ${left === 1 ? 'when you win this level' : `in ${left} levels`}</span><i>${[0, 1, 2, 3, 4].map(k => `<u class="${k < 5 - left ? 'on' : ''}"></u>`).join('')}</i>${ico(mi % 10 ? 'gift' : 'chest')}`;
   const T = $('#tiles');
   // Update in place so a tap is never lost to a timer redraw.
   t.forEach(([id, i, n, s, dot], k) => { let b = T.children[k]; if (!b) T.append(b = document.createElement('button')); if (b.dataset.id !== id) { b.dataset.id = id; b.innerHTML = `${ico(i)}${n}<small></small>`; } b.lastChild.textContent = s; b.className = dot ? 'dot' : ''; });
@@ -39,56 +76,58 @@ function paint(force) {
 }
 $('#hSet').innerHTML = ico('gear'); $('#quit').innerHTML = ico('x');
 $('#nShop').innerHTML = `${ico('bag')} Shop`; $('#nSkins').innerHTML = `${ico('hat')} Skins`;
-const go = f => async () => { if (busy) return; busy = true; wake(); sfx.tap(); try { await f(); } finally { busy = false; save(); if (mode === 'home') paint(true); else hud(true); } };
+const go = f => async () => { if (busy) return; busy = true; wake(); sfx.tap(); try { await f(); } finally { busy = false; save(); if (mode !== 'play') paint(true); else hud(true); } };
 $('#hSet').onclick = go(shop.settings); $('#nShop').onclick = $('#hCoins').onclick = go(shop.shop); $('#nSkins').onclick = go(shop.skins); $('#hLives').onclick = go(shop.lives);
 $('#tiles').onclick = e => { const b = e.target.closest('button'); if (b) go(shop[b.dataset.id])(); };
 $('#play').onclick = go(() => start());
 $('#nEndless').onclick = go(() => begin(endless));
 
 // ---- starting a level
-const bonus = () => D.STREAK[Math.min(S.streak, D.STREAK.length - 1)];
-const mercy = () => S.fails <= D.MERCY.after - 1 ? 0 : Math.min(D.MERCY.max, (S.fails - D.MERCY.after + 1) * D.MERCY.per);
-async function start() {
-  tick();
-  if (S.lives <= 0 && !await shop.lives()) return home();
-  const L = level(S.level);
+const bonus = () => cur !== S.level ? 0 : D.STREAK[Math.min(S.streak, D.STREAK.length - 1)];
+const mercy = () => cur !== S.level || S.fails <= D.MERCY.after - 1 ? 0 : Math.min(D.MERCY.max, (S.fails - D.MERCY.after + 1) * D.MERCY.per);
+async function start(n = S.level) {
+  cur = n; tick();
+  const back = () => { if (mode === 'play') home(); };
+  if (S.lives <= 0 && !await shop.lives()) return back();
+  const L = level(n);
   for (const [k, t] of Object.entries(D.TOOLS)) if (S.level >= t.level && !S.seen[k]) {
     S.seen[k] = 1; S.tools[k] += 2; save();
     await open(`New booster: ${t.name}`, `<p>${t.text} Here are two to try.</p><button class="go" data-r="y">Nice</button>`);
   }
-  if (S.level > 3) {
+  if (n > 3 || S.level > n) {
     const b = bonus(), m = mercy();
-    const r = await open(`Level ${S.level}`, `
+    const r = await open(`Level ${n}`, `
       ${L.hard ? `<p class="mid"><b>${['', 'Hard level', 'Very hard level'][L.hard]}.</b> Expect a few tries.</p>` : ''}
       <div class="pics">${L.goals.map(([t, n]) => `<div>${face(t)}${n} × ${D.NAMES[t]}</div>`).join('')}</div>
-      <p class="mid">${L.drops + b + m} drops${L.ice.length ? '. Thaw all the ice too.' : ''}</p>
+      <p class="mid">${L.drops + b + m} drops${L.ice.length ? `. Free the ${L.ice.length} trapped jellies too.` : ''}</p>
       ${b ? `<p class="mid note">+${b} for winning ${S.streak} in a row</p>` : ''}${m ? `<p class="mid note">+${m} because this one is putting up a fight</p>` : ''}
+      ${n < S.level ? `<p class="mid note">You have ${S.stars[n] || 0} of 3 stars here. Each new one is ${D.REPLAY} coins and a step in the season.</p>` : ''}
       <button class="go big" data-r="y">Play</button>`);
-    if (!r) return home();
+    if (!r) return back();
   }
   begin(L, bonus() + mercy());
 }
 function begin(def, extra = 0) {
   run = new Run(def, (Math.random() * 2 ** 32) >>> 0, extra);
-  mode = 'play'; pick = ''; usedAd = false; aim = W / 2; shown = ''; lastBank = 0;
-  $('#home').hidden = true; $('#hud').hidden = false;
+  mode = 'play'; pick = ''; usedAd = false; aim = W / 2; shown = ''; 
+  $('#home').hidden = $('#map').hidden = true; $('#hud').hidden = $('#view').hidden = false;
+  view.setWorld(worldOf(def.n || S.level)); view.parts = []; view.texts = [];
   track('level_start', { n: def.n });
   hud(true);
 }
-let lastBank = 0;
 
 function hud(force) {
   const r = run, k = JSON.stringify([r.goals, r.left, r.next, r.iced, S.tools, pick, r.score, r.status]);
   if (k === shown && !force) return; shown = k;
   const end = r.def === endless;
   $('#goals').className = r.goals.length + (r.def.ice.length ? 1 : 0) > 2 ? 'tight' : '';
-  $('#goals').innerHTML = end ? `<span style="padding-left:14px">${num(r.score)}</span>` : r.goals.map(g => `<span class="${g.got >= g.n ? 'done' : ''}" aria-label="${D.NAMES[g.t]}: ${g.got} of ${g.n}">${face(g.t)}${g.got}/${g.n}</span>`).join('') + (r.def.ice.length ? `<span class="${r.iced ? '' : 'done'}" style="padding-left:12px">Ice ${r.iced}</span>` : '');
+  $('#goals').innerHTML = end ? `<span style="padding-left:14px">${num(r.score)}</span>` : r.goals.map(g => `<span class="${g.got >= g.n ? 'done' : ''}" aria-label="${D.NAMES[g.t]}: ${g.got} of ${g.n}">${face(g.t)}${g.got}/${g.n}</span>`).join('') + (r.def.ice.length ? `<span class="${r.iced ? '' : 'done'}" style="padding-left:10px" aria-label="${r.iced} trapped jellies">${ico('lock')}${r.iced}</span>` : '');
   hydrate($('#goals'));
   const nx = $('#next canvas'); nx.dataset.j = r.next; hydrate($('#next'));
   $('#next').style.visibility = r.left > 1 ? '' : 'hidden';
   $('#left').hidden = end; $('#left b').textContent = r.left; $('#left').classList.toggle('low', r.left <= 5);
   $('#tools').innerHTML = Object.entries(D.TOOLS).map(([k, t]) => S.level < t.level ? `<button disabled>${ico('lock')}Level ${t.level}</button>` : `<button data-t="${k}" class="${pick === k ? 'on' : ''}">${ico(k)}${t.name}<i>${S.tools[k] || '+'}</i></button>`).join('');
-  const h = $('#hint'), say = pick ? `Tap a jelly to ${pick} it` : S.level === 1 && !end && r.used < 3 ? ['Slide to aim, let go to drop', 'Two of the same smoosh into a bigger one', 'Make the jelly shown at the top'][r.used] : '';
+  const h = $('#hint'), say = pick ? `Tap a jelly to ${pick} it` : cur === 1 && S.level === 1 && !end && r.used < 3 ? ['Slide to aim, let go to drop', 'Two of the same smoosh into a bigger one', 'Make the jelly shown at the top'][r.used] : '';
   h.hidden = !say; h.textContent = say;
 }
 $('#tools').onclick = e => {
@@ -103,7 +142,7 @@ $('#tools').onclick = e => {
 $('#quit').onclick = go(async () => {
   if (run.def === endless) return finishEndless();
   if (!run.used) return home();
-  const r = await open('Leave this level?', `<p>Leaving costs a life${S.streak ? ` and ends your run of ${S.streak} wins` : ''}.</p><button class="go" data-r="">Keep playing</button><button class="go plain" data-r="y">Leave</button>`);
+  const r = await open('Leave this level?', `<p>Leaving costs a life${S.streak && cur === S.level ? ` and ends your run of ${S.streak} wins` : ''}.</p><button class="go" data-r="">Keep playing</button><button class="go plain" data-r="y">Leave</button>`);
   if (r) { fail(); home(); }
 });
 
@@ -138,7 +177,7 @@ addEventListener('keydown', e => {
 function drop() { if (busy || pick) return; if (run.drop(aim)) { wake(); sfx.drop(); buzz(8); hud(); } }
 
 // ---- results
-function fail() { S.lives = Math.max(0, S.lives - 1); S.streak = 0; S.fails++; tick(); save(); track('level_fail', { n: S.level, left: run.goals }); }
+function fail() { S.lives = Math.max(0, S.lives - 1); if (cur === S.level) { S.streak = 0; S.fails++; } tick(); save(); track('level_fail', { n: cur, left: run.goals }); }
 
 async function finishEndless() {
   const best = run.score > S.best; if (best) S.best = run.score; save();
@@ -150,29 +189,31 @@ async function finishEndless() {
 async function lost() {
   if (run.def === endless) return finishEndless();
   const over = run.status === 'over', C = D.CONTINUE;
-  sfx.lose(); track('continue_offer', { n: S.level, why: run.status });
+  sfx.lose(); track('continue_offer', { n: cur, why: run.status });
   for (;;) {
-    const need = run.goals.filter(g => g.got < g.n).map(g => `<div>${face(g.t)}${g.n - g.got} to go</div>`).join('') + (run.iced ? `<div><br>${run.iced} iced</div>` : '');
+    const need = run.goals.filter(g => g.got < g.n).map(g => `<div>${face(g.t)}${g.n - g.got} to go</div>`).join('') + (run.iced ? `<div><br>${run.iced} trapped</div>` : '');
     const r = await open(over ? 'Too full' : 'Out of drops', `<div class="pics">${need}</div>
       ${over ? '<p class="mid">Carrying on clears the jellies near the line.</p>' : ''}
       <button class="go" data-r="pay">+${C.drops} drops for ${C.coins} ${ico('coin')}<small>about ${D.worth(C.coins)}</small></button>
       ${usedAd ? '' : `<button class="go alt" data-r="ad">${ico('video')} Watch a video for +${C.adDrops} drops</button>`}
       <button class="go plain" data-r="end">End level</button>
-      <p class="note mid">Ending costs a life${S.streak ? ` and your run of ${S.streak} win${S.streak > 1 ? 's' : ''}` : ''}. You have ${num(S.coins)} coins.</p>`, { close: false });
+      <p class="note mid">Ending costs a life${S.streak && cur === S.level ? ` and your run of ${S.streak} win${S.streak > 1 ? 's' : ''}` : ''}. You have ${num(S.coins)} coins.</p>`, { close: false });
     if (r === 'pay' && await shop.spend(C.coins, `${C.drops} more drops`)) { run.resume(C.drops); sfx.coin(); return; }
     if (r === 'ad' && await video('continue')) { usedAd = true; run.resume(C.adDrops); return; }
     if (r === 'end') break;
   }
   fail();
-  const r = await open(`Level ${S.level} got you`, `<div class="pics"><div>${face(6)}</div></div><p class="mid">${S.lives} ${S.lives === 1 ? 'life' : 'lives'} left.${mercy() ? ` Next try starts with ${mercy()} extra drops.` : ''}</p><button class="go" data-r="y">Try again</button><button class="go plain" data-r="">Home</button>`, { close: false });
-  r ? await start() : home();
+  const r = await open(`Level ${cur} got you`, `<div class="pics"><div>${face(6)}</div></div><p class="mid">${S.lives} ${S.lives === 1 ? 'life' : 'lives'} left.${mercy() ? ` Next try starts with ${mercy()} extra drops.` : ''}</p><button class="go" data-r="y">Try again</button><button class="go plain" data-r="">Map</button>`, { close: false });
+  r ? await start(cur) : home();
 }
 
 async function won() {
   sfx.win(); buzz([30, 40, 60]);
   for (let i = 0; i < 5; i++) view.burst(Math.random() * W, 160 + Math.random() * 200, i * 2, 12);
   await new Promise(r => setTimeout(r, 900));
-  const share = run.left / run.def.drops, stars = share >= 0.25 ? 3 : share >= 0.1 ? 2 : 1, first = !S.fails;
+  const share = run.left / run.def.drops, stars = share >= 0.25 ? 3 : share >= 0.1 ? 2 : 1, first = !S.fails, had = S.stars[cur] || 0;
+  if (stars > had) S.stars[cur] = stars;
+  if (cur < S.level) return replayed(stars, Math.max(0, stars - had));
   const parts = [['Level', D.WIN.base], [`${stars} star${stars > 1 ? 's' : ''}`, stars * D.WIN.star], [`${run.left} drops left`, run.left * D.WIN.perDrop]];
   if (first) parts.push(['First try', D.WIN.firstTryBonus]);
   const sum = parts.reduce((a, p) => a + p[1], 0), n = S.level;
@@ -184,16 +225,23 @@ async function won() {
     r = await open('Smooshed it!', `<div class="stars" aria-label="${stars} of 3 stars">${[1, 2, 3].map(i => ico('star', i <= stars ? 'on' : '')).join('')}</div>
       ${parts.filter(p => p[1]).map(p => `<div class="sum"><span>${p[0]}</span><b>${p[1]}</b></div>`).join('')}
       <div class="sum total"><span>Coins</span><span>${doubled ? sum * 2 : sum} ${ico('coin')}</span></div>
-      <button class="go" data-r="next">Level ${S.level}</button>
+      <button class="go" data-r="next">On to level ${S.level}</button>
       ${doubled || n < 4 ? '' : `<button class="go alt" data-r="ad">${ico('video')} Watch a video to double it</button>`}
-      <button class="go plain" data-r="home">Home</button>
+      <button class="go plain" data-r="home">Map</button>
       ${S.streak > 1 ? `<p class="note mid">${S.streak} wins in a row. Next level starts with +${bonus()} drops.</p>` : ''}`, { close: false, still });
     still = true;
     if (r === 'ad' && await video('double')) { doubled = true; S.coins += sum; save(); sfx.coin(); }
   } while (r === 'ad');
   if (!S.noads && !doubled && n >= D.ADS.fromLevel && n % D.ADS.every === 0) await video('break');
   if (starterOn() && !S.seen.starter) { S.seen.starter = 1; save(); await shop.starter(); }
-  r === 'next' ? await start() : home();
+  if (r === 'next') return advance();
+  home();
+}
+
+async function replayed(stars, fresh) {
+  const sum = fresh * D.REPLAY; S.coins += sum; S.season.goo += fresh; save(); track('replay', { n: cur, stars, fresh });
+  const r = await open('Smooshed it!', `<div class="stars" aria-label="${stars} of 3 stars">${[1, 2, 3].map(i => ico('star', i <= stars ? 'on' : '')).join('')}</div><p class="mid">${fresh ? `${fresh} new star${fresh > 1 ? 's' : ''}, ${sum} coins.` : 'No new stars this time.'}</p><button class="go" data-r="">Back to the map</button>${stars < 3 ? '<button class="go plain" data-r="y">Try for more</button>' : ''}`, { close: false });
+  r ? await start(cur) : home();
 }
 
 // ---- loop
@@ -201,6 +249,7 @@ let last = 0, acc = 0;
 function frame(t) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
+  if (mode === 'map') return;
   const slot = document.querySelector(mode === 'home' ? '#home .slot' : '#hud .slot').getBoundingClientRect();
   view.size(slot);
   if (!stack.length) acc += dt;
@@ -220,7 +269,7 @@ function frame(t) {
   }
   view.draw(run, dt, { aim, held: mode === 'play' && !pick, look, skin: S.skin, pick });
 }
-setInterval(() => { if (mode === 'home') paint(); else tick(); }, 500);
+setInterval(() => { if (mode !== 'play') paint(); else tick(); }, 500);
 addEventListener('pagehide', save);
 home();
 document.fonts?.ready.then(() => paint(true));

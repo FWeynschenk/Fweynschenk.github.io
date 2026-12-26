@@ -6,7 +6,7 @@ export class Run {
   constructor(def, seed, extra = 0) {
     this.def = def;
     this.rand = rng(seed);
-    this.sim = new Sim();
+    this.sim = new Sim(def.phys);
     for (const p of def.pegs) this.sim.peg(...p);
     for (const [t, x, y] of def.ice) this.sim.add(t, x, y, { ice: true });
     this.goals = def.goals.map(([t, n]) => ({ t, n, got: 0 }));

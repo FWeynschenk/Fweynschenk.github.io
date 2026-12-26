@@ -1,5 +1,6 @@
 // Canvas renderer. Physics bodies are circles; the wobbly jelly outline here is for looks only.
-import { W, H, R, LINE, CORNER, SPAWN, TOP } from './sim.js';
+import { W, H, R, SPAWN, TOP } from './sim.js';
+import { ell, backdrop, weather, beast, peg, LOOK } from './scenery.js';
 const K = 26, TAU = Math.PI * 2, still = matchMedia('(prefers-reduced-motion: reduce)');
 const COS = Array.from({ length: K }, (_, i) => Math.cos(i / K * TAU)), SIN = Array.from({ length: K }, (_, i) => Math.sin(i / K * TAU));
 const INK = '#2a1040';
@@ -17,7 +18,6 @@ function fill(c, col) {
   }
   return g;
 }
-const ell = (c, x, y, a, b = a, r = 0) => { c.beginPath(); c.ellipse(x, y, a, b, r, 0, TAU); c.fill(); };
 
 function trim(c, t, col) {      // ears, horns and sprouts, drawn behind the body in unit space
   const dark = mix(col, INK, 0.3);
@@ -88,7 +88,7 @@ export function icon(el, t, skin) {
 }
 
 export class View {
-  constructor(cv) { this.cv = cv; this.c = cv.getContext('2d'); this.parts = []; this.texts = []; this.t = 0; this.kick = 0; this.soft = new WeakMap(); this.s = 1; this.ox = this.oy = 0; }
+  constructor(cv) { this.cv = cv; this.c = cv.getContext('2d'); this.parts = []; this.texts = []; this.t = 0; this.kick = 0; this.soft = new WeakMap(); this.s = 1; this.ox = this.oy = 0; this.land = 0; }
 
   size(slot) {
     const d = Math.min(2, devicePixelRatio || 1), w = innerWidth, h = innerHeight;
@@ -98,39 +98,11 @@ export class View {
   }
   world(x, y) { return [(x - this.ox) / this.s, (y - this.oy) / this.s]; }
 
+  setWorld(n) { if (n !== this.land) { this.land = n; this.bg = null; } }
   backdrop() {
-    const { w, h } = this, b = this.bg = document.createElement('canvas'), c = b.getContext('2d');
+    const b = this.bg = document.createElement('canvas'), c = b.getContext('2d');
     b.width = this.cv.width; b.height = this.cv.height; c.scale(this.d, this.d);
-    let g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#ffc21f'); g.addColorStop(0.7, '#ffe07a'); c.fillStyle = g; c.fillRect(0, 0, w, h);
-    c.fillStyle = 'rgba(255,255,255,.16)';
-    for (let i = 0; i < 16; i += 2) { const a = i / 16 * TAU, q = a + TAU / 16, L = w + h; c.beginPath(); c.moveTo(w / 2, h * 0.42); c.lineTo(w / 2 + Math.cos(a) * L, h * 0.42 + Math.sin(a) * L); c.lineTo(w / 2 + Math.cos(q) * L, h * 0.42 + Math.sin(q) * L); c.fill(); }
-    c.fillStyle = '#fff4cf'; for (const [x, y, k] of [[0.12, 0.16, 1], [0.86, 0.1, 1.2], [0.7, 0.3, 0.7]]) for (const [a, e, r] of [[0, 0, 24], [26, 6, 18], [-26, 7, 17]]) ell(c, x * w + a * k, y * h + e * k, r * k * 1.2, r * k * 0.8);
-    const hill = (y, amp, ph, col, n) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, h); for (let x = 0; x <= w + 8; x += 8) c.lineTo(x, h * y + Math.sin(x / w * n + ph) * amp); c.lineTo(w, h); c.fill(); };
-    hill(0.62, 26, 0.6, '#ffb05c', 7); hill(0.71, 30, 2.4, '#ff8f56', 5);
-    c.fillStyle = '#e8703f'; for (let i = 0; i < 9; i++) { const x = (i + 0.5) / 9 * w, y = h * 0.71 + Math.sin(x / w * 5 + 2.4) * 30; c.beginPath(); c.moveTo(x - 13, y + 8); c.quadraticCurveTo(x - 6, y - 40 - (i * 37 % 26), x + 5, y - 32); c.quadraticCurveTo(x + 14, y - 18, x + 13, y + 8); c.fill(); }
-    hill(0.82, 14, 4, '#f2643f', 6); hill(0.92, 8, 1, '#d94a3a', 9);
-  }
-
-  beast(c, run, look) {
-    const T = LINE - 34, t = this.t, y1 = H + 30;
-    c.fillStyle = 'rgba(80,20,40,.28)'; ell(c, W / 2, y1 + 8, W * 0.6, 13);
-    c.fillStyle = '#0a7469'; for (const x of [70, W - 70]) ell(c, x, y1 + 2, 48, 15);
-    const body = () => { c.beginPath(); c.moveTo(-26, T + 14); c.quadraticCurveTo(-26, T - 8, -12, T - 8); c.quadraticCurveTo(0, T - 8, 0, T + 6); c.lineTo(W, T + 6); c.quadraticCurveTo(W, T - 8, W + 12, T - 8); c.quadraticCurveTo(W + 26, T - 8, W + 26, T + 14); c.bezierCurveTo(W + 40, H * 0.6, W + 34, y1, W - 50, y1); c.lineTo(50, y1); c.bezierCurveTo(-34, y1, -40, H * 0.6, -26, T + 14); c.closePath(); };
-    const g = c.createLinearGradient(-30, 0, W + 30, 0); g.addColorStop(0, '#2fd3bd'); g.addColorStop(0.5, '#14b3a0'); g.addColorStop(1, '#0b8a7c');
-    c.fillStyle = g; body(); c.fill();
-    c.save(); body(); c.clip(); c.fillStyle = 'rgba(6,84,78,.45)';
-    for (const [x, y, r] of [[-28, 210, 15], [-30, 330, 20], [6, 505, 16], [W + 28, 170, 14], [W + 32, 290, 20], [W + 12, 480, 18], [120, y1, 14], [240, y1 - 2, 18]]) ell(c, x, y, r); c.restore();
-    c.beginPath(); c.moveTo(0, T + 2); c.lineTo(0, H - CORNER); c.arcTo(0, H, CORNER, H, CORNER); c.arcTo(W, H, W, H - CORNER, CORNER); c.lineTo(W, T + 2); c.closePath();
-    const m = c.createLinearGradient(0, T, 0, H); m.addColorStop(0, '#4b1a5e'); m.addColorStop(0.3, '#34124c'); m.addColorStop(1, '#220a38'); c.fillStyle = m; c.fill();
-    c.save(); c.clip(); c.fillStyle = '#c42f66'; ell(c, W / 2, H + 22, 150, 46); c.fillStyle = '#e04a7d'; ell(c, W / 2 - 12, H + 24, 116, 36);
-    c.fillStyle = '#fff6e0'; for (const s of [0, 1]) { c.save(); if (s) { c.translate(W, 0); c.scale(-1, 1); } for (const y of [LINE - 11, LINE + 11]) { c.beginPath(); c.moveTo(0, y - 10); c.quadraticCurveTo(13, y - 3, 17, y); c.quadraticCurveTo(12, y + 5, 0, y + 10); c.fill(); } c.restore(); } c.restore();
-    const d = Math.min(1, (run.danger || 0) / 1.4);
-    c.strokeStyle = d > 0.1 ? `rgba(255,70,110,${0.6 + 0.4 * Math.sin(t * 14)})` : 'rgba(255,255,255,.22)'; c.lineWidth = d > 0.1 ? 4 : 2; c.setLineDash([9, 9]); c.beginPath(); c.moveTo(22, LINE); c.lineTo(W - 22, LINE); c.stroke(); c.setLineDash([]);
-    const bl = (t % 4.3) < 0.13 ? 0.1 : 1;
-    for (const x of [-7, W + 7]) {
-      const y = T - 18; c.fillStyle = '#14b3a0'; ell(c, x, y + 4, 25, 27); c.fillStyle = '#fff'; ell(c, x, y, 19, 20 * bl);
-      if (bl === 1) { const a = Math.atan2(look[1] - y, look[0] - x); c.fillStyle = INK; ell(c, x + Math.cos(a) * 8, y + Math.sin(a) * 8, d > 0.1 ? 6 : 10); c.fillStyle = '#fff'; ell(c, x + Math.cos(a) * 8 - 3, y + Math.sin(a) * 8 - 4, 3); }
-    }
+    backdrop(c, this.w, this.h, this.land);
   }
 
   outline(b, run, dt) {
@@ -160,7 +132,7 @@ export class View {
     for (const m of run.sim.bodies) if (m !== b && m.t === b.t) { const d = Math.hypot(m.x - b.x, m.y - b.y); if (d < best) { best = d; lx = (m.x - b.x) / d; ly = (m.y - b.y) / d; } }
     c.save(); c.translate(b.x, b.y); c.scale(b.r, b.r);
     jelly(c, b.t, path, { skin: o2.skin, a: b.a, up: rr[Math.round(K * 0.75)], lx, ly, blink: ((this.t + o.blink) % 3.7) < 0.12 ? 1 : 0, mood: b.over > 0.3 ? 'scared' : (b.id > 1 && b.age < 0.3) || best < b.r * 2.6 ? 'open' : '' });
-    if (b.ice) { c.fillStyle = 'rgba(190,235,255,.55)'; c.strokeStyle = '#fff'; c.lineWidth = 0.09; c.beginPath(); c.roundRect(-1.05, -1.05, 2.1, 2.1, 0.3); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-0.7, -0.2); c.lineTo(-0.2, -0.75); c.moveTo(-0.7, 0.2); c.lineTo(0.1, -0.7); c.stroke(); }
+    if (b.ice) { c.fillStyle = LOOK[this.land].shell; c.strokeStyle = '#fff'; c.lineWidth = 0.09; c.beginPath(); c.roundRect(-1.05, -1.05, 2.1, 2.1, 0.3); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-0.7, -0.2); c.lineTo(-0.2, -0.75); c.moveTo(-0.7, 0.2); c.lineTo(0.1, -0.7); c.stroke(); }
     if (o2.pick && !b.ice) { c.strokeStyle = '#fff'; c.lineWidth = 0.1; c.setLineDash([0.3, 0.2]); c.lineDashOffset = -this.t; c.beginPath(); c.arc(0, 0, 1.05, 0, TAU); c.stroke(); }
     c.restore();
   }
@@ -172,13 +144,14 @@ export class View {
     const c = this.c; this.t += dt; this.kick *= 0.88;
     if (!this.bg) this.backdrop();
     c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(this.bg, 0, 0);
+    if (!still.matches) { c.setTransform(this.d, 0, 0, this.d, 0, 0); weather(c, this.w, this.h, this.t, this.land); }
     const k = this.s * this.d, j = still.matches ? 0 : this.kick + (run.sim.shake > 0 ? 7 : 0);
     c.setTransform(k, 0, 0, k, this.ox * this.d + Math.sin(this.t * 61) * j * this.d, this.oy * this.d + Math.cos(this.t * 47) * j * this.d);
     const x = run.clampX(o.aim ?? W / 2);
-    this.beast(c, run, o.held ? [x, SPAWN] : o.look || [W / 2, H * 0.6]);
+    beast(c, this.land, { look: o.held ? [x, SPAWN] : o.look || [W / 2, H * 0.6], danger: Math.min(1, (run.danger || 0) / 1.4), t: this.t });
     for (const p of run.sim.pegs) {
       const w = p.bounce ? 1 + Math.max(0, 0.35 - (run.sim.t - p.hit)) * 0.7 : 1;
-      c.fillStyle = '#17062a'; ell(c, p.x + 3, p.y + 4, p.r); c.fillStyle = p.bounce ? '#ff2d6f' : '#fff0c9'; ell(c, p.x, p.y, p.r * w); c.fillStyle = p.bounce ? '#ffd42e' : '#d8b878'; ell(c, p.x, p.y, p.r * 0.5 * w);
+      peg(c, p, w, this.land);
     }
     if (o.held && run.left > 0 && run.status === 'play') {
       const t = run.now, r = R[t], l = run.sim.land(x, r), on = l.on?.t === t && !l.on.ice;

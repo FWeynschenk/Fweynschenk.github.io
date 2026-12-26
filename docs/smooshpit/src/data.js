@@ -31,6 +31,10 @@ export const PIGGY = { id: 'piggy', name: 'Piggy bank', price: 3.99, perWin: 80,
 export const PASS = { id: 'pass', name: 'Season pass', price: 6.99, step: 5, level: 5 };
 export const ADS = { fromLevel: 10, every: 3, freeCoins: 60, freePerDay: 3 };
 
+// Gifts on the map: halfway through each world and at its beast.
+export const MILES = n => n % 10 ? { coins: 80, shake: 1 } : { coins: 250, pop: 1, grow: 1, shake: 1 };
+export const REPLAY = 15;                      // coins per new star when replaying a level
+
 export const DAILY = [{ coins: 50 }, { pop: 1 }, { coins: 80 }, { shake: 1 }, { coins: 120 }, { grow: 1 }, { coins: 300, pop: 1 }];
 
 // 20 steps. free: everyone, paid: pass holders.

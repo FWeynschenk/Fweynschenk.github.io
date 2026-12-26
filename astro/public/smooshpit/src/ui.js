@@ -19,6 +19,9 @@ const P = {
   hat: '<path d="M2 18c3 1.500 17 1.500 20 0l-1 3H3zM5 16l-1-10 5 4 3-7 3 7 5-4-1 10c-3 1-11 1-14 0z"/>',
   loop: '<path d="M7 7c-3 0-5 2.200-5 5s2 5 5 5c4 0 6-10 10-10 3 0 5 2.200 5 5s-2 5-5 5c-4 0-6-10-10-10z" fill="none" stroke="currentColor" stroke-width="3.200"/>',
   star: '<path d="M12 1.500l3.200 6.700 7.300 1-5.300 5.100 1.300 7.300L12 18l-6.500 3.600 1.300-7.300L1.500 9.200l7.300-1z"/>',
+  check: '<path d="M4 13l5.500 5.500L20 6.500" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+  chest: '<path d="M3 11V9a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v2z"/><path fill-rule="evenodd" d="M3 12.500h6V15h6v-2.500h6V20H3zM10.500 11h3v3h-3z"/>',
+  map: '<path d="M3 5l6-2v16l-6 2zM10.500 3l4 2v16l-4-2zM16 5l5-2v16l-5 2z"/>',
   lock: '<path d="M6 10V8a6 6 0 0 1 12 0v2h1.500v11h-15V10zm3 0h6V8a3 3 0 0 0-6 0z"/>',
   noad: '<path d="M3 5h18v12H3zM8 19h8v2.500H8z"/><path d="M4 21L20 2" stroke="#ff2d6f" stroke-width="3" stroke-linecap="round"/>',
 };
