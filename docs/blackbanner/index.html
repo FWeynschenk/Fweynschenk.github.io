@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Black Banner</title>
-<meta name="description" content="Command a Qin army, then step into any soldier and fight in first person.">
+<meta name="description" content="Command a Qin army, then step into any soldier and fight in first person. Alone or online with friends.">
 <link rel="canonical" href="https://flwe.nl/blackbanner/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Black Banner">
-<meta property="og:description" content="Command a Qin army, then step into any soldier and fight in first person.">
+<meta property="og:description" content="Command a Qin army, then step into any soldier and fight in first person. Alone or online with friends.">
 <meta property="og:url" content="https://flwe.nl/blackbanner/">
 <meta property="og:image" content="https://flwe.nl/blackbanner/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,6 +30,7 @@
   <div id="cross" hidden><i></i><i></i><i></i><i></i><u></u></div>
   <div id="dirs" hidden><svg viewBox="-60 -60 120 120"><path d="M-44 -9L-54 0L-44 9"/><path d="M44 -9L54 0L44 9"/><path d="M-9 -44L0 -54L9 -44"/><path d="M-9 44L0 54L9 44"/></svg></div>
   <div id="hurt"></div>
+  <div id="tags" aria-hidden="true"></div>
   <div id="me" hidden><h2 id="meN"></h2><p id="meT"></p><div class="bar" id="hp"><i></i></div><div class="bar thin" id="st"><i></i></div><p id="meW"></p></div>
   <div id="cmd"><div id="orders"></div><div id="units"></div></div>
   <p id="hint"></p>
@@ -41,13 +42,25 @@
   <div id="battles" role="radiogroup" aria-label="Battle"></div>
   <p id="brief"></p>
   <div class="opts"><label>Difficulty<select id="oLevel"></select></label><label>Army size<select id="oSize"><option value="0.6">Small</option><option value="1">Full</option><option value="1.35">Huge</option></select></label><label>Graphics<select id="oQ"></select></label></div>
-  <footer><button id="go" class="go">Take the field</button><button id="bHow">Controls</button><button id="bCred">Credits</button></footer>
+  <footer><button id="go" class="go">Take the field</button><button id="bNet">Play online</button><button id="bHow">Controls</button><button id="bCred">Credits</button></footer>
 </section>
 
 <section id="pause" class="panel" hidden>
-  <h2>Paused</h2>
+  <h2 id="pauseT">Paused</h2><p id="pauseN" hidden></p>
   <div class="opts"><label>Sound<input id="oVol" type="range" min="0" max="1" step="0.05"></label><label>Mouse speed<input id="oSens" type="range" min="0.3" max="2.5" step="0.1"></label><label>Graphics<select id="oQ2"></select></label><label class="chk"><input id="oInv" type="checkbox"> Invert mouse</label></div>
   <footer><button id="bRes" class="go">Back to the battle</button><button id="bHow2">Controls</button><button id="bQuit">Leave battle</button></footer>
+</section>
+
+<section id="net" class="panel" hidden>
+  <h2>Play online</h2>
+  <div id="netIn"><label>Your name<input id="nName" maxlength="16" autocomplete="nickname"></label><div class="split"><button id="nHost" class="go">Host a battle</button><form id="nForm"><label>Room code<input id="nCode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button id="nJoin">Join</button></form></div></div>
+  <div id="netRoom" hidden>
+    <div class="code"><span>Room code</span><b id="nC"></b><button id="nLink">Copy invite link</button></div>
+    <div class="opts"><label>Play<select id="nMode"><option value="versus">Against each other</option><option value="coop">Together</option></select></label><label>Battle<select id="nBattle"></select></label><label>Difficulty<select id="nLevel"></select></label><label>Army size<select id="nSize"><option value="0.6">Small</option><option value="1">Full</option><option value="1.35">Huge</option></select></label></div>
+    <p id="nText"></p><div id="nSides"></div>
+  </div>
+  <p id="nMsg" role="status"></p>
+  <footer><button id="nStart" class="go" hidden>Start the battle</button><button id="nBack">Back</button></footer>
 </section>
 
 <section id="how" class="panel wide" hidden>
@@ -58,7 +71,7 @@
 
 <section id="cred" class="panel wide" hidden><h2>Credits</h2><div id="credT"></div><footer><button id="bBack2" class="go">Close</button></footer></section>
 
-<section id="end" class="panel" hidden><h2 id="endT"></h2><p id="endP"></p><table id="endS"></table><footer><button id="bAgain" class="go">Fight again</button><button id="bMenu">Choose a battle</button></footer></section>
+<section id="end" class="panel" hidden><h2 id="endT"></h2><p id="endP"></p><table id="endS"></table><table id="endN" hidden></table><p id="endW" hidden>The host can start the next battle.</p><footer><button id="bAgain" class="go">Fight again</button><button id="bMenu">Choose a battle</button></footer></section>
 <script type="module" src="src/main.js"></script>
 </body>
 </html>

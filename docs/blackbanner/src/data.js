@@ -35,17 +35,18 @@ export const SIDES = {
   hu:   { name: 'Xiongnu', state: 'the Xiongnu', banner: 3, cloth: [[.105, .075, .046], [.080, .070, .058], [.13, .085, .045]], scarf: [.10, .09, .08], cord: [.09, .06, .04], paint: [.12, .13, .14], ui: '#8fa6ad', head: [1, 2, 3, 5, 4, 0] }
 }
 export const COATS = [[.105, .045, .020], [.030, .018, .013], [.16, .062, .024], [.055, .026, .015], [.20, .125, .070], [.26, .25, .24], [.012, .010, .010]]
+// even: how much larger or smaller the second army is when people lead both
 // unit: [type, men, x, z] in metres, own side faces +z toward the enemy
 export const BATTLES = [
-  { id: 'changping', name: 'Changping', year: '260 BC', foe: 'zhao', map: 'valley', sky: 'day', hero: 'Bai Qi', enemy: 'Zhao Kuo',
+  { id: 'changping', even: 1.18, name: 'Changping', year: '260 BC', foe: 'zhao', map: 'valley', sky: 'day', hero: 'Bai Qi', enemy: 'Zhao Kuo',
     text: 'Zhao Kuo has left his ramparts to attack. Hold the centre, let him come down the valley, and break him on your halberds.',
     own: [['sword', 48, -26, 0], ['ji', 48, 6, 0], ['sword', 48, 38, 0], ['xbow', 44, -10, -16], ['xbow', 44, 24, -16], ['cav', 28, -64, -8]],
     foes: [['zsword', 44, -36, 0], ['zspear', 44, -6, 0], ['zge', 44, 24, 0], ['zsword', 40, 54, 0], ['zxbow', 40, 8, -16], ['zcav', 24, 72, -8], ['zcav', 18, -68, -8]] },
-  { id: 'chu', name: 'The Chu crossing', year: '223 BC', foe: 'chu', map: 'river', sky: 'mist', hero: 'Wang Jian', enemy: 'Xiang Yan',
+  { id: 'chu', even: 1.14, name: 'The Chu crossing', year: '223 BC', foe: 'chu', map: 'river', sky: 'mist', hero: 'Wang Jian', enemy: 'Xiang Yan',
     text: 'Chu holds the far bank in the morning mist. The river is shallow at two fords. Men in the water are slow, on both sides.',
     own: [['ji', 48, -34, 0], ['sword', 48, 0, 0], ['ji', 48, 34, 0], ['xbow', 44, -18, -16], ['xbow', 44, 18, -16], ['cav', 26, 66, -10], ['sword', 36, 0, -32]],
     foes: [['zspear', 48, -40, 0], ['zsword', 48, -8, 0], ['zsword', 48, 26, 0], ['zge', 44, 58, 0], ['zxbow', 44, -14, -16], ['zxbow', 36, 28, -16], ['zcav', 24, -74, -10]] },
-  { id: 'ordos', name: 'North of the wall', year: '215 BC', foe: 'hu', map: 'steppe', sky: 'dusk', hero: 'Meng Tian', enemy: 'Touman',
+  { id: 'ordos', even: .95, name: 'North of the wall', year: '215 BC', foe: 'hu', map: 'steppe', sky: 'dusk', hero: 'Meng Tian', enemy: 'Touman',
     text: 'The Xiongnu are all horsemen. Keep spears toward them, guard the crossbows, and do not chase riders across the open steppe.',
     own: [['ji', 48, -30, 0], ['sword', 44, 2, 0], ['ji', 48, 34, 0], ['xbow', 42, -14, -14], ['xbow', 42, 20, -14], ['cav', 24, -66, -6], ['cav', 24, 72, -6]],
     foes: [['hlance', 42, -44, 0], ['hlance', 42, 0, 0], ['hlance', 42, 44, 0], ['harch', 32, -72, -14], ['harch', 32, 74, -14], ['harch', 28, 20, -24]] }
