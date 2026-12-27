@@ -7,7 +7,8 @@ export const games = [
     title: "Black Banner",
     href: "/blackbanner/",
     is3d: true,
-    description: "Qin dynasty battles with hundreds of soldiers. Command the army from above, or become any soldier or the general and fight in first person, on foot or on horseback. Play alone or online with up to eight players. Includes three historical battles. Keyboard and mouse.",
+    description: "Qin dynasty battles with hundreds of soldiers. Command the army from above, or become any soldier or the general and fight in first person, on foot or on horseback. Play alone or online with up to eight players. Includes three historical battles. Keyboard and mouse. \n GitHub.",
+    descriptionLinks: github("blackbanner"),
     icon: "🏇",
     play: { text: "Lead a Qin army or fight in it", image: "/blackbanner/preview.jpg", added: "2026-12-26", tags: ["Action", "Strategy", "Multiplayer"] }
   },
@@ -49,7 +50,8 @@ export const games = [
   {
     title: "Smoosh Pit",
     href: "/smooshpit/",
-    description: "Physics merge game made for phones. Drop wobbly jelly monsters into a beast and smoosh matching pairs into bigger ones. Travel a winding map through ten worlds, each with its own physics. Includes 100 levels with egg runs, rescues, races and boss fights, and an endless mode.",
+    description: "Physics merge game made for phones. Drop wobbly jelly monsters into a beast and smoosh matching pairs into bigger ones. Travel a winding map through ten worlds, each with its own physics. Includes 100 levels with egg runs, rescues, races and boss fights, and an endless mode. \n GitHub.",
+    descriptionLinks: github("smooshpit"),
     icon: "👾",
     play: { text: "Merge jelly monsters in 100 levels", image: "/smooshpit/preview.jpg", added: "2026-12-26", tags: ["Puzzle", "Mobile"] }
   },
