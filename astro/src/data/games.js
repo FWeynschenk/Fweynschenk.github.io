@@ -20,7 +20,7 @@ export const games = [
         "There are 32 levels along one canal through Venice, Murano, Florence and Rome. Fly far, smash crates and vases, eat crumbs or land on a cake. Every region ends with a boss, and an endless canal opens behind it.",
         "Coins buy ten upgrades, from a heavier oar to espresso and a gang of pigeons. Nine hats each do something of their own."
       ],
-      controls: [["Drag, let go", "Aim and toss"], ["Tap in the ring", "Hit"], ["Slide", "Steer"], ["Tap", "Flap"], ["Swipe down", "Slam"], ["Swipe up", "Espresso"]]
+      controls: [["Drag, let go", "Aim and toss"], ["Tap in the ring", "Hit"], ["Slide", "Steer"], ["Tap or flick up", "Flap"], ["Flick down", "Slam"], ["Tap the coffee pot", "Espresso"]]
     }
   },
   {
