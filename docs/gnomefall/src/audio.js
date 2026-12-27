@@ -56,9 +56,15 @@ const S = {
   crack: () => { hiss(2200, 300, 0.18, 0.55); tone('square', 180, 70, 0.12, 0.15); },
   draw: () => hiss(1800, 4200, 0.07, 0.12, { type: 'bandpass' }),
   gold: () => { tone('sine', 1320, 1320, 0.1, 0.14); tone('sine', 1760, 1760, 0.18, 0.14, { t: 0.06 }); },
+  splash: () => { hiss(1800, 300, 0.5, 0.5, { type: 'bandpass', a: 0.02, q: 0.6 }); tone('sine', 320, 90, 0.18, 0.25); },
+  hiss: () => hiss(6000, 2500, 0.45, 0.16, { type: 'highpass', a: 0.02 }),
+  zap: () => { tone('sawtooth', 1400, 90, 0.16, 0.28, { lp: 4200 }); hiss(7000, 1200, 0.12, 0.35, { type: 'highpass' }); tone('square', 90, 50, 0.2, 0.16, { lp: 900 }); },
+  buzz: () => { const o = tone('sawtooth', 210, 250, 0.5, 0.1, { a: 0.06, lp: 1400 }), l = ac.createOscillator(), g = ac.createGain(); l.frequency.value = 38; g.gain.value = 40; l.connect(g).connect(o.frequency); l.start(); l.stop(ac.currentTime + 0.6); },
+  star: k => { const n = 74 + k * 5; tone('triangle', hz(n), hz(n), 0.4, 0.3); tone('sine', hz(n + 12), hz(n + 12), 0.5, 0.14, { t: 0.05 }); },
+  unlock: () => [67, 71, 74, 79, 83].forEach((n, i) => tone('triangle', hz(n), hz(n), 0.45, 0.24, { t: i * 0.08 })),
   drum: () => { tone('sine', 200, 180, 0.8, 0.0001); },
 };
-const GAP = { thud: 0.045, cannon: 0.05, punch: 0.05, poof: 0.05, boom: 0.06 };
+const GAP = { thud: 0.045, cannon: 0.05, punch: 0.05, poof: 0.05, boom: 0.06, zap: 0.06, hiss: 0.08, splash: 0.08, block: 0.05 };
 export function sfx(name, k = 1) { if (!ac || !audio.on || ac.state !== 'running') return; const t = ac.currentTime; if (t - (last[name] || -9) < (GAP[name] ?? 0.03)) return; last[name] = t; S[name]?.(k); }
 
 // Each fall in a chain plays the next note of a rising scale, plus a small falling yell.

@@ -25,7 +25,7 @@
 
 <div id="hud" hidden>
   <header>
-    <dl><div><dt>Level</dt><dd id="hLevel"></dd></div><div><dt>Wave</dt><dd id="hWave"></dd></div><div><dt>Lives</dt><dd id="hLives"></dd></div><div><dt>Gold</dt><dd id="hGold"></dd></div><div><dt>Score</dt><dd id="hScore">0</dd></div><div id="hTargetBox" hidden><dt>Target</dt><dd id="hTarget">0</dd></div></dl>
+    <dl><div><dt>Level</dt><dd id="hLevel"></dd></div><div><dt>Wave</dt><dd id="hWave"></dd></div><div><dt>Lives</dt><dd id="hLives"></dd></div><div><dt id="hGoldL">Gold</dt><dd id="hGold"></dd></div><div><dt>Score</dt><dd id="hScore">0</dd></div><div id="hTargetBox" hidden><dt>Target</dt><dd id="hTarget">0</dd></div></dl>
     <nav><button id="bSpeed" aria-label="Game speed">1×</button><button id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></nav>
   </header>
   <aside id="foes"></aside>
@@ -47,11 +47,32 @@
   <div id="menu" hidden>
     <button id="bBeat" class="go" hidden></button>
     <button id="bCont" class="go" hidden></button>
-    <button id="bRandom" class="go">New run</button>
+    <button id="bCamp" class="go">Campaign</button>
+    <button id="bRandom">New run</button>
     <div id="dbox"><button id="bDaily">Daily</button><p id="daily"></p></div>
     <dl id="bests"></dl>
   </div>
 </section>
+
+<section id="map" hidden>
+  <div id="mapNodes"></div>
+  <header class="bar"><div><h2 id="mName"></h2><p id="mSub"></p></div><dl><div><dt>Biome stars</dt><dd id="mBio"></dd></div><div><dt>All stars</dt><dd id="mStars"></dd></div><div><dt>Coins</dt><dd id="mCoins"></dd></div></dl></header>
+  <footer class="bar"><button id="bMapMenu">Menu</button><button id="bMapDeck">Deck</button><button id="bMapGuide">Gnomes</button><button id="bPlayNext" class="go"></button></footer>
+</section>
+
+<section id="level" class="screen veil" hidden>
+  <h2 id="lTitle"></h2>
+  <div id="lBody"><div id="lFacts"></div><div id="lFoes"></div></div>
+  <p id="lDeck"></p><p id="lLock" hidden></p>
+  <div class="row"><button id="bPlay" class="go">Play</button><button id="bRestart" hidden>Start over</button><button id="bEdit">Edit deck</button><button id="bAuto">Pick a deck for me</button><button id="bLevelBack">Map</button></div>
+</section>
+
+<section id="build" class="screen veil" hidden>
+  <div id="buildTop"><div id="tabs"><button data-tab="cards">Cards</button><button data-tab="kit">Kit</button><button data-tab="trinkets">Trinkets</button></div><dl><div><dt>Deck</dt><dd id="dSize"></dd></div><div><dt>Average cost</dt><dd id="dCost"></dd></div><div><dt>Coins</dt><dd id="dCoins"></dd></div></dl><button id="bDone" class="go">Done</button></div>
+  <div id="buildList"></div>
+</section>
+
+<section id="guide" class="screen veil" hidden><h2>Gnomes</h2><div id="guideList"></div><div class="row"><button id="bGuideBack">Back</button></div></section>
 
 <section id="choice" class="screen veil" hidden>
   <dl id="cFacts"></dl>
@@ -64,15 +85,15 @@
 
 <section id="pause" class="screen veil" hidden>
   <h2>Paused</h2>
-  <div class="col"><button id="bResume" class="go">Resume</button><button id="bSound">Sound on</button><button id="bGfx">Graphics: auto</button><button id="bMain">Save and exit</button><button id="bQuit">End run</button></div>
+  <div class="col"><button id="bResume" class="go">Resume</button><button id="bSound">Sound on</button><button id="bPGuide">Gnomes</button><button id="bGfx">Graphics: auto</button><button id="bMain">Save and exit</button><button id="bQuit">End run</button></div>
 </section>
 
 <section id="over" class="screen veil" hidden>
   <div id="result">
     <figure><canvas id="clip" width="480" height="270"></canvas><figcaption>Best moment</figcaption></figure>
-    <div><h2 id="oTitle">Wave 1</h2><p id="oScore">0</p><div id="oSquares"></div><dl id="oStats"></dl></div>
+    <div><h2 id="oTitle">Wave 1</h2><div id="oCamp" hidden></div><p id="oScore">0</p><div id="oSquares"></div><dl id="oStats"></dl></div>
   </div>
-  <div class="row"><button id="bAgain" class="go">Play again</button><button id="bCopy">Copy result</button><button id="bClip" hidden>Save clip</button><button id="bMenu">Menu</button></div>
+  <div class="row"><button id="bNext" class="go" hidden>Next level</button><button id="bAgain" class="go">Play again</button><button id="bMap" hidden>Map</button><button id="bCopy">Copy result</button><button id="bClip" hidden>Save clip</button><button id="bMenu">Menu</button></div>
 </section>
 <script type="module" src="src/main.js"></script>
 </body>

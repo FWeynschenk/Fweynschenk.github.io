@@ -12,17 +12,19 @@ const v4s = n => Array.from({ length: n }, () => new THREE.Vector4());
 // Uniforms shared by scene materials and effects.
 export const shared = {
   time: { value: 0 }, tNoise: { value: null }, tDepth: { value: null },
-  res: { value: V(1, 1) }, nf: { value: V(1, 400) }, ice: { value: v4s(10) }, sun: { value: SUN },
+  res: { value: V(1, 1) }, nf: { value: V(1, 400) }, ice: { value: v4s(16) }, sun: { value: SUN },
+  sky: { value: new THREE.Vector3(1, 1, 1) }, low: { value: new THREE.Vector3(0.03, 0.215, 0.3) }, cloud: { value: new THREE.Vector3(1, 1, 1) },
 };
 
 const SKY = /* glsl */`
+uniform vec3 uSky, uLow;
 vec3 skyColor(vec3 d, vec3 sun){
   float h = d.y;
-  vec3 zen = vec3(.07,.34,.68), mid = vec3(.30,.70,.92), hor = vec3(1.12,.86,.64), low = vec3(.030,.215,.300);
+  vec3 zen = vec3(.07,.34,.68), mid = vec3(.30,.70,.92), hor = vec3(1.12,.86,.64), low = uLow/uSky;
   vec3 c = h > 0. ? mix(hor, mix(mid, zen, smoothstep(.12,.75,h)), pow(clamp(h*3.6,0.,1.),.5))
                   : mix(mix(hor, vec3(.52,.80,.92), smoothstep(-.01,.10,-h)), low, smoothstep(.10,.55,-h));
   float s = max(dot(d,sun),0.);
-  return c + vec3(1.,.72,.42)*(pow(s,6.)*.28 + pow(s,60.)*.5) + vec3(1.,.9,.7)*pow(s,1800.)*18.;
+  return c*uSky + (vec3(1.,.72,.42)*(pow(s,6.)*.28 + pow(s,60.)*.5) + vec3(1.,.9,.7)*pow(s,1800.)*18.)*mix(vec3(1.),uSky,.5);
 }`;
 
 const FSQ = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }';
@@ -49,7 +51,7 @@ void main(){ vec3 p=vec3(vUv,z);
 
 const CLOUDS = /* glsl */`
 precision highp sampler3D;
-uniform sampler3D tNoise; uniform sampler2D tDepth; uniform mat4 invVP; uniform vec3 cam, sun; uniform float time, steps; uniform vec4 holes[12];
+uniform sampler3D tNoise; uniform sampler2D tDepth; uniform mat4 invVP; uniform vec3 cam, sun; uniform float time, steps; uniform vec4 holes[12]; uniform vec3 uCloud;
 varying vec2 vUv;
 ${SKY}
 const float Y0=${CLOUD_BOT}., Y1=${CLOUD_TOP}.;
@@ -84,7 +86,7 @@ void main(){
       float od=dens(p+sun*.9,.6)*1.0+dens(p+sun*2.6,0.)*1.9+dens(p+sun*6.,0.)*2.6;
       float h=clamp((p.y-Y0)/(Y1-Y0),0.,1.);
       float lit=exp(-od*.85)*.85+exp(-od*.18)*.15;
-      vec3 c=sunC*lit*ph+amb*(.34+.66*h);
+      vec3 c=(sunC*lit*ph+amb*(.34+.66*h))*uCloud;
       c=mix(c,hz,smoothstep(70.,240.,t)*.85);
       float a=1.-exp(-d*dt*1.15); L+=T*a*c; T*=1.-a; }
     t+=dt; }
@@ -171,6 +173,13 @@ const MOODS = {
   night: { tint: [0.34, 0.47, 0.86], sun: 0xbcd4ff, power: 4.2, env: 0.55 },
   cold: { tint: [0.86, 1.0, 1.14], sun: 0xf2f6ff, power: 3.9, env: 0.8 },
   storm: { tint: [0.66, 0.74, 0.82], sun: 0xffe6c8, power: 4.4, env: 0.6 },
+  mist: { tint: [0.9, 1.0, 0.82], sun: 0xf4f0b8, power: 3.4, env: 0.75, sky: [0.72, 0.92, 0.55], cloud: [0.7, 0.85, 0.55], low: [0.05, 0.13, 0.05] },
+  coast: { tint: [1.03, 1.03, 1.0], sun: 0xfff0d0, power: 4.6, env: 0.78, sky: [0.85, 1.08, 1.1], cloud: [1.0, 1.05, 1.08], low: [0.02, 0.26, 0.38] },
+  heat: { tint: [1.12, 0.96, 0.8], sun: 0xffc080, power: 4.9, env: 0.62, sky: [1.25, 0.85, 0.62], cloud: [1.15, 0.86, 0.68], low: [0.16, 0.15, 0.17] },
+  ash: { tint: [1.08, 0.86, 0.78], sun: 0xff9a60, power: 4.6, env: 0.62, sky: [1.0, 0.4, 0.3], cloud: [0.72, 0.42, 0.36], low: [0.2, 0.025, 0.012] },
+  haunt: { tint: [0.6, 0.62, 0.98], sun: 0xc4c8ff, power: 4.2, env: 0.62, sky: [0.7, 0.5, 0.95], cloud: [0.72, 0.66, 1.0], low: [0.05, 0.04, 0.17] },
+  gale: { tint: [0.78, 0.86, 0.96], sun: 0xe6ecff, power: 3.9, env: 0.72, sky: [0.55, 0.62, 0.74], cloud: [0.55, 0.62, 0.74], low: [0.04, 0.08, 0.13] },
+  dawn: { tint: [1.08, 0.97, 1.05], sun: 0xffd0b0, power: 4.7, env: 0.75, sky: [1.15, 0.82, 1.02], cloud: [1.15, 0.92, 1.1], low: [0.13, 0.15, 0.36] },
 };
 
 export class Gfx {
@@ -202,7 +211,7 @@ export class Gfx {
   }
   #sky() {
     const mk = env => new THREE.Mesh(new THREE.SphereGeometry(300, 48, 32), new THREE.ShaderMaterial({
-      side: THREE.BackSide, depthWrite: false, uniforms: { sun: { value: SUN } },
+      side: THREE.BackSide, depthWrite: false, uniforms: { sun: { value: SUN }, uSky: env ? { value: new THREE.Vector3(1, 1, 1) } : shared.sky, uLow: env ? { value: new THREE.Vector3(0.03, 0.215, 0.3) } : shared.low },
       vertexShader: 'varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
       fragmentShader: `varying vec3 d; uniform vec3 sun; ${SKY} void main(){ vec3 n=normalize(d); vec3 c=skyColor(n,sun); ${env ? 'c=min(c,vec3(5.)); if(n.y<0.) c=mix(c,vec3(.62,.66,.66),smoothstep(0.,-.35,n.y)*.8);' : ''} gl_FragColor=vec4(c,1.); }`,
     }));
@@ -222,7 +231,7 @@ export class Gfx {
   #passes() {
     const T = () => ({ value: null }), N = shared;
     this.m = {
-      cloud: fsMat(CLOUDS, { tNoise: N.tNoise, tDepth: N.tDepth, invVP: { value: new THREE.Matrix4() }, cam: { value: new THREE.Vector3() }, sun: N.sun, time: N.time, steps: { value: 30 }, holes: { value: v4s(12) } }),
+      cloud: fsMat(CLOUDS, { tNoise: N.tNoise, tDepth: N.tDepth, invVP: { value: new THREE.Matrix4() }, cam: { value: new THREE.Vector3() }, sun: N.sun, uSky: N.sky, uLow: N.low, uCloud: N.cloud, time: N.time, steps: { value: 30 }, holes: { value: v4s(12) } }),
       ao: fsMat(AO, { tDepth: N.tDepth, invP: T(), P: T(), res: { value: V(1, 1) } }),
       combine: fsMat(COMBINE, { tScene: T(), tAO: T(), tCloud: T(), tDepth: N.tDepth, resAO: { value: V(1, 1) }, resC: { value: V(1, 1) } }),
       down: fsMat(DOWN, { t: T(), e: { value: V(1, 1) }, pre: { value: 0 } }),
@@ -246,7 +255,13 @@ export class Gfx {
     if (this.sun.shadow.mapSize.x !== q.shadow) { this.sun.shadow.mapSize.set(q.shadow, q.shadow); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; }
     this.cam.aspect = w / h; this.cam.updateProjectionMatrix();
   }
-  mood(name = 'day') { const m = MOODS[name] || MOODS.day; this.m.final.uniforms.tint.value.set(...m.tint); this.sun.color.set(m.sun); this.sun.intensity = m.power; this.scene.environmentIntensity = m.env; }
+  // Light of one time of day, or a blend of two.
+  mood(name = 'day', other = name, k = 0) {
+    const a = MOODS[name] || MOODS.day, b = MOODS[other] || a, V3 = (v, p, q) => v.set(...p.map((x, i) => x + (q[i] - x) * k)), one = [1, 1, 1]; V3(this.m.final.uniforms.tint.value, a.tint, b.tint); V3(shared.sky.value, a.sky || one, b.sky || one); V3(shared.low.value, a.low || [0.03, 0.215, 0.3], b.low || [0.03, 0.215, 0.3]); V3(shared.cloud.value, a.cloud || one, b.cloud || one);
+    this.sun.color.set(a.sun).lerp(new THREE.Color(b.sun), k); this.sun.intensity = a.power + (b.power - a.power) * k; this.scene.environmentIntensity = a.env + (b.env - a.env) * k;
+  }
+  // Shadows follow this point.
+  aimSun(x = 0, y = 0, z = 0) { this.sun.target.position.set(x, y, z); this.sun.position.copy(SUN).multiplyScalar(70).add(this.sun.target.position); }
   setTier(t) { t = clamp(t, 0, 2); if (t !== this.tier) { this.tier = t; this.resize(); } }
   // Lower the quality tier when frames stay slow.
   watch(ms) {
