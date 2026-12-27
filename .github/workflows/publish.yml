@@ -1,0 +1,33 @@
+# Publishes a static repo to flwe.nl/<repo name>/. Called from the other repos:
+#
+#   jobs:
+#     publish:
+#       uses: FWeynschenk/Fweynschenk.github.io/.github/workflows/publish.yml@main
+name: Publish to flwe.nl
+
+on:
+  workflow_call:
+    inputs:
+      exclude:
+        description: Files and folders to leave out, separated by spaces
+        type: string
+        default: README.md package.json tools src/dev.js
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Leave out development files
+        env:
+          EXCLUDE: ${{ inputs.exclude }}
+        run: rm -rf .git .github .gitignore .gitattributes $EXCLUDE
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v5
