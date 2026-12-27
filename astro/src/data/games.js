@@ -43,9 +43,10 @@ export const games = [
     title: "Gnomefall",
     href: "/gnomefall/",
     is3d: true,
-    description: "3D physics tower defence with a deck of cards. Draw a hand each wave and knock the gnomes off the road. Includes a daily road with its own rule. \n GitHub.",
+    description: "3D physics tower defence with a deck of cards. Draw a hand each wave and knock the gnomes off the road. Includes a campaign of 120 levels in ten biomes and a daily road with its own rule. \n GitHub.",
     descriptionLinks: github("gnomefall"),
-    icon: "🍄"
+    icon: "🍄",
+    play: { text: "Knock gnomes off the road in 120 levels", image: "/gnomefall/preview.jpg", added: "2026-12-24", tags: ["Strategy"] }
   },
   {
     title: "Smoosh Pit",
