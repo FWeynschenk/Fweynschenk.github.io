@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" class="modern">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hex: board game against the computer - play free</title>
+<meta name="description" content="Hex is a classic strategy board game on a grid of hexagons. Red connects top to bottom, blue connects left to right. The first to connect their two sides wins, and a draw is impossible. Free in the browser.">
+<link rel="canonical" href="https://flwe.nl/games/hex/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="flwe.nl">
+<meta property="og:title" content="Hex: board game against the computer - play free">
+<meta property="og:description" content="Hex is a classic strategy board game on a grid of hexagons. Red connects top to bottom, blue connects left to right. The first to connect their two sides wins, and a draw is impossible. Free in the browser.">
+<meta property="og:url" content="https://flwe.nl/games/hex/">
+<meta property="og:image" content="https://flwe.nl/hex/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Hex","url":"https://flwe.nl/hex/","image":"https://flwe.nl/hex/preview.jpg","description":"Hex is a classic strategy board game on a grid of hexagons. Red connects top to bottom, blue connects left to right. The first to connect their two sides wins, and a draw is impossible.","genre":["Strategy","Board"],"playMode":["SinglePlayer"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":1},"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","datePublished":"2025-11-20","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"},"author":{"@type":"Person","name":"Ferdinand Weynschenk","url":"https://flwe.nl/"}}</script>
+    <meta name="theme-color" content="#f4f5f7" data-for="light" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#101216" data-for="dark" media="(prefers-color-scheme: dark)">
+    <script>
+      // Runs before the page is drawn. Without a saved choice, light or dark follows the system.
+      function applyTheme(theme) {
+        const root = document.documentElement, colors = { light: "#f4f5f7", dark: "#101216", retro: "#0a56ad" };
+        root.className = theme === "retro" ? "retro" : "modern";
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+        else delete root.dataset.theme;
+        for (const m of document.querySelectorAll("meta[name=theme-color]")) m.content = colors[theme] || colors[m.dataset.for];
+      }
+      try { applyTheme(localStorage.getItem("flwe-games-theme")); } catch {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/_astro/games.ca852f1a.css" />
+<link rel="stylesheet" href="/_astro/games.b986d4a4.css" /><script type="module" src="/_astro/hoisted.30132635.js"></script></head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="name"><a class="logo" href="/games/" aria-label="flwe games"><span>f</span><span>l</span><span>w</span><span>e</span> <b>games</b></a></div>
+        
+        <div class="themes" role="group" aria-label="Theme">
+          <button type="button" data-theme="light" aria-label="Light" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg></button>
+          <button type="button" data-theme="dark" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg></button>
+          <button type="button" data-theme="retro">Retro</button>
+        </div>
+      </header>
+      
+  <main class="game">
+    <nav class="back"><a href="/games/">All games</a></nav>
+    <section class="box intro">
+      <a class="shot" data-play href="/hex/"><img src="/games/hex.svg" alt="Hex game" width="1200" height="675"></a>
+      <div class="side">
+        <h1>Hex</h1>
+        <p>Connect your sides against the computer</p>
+        <a class="btn" data-play href="/hex/">Play</a>
+        <dl><div><dt>Players</dt><dd>1, against the computer</dd></div><div><dt>Device</dt><dd>Computer, phone or tablet</dd></div><div><dt>Category</dt><dd>Strategy, Board</dd></div><div><dt>Price</dt><dd>Free</dd></div></dl>
+        <a class="source" href="https://github.com/FWeynschenk/hex" target="_blank" rel="noopener noreferrer">Source code</a>
+      </div>
+    </section>
+    <div class="pair">
+      <section class="box text">
+        <h2>About</h2>
+        <p>Hex is a classic strategy board game on a grid of hexagons. Red connects top to bottom, blue connects left to right. The first to connect their two sides wins, and a draw is impossible.</p><p>Play against several computer opponents. Boards run from 7x7 to 19x19, and you choose who goes first.</p>
+      </section>
+      <section class="box keys">
+        <h2>Controls</h2>
+        <dl><div><dt>Click or tap a hexagon</dt><dd>Place a stone</dd></div><div><dt>New Game</dt><dd>Choose board, opponent and who starts</dd></div></dl>
+      </section>
+    </div>
+    <section class="box games">
+      <h2>More games</h2>
+      <ul class="grid">
+        <li>
+            <a href="/games/blackbanner/"><span class="pic"><img src="/blackbanner/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Black Banner</strong></a>
+            <p>Lead a Qin army or fight in it</p>
+          </li><li>
+            <a href="/games/gnomefall/"><span class="pic"><img src="/gnomefall/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Gnomefall</strong></a>
+            <p>Knock gnomes off the road in 120 levels</p>
+          </li><li>
+            <a href="/games/connect4/"><span class="pic"><img src="/games/connect4.svg" alt="" width="320" height="180" loading="lazy"></span><strong>Connect4</strong></a>
+            <p>Four in a row, online</p>
+          </li><li>
+            <a href="/games/lobby/"><span class="pic"><img src="/games/lobby.svg" alt="" width="320" height="180" loading="lazy"></span><strong>Arcade Lobby</strong></a>
+            <p>Connect 4 and Hex in one lobby</p>
+          </li>
+      </ul>
+    </section>
+  </main>
+
+      <footer>&copy; 2026 Ferdinand Weynschenk <a href="mailto:info@flwe.nl">Contact</a></footer>
+    </div>
+  </body></html>

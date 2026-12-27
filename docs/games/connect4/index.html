@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" class="modern">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connect4: four in a row online - play free</title>
+<meta name="description" content="The classic game of four in a row, against another player online. Get four discs next to each other in a row, column or diagonal. Free in the browser.">
+<link rel="canonical" href="https://flwe.nl/games/connect4/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="flwe.nl">
+<meta property="og:title" content="Connect4: four in a row online - play free">
+<meta property="og:description" content="The classic game of four in a row, against another player online. Get four discs next to each other in a row, column or diagonal. Free in the browser.">
+<meta property="og:url" content="https://flwe.nl/games/connect4/">
+<meta property="og:image" content="https://flwe.nl/connect4/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Connect4","url":"https://flwe.nl/connect4/","image":"https://flwe.nl/connect4/preview.jpg","description":"The classic game of four in a row, against another player online. Get four discs next to each other in a row, column or diagonal.","genre":["Board"],"playMode":["MultiPlayer"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":2,"maxValue":2},"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","datePublished":"2025-11-19","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"},"author":{"@type":"Person","name":"Ferdinand Weynschenk","url":"https://flwe.nl/"}}</script>
+    <meta name="theme-color" content="#f4f5f7" data-for="light" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#101216" data-for="dark" media="(prefers-color-scheme: dark)">
+    <script>
+      // Runs before the page is drawn. Without a saved choice, light or dark follows the system.
+      function applyTheme(theme) {
+        const root = document.documentElement, colors = { light: "#f4f5f7", dark: "#101216", retro: "#0a56ad" };
+        root.className = theme === "retro" ? "retro" : "modern";
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+        else delete root.dataset.theme;
+        for (const m of document.querySelectorAll("meta[name=theme-color]")) m.content = colors[theme] || colors[m.dataset.for];
+      }
+      try { applyTheme(localStorage.getItem("flwe-games-theme")); } catch {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/_astro/games.ca852f1a.css" />
+<link rel="stylesheet" href="/_astro/games.b986d4a4.css" /><script type="module" src="/_astro/hoisted.30132635.js"></script></head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="name"><a class="logo" href="/games/" aria-label="flwe games"><span>f</span><span>l</span><span>w</span><span>e</span> <b>games</b></a></div>
+        
+        <div class="themes" role="group" aria-label="Theme">
+          <button type="button" data-theme="light" aria-label="Light" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg></button>
+          <button type="button" data-theme="dark" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg></button>
+          <button type="button" data-theme="retro">Retro</button>
+        </div>
+      </header>
+      
+  <main class="game">
+    <nav class="back"><a href="/games/">All games</a></nav>
+    <section class="box intro">
+      <a class="shot" data-play href="/connect4/"><img src="/games/connect4.svg" alt="Connect4 game" width="1200" height="675"></a>
+      <div class="side">
+        <h1>Connect4</h1>
+        <p>Four in a row, online</p>
+        <a class="btn" data-play href="/connect4/">Play</a>
+        <dl><div><dt>Players</dt><dd>2, online</dd></div><div><dt>Device</dt><dd>Computer, phone or tablet</dd></div><div><dt>Category</dt><dd>Board, Multiplayer</dd></div><div><dt>Price</dt><dd>Free</dd></div></dl>
+        <a class="source" href="https://github.com/FWeynschenk/connect4" target="_blank" rel="noopener noreferrer">Source code</a>
+      </div>
+    </section>
+    <div class="pair">
+      <section class="box text">
+        <h2>About</h2>
+        <p>The classic game of four in a row, against another player online. Get four discs next to each other in a row, column or diagonal.</p><p>Find Match pairs you with someone who is also looking. No account is needed, and you can ask for a rematch.</p>
+      </section>
+      <section class="box keys">
+        <h2>Controls</h2>
+        <dl><div><dt>Find Match</dt><dd>Look for an opponent</dd></div><div><dt>Click or tap a column</dt><dd>Drop a disc</dd></div></dl>
+      </section>
+    </div>
+    <section class="box games">
+      <h2>More games</h2>
+      <ul class="grid">
+        <li>
+            <a href="/games/lobby/"><span class="pic"><img src="/games/lobby.svg" alt="" width="320" height="180" loading="lazy"></span><strong>Arcade Lobby</strong></a>
+            <p>Connect 4 and Hex in one lobby</p>
+          </li><li>
+            <a href="/games/blackbanner/"><span class="pic"><img src="/blackbanner/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Black Banner</strong></a>
+            <p>Lead a Qin army or fight in it</p>
+          </li><li>
+            <a href="/games/tektonika/"><span class="pic"><img src="/tektonika/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Tektonika</strong></a>
+            <p>Three against three lane brawler</p>
+          </li><li>
+            <a href="/games/fusebox/"><span class="pic"><img src="/fusebox/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Fusebox</strong></a>
+            <p>Bomb arena for 1 to 8 players</p>
+          </li>
+      </ul>
+    </section>
+  </main>
+
+      <footer>&copy; 2026 Ferdinand Weynschenk <a href="mailto:info@flwe.nl">Contact</a></footer>
+    </div>
+  </body></html>

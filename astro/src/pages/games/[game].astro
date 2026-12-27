@@ -1,0 +1,53 @@
+---
+import GamesLayout from "../../layouts/GamesLayout.astro";
+import { games, gameData } from "../../data/games.js";
+
+export function getStaticPaths() {
+  return games.filter((g) => g.play).map((g) => ({ params: { game: g.href.slice(1, -1) }, props: { g } }));
+}
+const { g } = Astro.props, { play } = g;
+const shared = (o) => o.play.tags.filter((t) => play.tags.includes(t)).length;
+const more = games.filter((o) => o.play && o !== g).sort((a, b) => shared(b) - shared(a)).slice(0, 4);
+const facts = [["Players", play.players], ["Device", play.device], ["Category", play.tags.join(", ")], ["Price", "Free"]];
+---
+
+<GamesLayout title={`${play.seo} - play free`} description={`${play.about[0]} Free in the browser.`} image={play.share ?? play.image} data={gameData(g)}>
+  <main class="game">
+    <nav class="back"><a href="/games/">All games</a></nav>
+    <section class="box intro">
+      <a class="shot" data-play href={g.href}><img src={play.image} alt={`${g.title} game`} width="1200" height="675" /></a>
+      <div class="side">
+        <h1>{g.title}</h1>
+        <p>{play.text}</p>
+        <a class="btn" data-play href={g.href}>Play</a>
+        <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        {g.descriptionLinks && <a class="source" href={g.descriptionLinks.GitHub} target="_blank" rel="noopener noreferrer">Source code</a>}
+      </div>
+    </section>
+    <div class="pair">
+      <section class="box text">
+        <h2>About</h2>
+        {play.about.map((t) => <p>{t}</p>)}
+      </section>
+      <section class="box keys">
+        <h2>Controls</h2>
+        <dl>{play.controls.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </section>
+    </div>
+    <section class="box games">
+      <h2>More games</h2>
+      <ul class="grid">
+        {more.map((o) => (
+          <li>
+            <a href={`/games${o.href}`}><span class="pic"><img src={o.play.image} alt="" width="320" height="180" loading="lazy" /></span><strong>{o.title}</strong></a>
+            <p>{o.play.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</GamesLayout>
+
+<script>
+  import "../../scripts/games.js";
+</script>

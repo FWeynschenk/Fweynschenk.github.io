@@ -2,21 +2,27 @@
 <html lang="en" class="scroll-smooth">
 	<head>
 		<meta charset="UTF-8">
-		<meta name="description" content="Platedle: roll one random numberplate a day, discover hidden patterns, collect badges and find out how rare your plate really is.">
 		<meta name="viewport" content="width=device-width">
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 		<meta name="generator" content="Astro v2.8.3">
 		<title>Platedle — daily numberplate roll</title>
+<meta name="description" content="Platedle: roll one random numberplate a day, discover hidden patterns, collect badges and find out how rare your plate really is.">
+<link rel="canonical" href="https://flwe.nl/platedle/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="flwe.nl">
+<meta property="og:title" content="Platedle — daily numberplate roll">
+<meta property="og:description" content="Platedle: roll one random numberplate a day, discover hidden patterns, collect badges and find out how rare your plate really is.">
+<meta property="og:url" content="https://flwe.nl/platedle/">
+<meta property="og:image" content="https://flwe.nl/games/platedle.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Platedle","url":"https://flwe.nl/platedle/","image":"https://flwe.nl/games/platedle.jpg","description":"Roll one random numberplate a day, from more than 35 countries, each with its real format and look.","genre":["Puzzle"],"playMode":["SinglePlayer"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":1},"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","datePublished":"2026-06-12","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"},"author":{"@type":"Person","name":"Ferdinand Weynschenk","url":"https://flwe.nl/"}}</script>
 		<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7061053947327423" crossorigin="anonymous"></script>
-	<link rel="stylesheet" href="/_astro/games.5e299d97.css" />
-<link rel="stylesheet" href="/_astro/index.7af8a9bc.css" />
-<link rel="stylesheet" href="/_astro/platedle.fe5d13a8.css" /><script type="module" src="/_astro/hoisted.17f7a792.js"></script></head>
+	<link rel="stylesheet" href="/_astro/games.ca852f1a.css" />
+<link rel="stylesheet" href="/_astro/index.e686b8d6.css" />
+<link rel="stylesheet" href="/_astro/platedle.fe5d13a8.css" /><script type="module" src="/_astro/hoisted.83651c39.js"></script></head>
 	<body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col">
 		<main class="max-w-2xl mx-auto px-4 py-10 sm:px-6 w-full">
     <!-- Header -->
-    <div class="mb-2">
-      <a href="/" class="text-sm text-blue-500 hover:underline">&larr; flwe.nl</a>
-    </div>
     <header class="text-center mb-8">
       <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
         Platedle <span aria-hidden="true">🚗</span>
@@ -55,7 +61,10 @@
     <!-- Collection -->
     <section class="mb-6">
       <h2 class="text-2xl font-bold text-slate-900 mb-1 border-b pb-2 border-slate-200">Badge collection</h2>
-      <p id="collection-summary" class="text-sm text-slate-500 mb-4"></p>
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <p id="collection-summary" class="text-sm text-slate-500"></p>
+        <button id="collection-toggle" type="button" class="text-sm font-semibold text-blue-600 hover:underline">Show all</button>
+      </div>
       <div id="collection" class="space-y-4"></div>
     </section>
 

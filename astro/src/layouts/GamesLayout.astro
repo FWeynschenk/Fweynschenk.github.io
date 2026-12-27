@@ -1,0 +1,45 @@
+---
+import Seo from "../components/Seo.astro";
+import "../styles/games.css";
+
+const { title, description, image, data, home = false } = Astro.props;
+const Logo = home ? "h1" : "div";
+---
+
+<!DOCTYPE html>
+<html lang="en" class="modern">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo title={title} description={description} image={image} data={data} />
+    <meta name="theme-color" content="#f4f5f7" data-for="light" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101216" data-for="dark" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // Runs before the page is drawn. Without a saved choice, light or dark follows the system.
+      function applyTheme(theme) {
+        const root = document.documentElement, colors = { light: "#f4f5f7", dark: "#101216", retro: "#0a56ad" };
+        root.className = theme === "retro" ? "retro" : "modern";
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+        else delete root.dataset.theme;
+        for (const m of document.querySelectorAll("meta[name=theme-color]")) m.content = colors[theme] || colors[m.dataset.for];
+      }
+      try { applyTheme(localStorage.getItem("flwe-games-theme")); } catch {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <Logo class="name"><a class="logo" href="/games/" aria-label="flwe games">{[..."flwe"].map((c) => <span>{c}</span>)}{" "}<b>games</b></a></Logo>
+        <slot name="header" />
+        <div class="themes" role="group" aria-label="Theme">
+          <button type="button" data-theme="light" aria-label="Light" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg></button>
+          <button type="button" data-theme="dark" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg></button>
+          <button type="button" data-theme="retro">Retro</button>
+        </div>
+      </header>
+      <slot />
+      <footer>&copy; {new Date().getFullYear()} Ferdinand Weynschenk <a href="mailto:info@flwe.nl">Contact</a></footer>
+    </div>
+  </body>
+</html>

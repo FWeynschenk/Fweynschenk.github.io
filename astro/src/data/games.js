@@ -1,5 +1,6 @@
 // Every game on flwe.nl. The home page shows all of them, /games/ shows the ones with `play`.
 // Each game lives in its own repo; preview.jpg comes from there too.
+// `play` also fills the page about the game, /games/<name>/. min and max are numbers of players.
 const github = (repo) => ({ "GitHub": `https://github.com/FWeynschenk/${repo}` });
 
 export const games = [
@@ -10,7 +11,17 @@ export const games = [
     description: "Qin dynasty battles with hundreds of soldiers. Command the army from above, or become any soldier or the general and fight in first person, on foot or on horseback. Play alone or online with up to eight players. Includes three historical battles. Keyboard and mouse. \n GitHub.",
     descriptionLinks: github("blackbanner"),
     icon: "🏇",
-    play: { text: "Lead a Qin army or fight in it", image: "/blackbanner/preview.jpg", added: "2026-12-26", tags: ["Action", "Strategy", "Multiplayer"] }
+    play: {
+      text: "Lead a Qin army or fight in it", image: "/blackbanner/preview.jpg", added: "2026-12-26", tags: ["Action", "Strategy", "Multiplayer"],
+      min: 1, max: 8, players: "1 to 8, alone or online", device: "Computer with keyboard and mouse",
+      seo: "Black Banner: Qin dynasty battle game",
+      about: [
+        "Command a Qin army of several hundred men from above. At any moment you can step into one of them, or into the general, and fight in first or third person, on foot or on horseback.",
+        "There are three battles: Changping in 260 BC against Zhao, the Chu crossing in 223 BC, and North of the wall in 215 BC against the Xiongnu.",
+        "Play alone or online with up to eight people, against each other or together against the computer. Friends can join while a battle is going on."
+      ],
+      controls: [["Click, drag", "Select units"], ["Right click", "March or attack"], ["Tab", "Become a soldier, or rise above the field"], ["W A S D, Shift", "Move, run or gallop"], ["Left mouse", "Attack, the mouse direction chooses the blow"], ["Right mouse", "Block"], ["Q, F, V", "Change weapon, mount, change view"], ["Space", "Slow time"]]
+    }
   },
   {
     title: "Tektonika",
@@ -19,7 +30,17 @@ export const games = [
     description: "Lane brawler for two teams of up to three, drawn like a constructivist poster. Play online or against bots. Includes eight heroes, three maps and ten missions. Keyboard only. \n GitHub.",
     descriptionLinks: github("tektonika"),
     icon: "🏗️",
-    play: { text: "Three against three lane brawler", image: "/tektonika/preview.jpg", added: "2026-12-24", tags: ["Action", "Multiplayer"] }
+    play: {
+      text: "Three against three lane brawler", image: "/tektonika/preview.jpg", added: "2026-12-24", tags: ["Action", "Multiplayer"],
+      min: 1, max: 6, players: "1 to 6, online or against bots", device: "Computer with keyboard",
+      seo: "Tektonika: 3v3 lane brawler",
+      about: [
+        "Lane brawler for two teams of up to three, drawn like a constructivist poster. Destroy the enemy core: units walk the lanes, turrets guard them, and money buys upgrades in your base.",
+        "Choose from eight heroes, each with their own way of moving and attacking: Rivet, Kino, Molot, Needle, Radio, Crane, Avia and Kolba.",
+        "Play online, against bots, or through ten missions. There are three maps."
+      ],
+      controls: [["A, D", "Move"], ["W or Space", "Jump"], ["S", "Drop down"], ["Arrow keys", "Attack in eight directions"], ["Q, E", "Abilities"], ["F", "Shop"], ["Hold B", "Return to base"], ["Hold Tab", "Scores"]]
+    }
   },
   {
     title: "Fusebox",
@@ -28,7 +49,17 @@ export const games = [
     description: "3D cyberpunk bomb arena for 1 to 8 players. Play online, on one screen or against bots. Includes nine maps, five modes and a 20-level campaign. \n GitHub.",
     descriptionLinks: github("fusebox"),
     icon: "💣",
-    play: { text: "Bomb arena for 1 to 8 players", image: "/fusebox/preview.jpg", added: "2026-12-24", tags: ["Action", "Multiplayer", "Mobile"] }
+    play: {
+      text: "Bomb arena for 1 to 8 players", image: "/fusebox/preview.jpg", added: "2026-12-24", tags: ["Action", "Multiplayer", "Mobile"],
+      min: 1, max: 8, players: "1 to 8, online or on one screen", device: "Computer, phone or tablet, with keyboard, gamepad or touch",
+      seo: "Fusebox: bomb arena game",
+      about: [
+        "Cyberpunk bomb arena. Drop bombs, blast through crates and be the last runner standing, online, on one screen or against bots.",
+        "There are five modes: Last Standing, Squads, Heist, Uplink and Breach. The nine maps each have their own rule, such as conveyors, trains, ice, teleporters or falling cargo.",
+        "The campaign has 20 levels in five districts with five bosses, for one to four players."
+      ],
+      controls: [["W A S D or arrow keys", "Move, player 1 or 2"], ["Space or Enter", "Bomb"], ["E or right Shift", "Ability"], ["Gamepad", "Stick to move, A for bomb, X for ability"], ["Touch", "Stick and buttons on screen"]]
+    }
   },
   {
     title: "Brasswind",
@@ -37,7 +68,17 @@ export const games = [
     description: "3D steampunk airship battles between two teams. Fly solo against bots or online, alone or with a pilot and gunner on one ship. Includes a tutorial. \n GitHub.",
     descriptionLinks: github("brasswind"),
     icon: "🎈",
-    play: { text: "Steampunk airship battles", image: "/brasswind/preview.jpg", added: "2026-12-24", tags: ["Action", "Multiplayer"] }
+    play: {
+      text: "Steampunk airship battles", image: "/brasswind/preview.jpg", added: "2026-12-24", tags: ["Action", "Multiplayer"],
+      min: 1, players: "Alone or online", device: "Computer with keyboard and mouse",
+      seo: "Brasswind: steampunk airship battles",
+      about: [
+        "Steampunk airship battles between two teams of two to six ships. Every ship has a pilot and a gunner: do both yourself, or share a ship with a friend.",
+        "There are three modes. Hold the wells in Aether Wells, bring crates to your dock in Salvage Run, or destroy enemy ships in Skirmish. A match takes 5 to 15 minutes.",
+        "Choose from four ships and eleven guns. The tutorial is a short solo flight that covers steering, guns, damage and repairs."
+      ],
+      controls: [["W, S", "Throttle"], ["A, D", "Steer"], ["Space, C", "Climb, descend"], ["Shift", "Boost"], ["Mouse", "Aim, fire and zoom"], ["R", "Reload"], ["Q", "Special"], ["1 to 5", "Send the deckhand to repair"]]
+    }
   },
   {
     title: "Gnomefall",
@@ -46,7 +87,17 @@ export const games = [
     description: "3D physics tower defence with a deck of cards. Draw a hand each wave and knock the gnomes off the road. Includes a campaign of 120 levels in ten biomes and a daily road with its own rule. \n GitHub.",
     descriptionLinks: github("gnomefall"),
     icon: "🍄",
-    play: { text: "Knock gnomes off the road in 120 levels", image: "/gnomefall/preview.jpg", added: "2026-12-24", tags: ["Strategy", "Mobile"] }
+    play: {
+      text: "Knock gnomes off the road in 120 levels", image: "/gnomefall/preview.jpg", added: "2026-12-24", tags: ["Strategy", "Mobile"],
+      min: 1, max: 1, players: "1", device: "Computer, phone or tablet",
+      seo: "Gnomefall: tower defence deckbuilder",
+      about: [
+        "Tower defence with a deck of cards and real physics. Draw a hand each wave, place towers and traps, and cast spells while the gnomes march.",
+        "Gnomes have no health. Knock them off the road before they reach the end.",
+        "The campaign has 120 levels in ten biomes. There are also random runs, and a daily road with its own rule."
+      ],
+      controls: [["Drag a card", "Place a tower or trap"], ["Drag a spell", "Cast it on the gnomes during the wave"], ["Start wave", "Send in the gnomes"]]
+    }
   },
   {
     title: "Smoosh Pit",
@@ -54,14 +105,35 @@ export const games = [
     description: "Physics merge game made for phones. Drop wobbly jelly monsters into a beast and smoosh matching pairs into bigger ones. Travel a winding map through ten worlds, each with its own physics. Includes 100 levels with egg runs, rescues, races and boss fights, and an endless mode. \n GitHub.",
     descriptionLinks: github("smooshpit"),
     icon: "👾",
-    play: { text: "Merge jelly monsters in 100 levels", image: "/smooshpit/preview.jpg", added: "2026-12-26", tags: ["Puzzle", "Mobile"] }
+    play: {
+      text: "Merge jelly monsters in 100 levels", image: "/smooshpit/preview.jpg", added: "2026-12-26", tags: ["Puzzle", "Mobile"],
+      min: 1, max: 1, players: "1", device: "Phone, tablet or computer",
+      seo: "Smoosh Pit: jelly monster merge game",
+      about: [
+        "Drop wobbly jelly monsters into a beast's mouth. Two of the same size smoosh into a bigger one. Do not overfill the beast.",
+        "Travel through 100 levels in ten worlds, each with its own physics: bouncy mushrooms, low gravity, portals, wind and more. An endless mode is included.",
+        "Levels have different goals, such as rescues, egg runs, races against the clock and fights with pests."
+      ],
+      controls: [["Drag or move", "Aim"], ["Release or click", "Drop"], ["Left, right arrow", "Aim with the keyboard"], ["Space", "Drop with the keyboard"]]
+    }
   },
   {
     title: "Platedle",
     href: "/platedle/",
     description: "Daily numberplate roll. Get one random plate a day from 35+ countries, discover hidden patterns, collect rarity badges and share your score.",
     icon: "🚗",
-    play: { text: "One random numberplate a day", image: "/games/platedle.svg", added: "2026-06-12", tags: ["Puzzle", "Mobile"] }
+    play: {
+      text: "One random numberplate a day", image: "/games/platedle.svg", added: "2026-06-12", tags: ["Puzzle", "Mobile"],
+      min: 1, max: 1, players: "1", device: "Phone, tablet or computer",
+      seo: "Platedle: daily numberplate game",
+      share: "/games/platedle.jpg",
+      about: [
+        "Roll one random numberplate a day, from more than 35 countries, each with its real format and look.",
+        "Every plate is searched for over 100 patterns, such as palindromes, primes and words. Every pattern found earns a badge, and rarer badges are worth more points.",
+        "Your total shows how rare the plate is, from Trash to Mythic. Come back every day to keep your streak."
+      ],
+      controls: [["Roll today's plate", "One roll a day"], ["Share", "Copy your score"]]
+    }
   },
   {
     title: "Hex",
@@ -69,7 +141,17 @@ export const games = [
     description: "Strategic connection board game on a hexagonal grid. Features a Monte Carlo Tree Search (MCTS) AI opponent with adjustable board sizes. \n GitHub.",
     descriptionLinks: github("hex"),
     icon: "⬡",
-    play: { text: "Connect your sides against the computer", image: "/games/hex.svg", added: "2025-11-20", tags: ["Strategy", "Board"] }
+    play: {
+      text: "Connect your sides against the computer", image: "/games/hex.svg", added: "2025-11-20", tags: ["Strategy", "Board"],
+      min: 1, max: 1, players: "1, against the computer", device: "Computer, phone or tablet",
+      seo: "Hex: board game against the computer",
+      share: "/hex/preview.jpg",
+      about: [
+        "Hex is a classic strategy board game on a grid of hexagons. Red connects top to bottom, blue connects left to right. The first to connect their two sides wins, and a draw is impossible.",
+        "Play against several computer opponents. Boards run from 7x7 to 19x19, and you choose who goes first."
+      ],
+      controls: [["Click or tap a hexagon", "Place a stone"], ["New Game", "Choose board, opponent and who starts"]]
+    }
   },
   {
     title: "Connect4",
@@ -77,7 +159,17 @@ export const games = [
     description: "Classic four-in-a-row strategy game. Includes an online lobby system to find matches and play against opponents in real-time. \n GitHub.",
     descriptionLinks: github("connect4"),
     icon: "🔴",
-    play: { text: "Four in a row, online", image: "/games/connect4.svg", added: "2025-11-19", tags: ["Board", "Multiplayer"] }
+    play: {
+      text: "Four in a row, online", image: "/games/connect4.svg", added: "2025-11-19", tags: ["Board", "Multiplayer"],
+      min: 2, max: 2, players: "2, online", device: "Computer, phone or tablet",
+      seo: "Connect4: four in a row online",
+      share: "/connect4/preview.jpg",
+      about: [
+        "The classic game of four in a row, against another player online. Get four discs next to each other in a row, column or diagonal.",
+        "Find Match pairs you with someone who is also looking. No account is needed, and you can ask for a rematch."
+      ],
+      controls: [["Find Match", "Look for an opponent"], ["Click or tap a column", "Drop a disc"]]
+    }
   },
   {
     title: "Arcade Lobby",
@@ -85,7 +177,17 @@ export const games = [
     description: "Trystero based lobby system for multiplayer games. Features a chatroom and multiplayer Connect 4 implementation. \n GitHub.",
     descriptionLinks: github("lobby"),
     icon: "🕹️",
-    play: { text: "Board games with a chatroom", image: "/games/lobby.svg", added: "2025-11-20", tags: ["Board", "Multiplayer"] }
+    play: {
+      text: "Connect 4 and Hex in one lobby", image: "/games/lobby.svg", added: "2025-11-20", tags: ["Board", "Multiplayer"],
+      min: 1, players: "Alone or online", device: "Computer, phone or tablet",
+      seo: "Arcade Lobby: Connect 4 and Hex online",
+      share: "/lobby/preview.jpg",
+      about: [
+        "One lobby for several board games. Play Connect 4 or Hex against another player, or practise against the computer.",
+        "Queue for more than one game at the same time. The lobby matches you with the first player it finds."
+      ],
+      controls: [["Click a game mode", "Join its queue"], ["Name", "Choose the name others see"]]
+    }
   },
   {
     title: "Ghoul School Games",
@@ -94,3 +196,25 @@ export const games = [
     icon: "👻"
   }
 ];
+
+const site = "https://flwe.nl";
+
+// Structured data for search engines, https://schema.org/VideoGame
+export const gameData = (g) => ({
+  "@context": "https://schema.org",
+  "@type": ["VideoGame", "WebApplication"],
+  name: g.title,
+  url: site + g.href,
+  image: site + (g.play.share ?? g.play.image),
+  description: g.play.about[0],
+  genre: g.play.tags.filter((t) => t !== "Multiplayer" && t !== "Mobile"),
+  playMode: [g.play.min === 1 && "SinglePlayer", g.play.tags.includes("Multiplayer") && "MultiPlayer"].filter(Boolean),
+  ...(g.play.max && { numberOfPlayers: { "@type": "QuantitativeValue", minValue: g.play.min, maxValue: g.play.max } }),
+  gamePlatform: "Web browser",
+  applicationCategory: "Game",
+  operatingSystem: "Any",
+  datePublished: g.play.added,
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
+  author: { "@type": "Person", name: "Ferdinand Weynschenk", url: site + "/" }
+});

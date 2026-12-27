@@ -1,21 +1,24 @@
 ---
+import Seo from "../components/Seo.astro";
+
 interface Props {
 	title: string;
-	description?: string;
+	description: string;
+	image?: string;
+	data?: object;
 }
 
-const { title, description = "Ferdinand Weynschenk - Software Developer Portfolio" } = Astro.props;
+const { title, description, image, data } = Astro.props;
 ---
 
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content={description} />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
+		<Seo title={title} description={description} image={image} data={data} />
 		<slot name="head" />
 	</head>
 	<body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col">

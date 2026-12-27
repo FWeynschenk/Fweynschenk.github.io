@@ -1,11 +1,14 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { games, gameData } from "../data/games.js";
 import AdSlot from "../components/AdSlot.astro";
 import { ADS_ENABLED, ADSENSE_CLIENT } from "../config/ads";
 ---
 
 <Layout
   title="Platedle — daily numberplate roll"
+  image="/games/platedle.jpg"
+  data={gameData(games.find((g) => g.href === "/platedle/"))}
   description="Platedle: roll one random numberplate a day, discover hidden patterns, collect badges and find out how rare your plate really is."
 >
   {ADS_ENABLED && (
@@ -20,9 +23,6 @@ import { ADS_ENABLED, ADSENSE_CLIENT } from "../config/ads";
 
   <main class="max-w-2xl mx-auto px-4 py-10 sm:px-6 w-full">
     <!-- Header -->
-    <div class="mb-2">
-      <a href="/" class="text-sm text-blue-500 hover:underline">&larr; flwe.nl</a>
-    </div>
     <header class="text-center mb-8">
       <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
         Platedle <span aria-hidden="true">🚗</span>
@@ -54,7 +54,10 @@ import { ADS_ENABLED, ADSENSE_CLIENT } from "../config/ads";
     <!-- Collection -->
     <section class="mb-6">
       <h2 class="text-2xl font-bold text-slate-900 mb-1 border-b pb-2 border-slate-200">Badge collection</h2>
-      <p id="collection-summary" class="text-sm text-slate-500 mb-4"></p>
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <p id="collection-summary" class="text-sm text-slate-500"></p>
+        <button id="collection-toggle" type="button" class="text-sm font-semibold text-blue-600 hover:underline">Show all</button>
+      </div>
       <div id="collection" class="space-y-4"></div>
     </section>
 
@@ -667,10 +670,16 @@ import { ADS_ENABLED, ADSENSE_CLIENT } from "../config/ads";
       .join("");
   }
 
+  let showAllBadges = false;
   function renderCollection() {
     const counts = badgeCounts();
     $("collection-summary").textContent =
       `${Object.keys(counts).length} of ${BADGES.length} badges found`;
+    $("collection-toggle").textContent = showAllBadges ? "Show found only" : "Show all";
+    $("collection-toggle").onclick = () => {
+      showAllBadges = !showAllBadges;
+      renderCollection();
+    };
     const groups = [
       { title: "Patterns", filter: (b) => !b.cat || b.cat === "pattern" },
       { title: "Countries", filter: (b) => b.cat === "country" },
@@ -680,7 +689,9 @@ import { ADS_ENABLED, ADSENSE_CLIENT } from "../config/ads";
       .map((g) => {
         const members = BADGES.filter(g.filter).sort((a, b) => (PROBS[b.id] ?? 0) - (PROBS[a.id] ?? 0));
         const foundHere = members.filter((b) => counts[b.id]).length;
+        if (!showAllBadges && !foundHere) return "";
         const cards = members
+          .filter((b) => showAllBadges || counts[b.id])
           .map((b) => {
             const t = badgeTier(b);
             const n = counts[b.id] ?? 0;
