@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="modern">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,12 +8,24 @@
     <meta property="og:title" content="Games - flwe.nl">
     <meta property="og:description" content="Free browser games: action, strategy, puzzle and board games, alone or online.">
     <meta property="og:image" content="https://flwe.nl/smooshpit/preview.jpg">
-    <meta name="theme-color" content="#0a56ad">
+    <meta name="theme-color" content="#f4f5f7" data-for="light" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#101216" data-for="dark" media="(prefers-color-scheme: dark)">
+    <script>
+      // Runs before the page is drawn. Without a saved choice, light or dark follows the system.
+      function applyTheme(theme) {
+        const root = document.documentElement, colors = { light: "#f4f5f7", dark: "#101216", retro: "#0a56ad" };
+        root.className = theme === "retro" ? "retro" : "modern";
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+        else delete root.dataset.theme;
+        for (const m of document.querySelectorAll("meta[name=theme-color]")) m.content = colors[theme] || colors[m.dataset.for];
+      }
+      try { applyTheme(localStorage.getItem("flwe-games-theme")); } catch {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/_astro/games.3999c6a5.css" />
-<link rel="stylesheet" href="/_astro/games.3d3d4888.css" /><script type="module">const o=t=>document.querySelector(t),d=t=>[...document.querySelectorAll(t)],h=d(".grid li"),c=d(".tabs button"),f=o(".search input");let n="";function i(){const t=f.value.trim().toLowerCase();let a=0;for(const e of h)e.hidden=!((!n||e.dataset.tags.split(" ").includes(n))&&e.textContent.toLowerCase().includes(t)),e.hidden||a++;for(const e of c)e.setAttribute("aria-pressed",String(e.dataset.tag===n));o("#list").textContent=c.find(e=>e.dataset.tag===n).textContent,o(".feature").hidden=!!(n||t),o(".none").hidden=a>0}function g(){const t=location.hash.slice(1).toLowerCase();n=c.find(a=>a.dataset.tag.toLowerCase()===t)?.dataset.tag??"",i()}for(const t of c)t.onclick=()=>{n=t.dataset.tag,f.value="",history.replaceState(null,"",n?"#"+n.toLowerCase():location.pathname),i()};f.oninput=i;o(".search").onsubmit=t=>{t.preventDefault(),i()};addEventListener("hashchange",g);addEventListener("pageshow",g);const s=o(".big"),u=d(".feature li a");for(const t of u)t.onpointerenter=t.onfocus=()=>{s.href=t.href,s.querySelector("img").src=t.dataset.image,s.querySelector("strong").textContent=t.dataset.title,s.querySelector("small").textContent=t.dataset.text;for(const a of u)a.classList.toggle("on",a===t)};for(const t of h)Date.now()-Date.parse(t.dataset.added)<30*864e5&&t.classList.add("new");const l=h.map(t=>t.querySelector("a"));o(".random").addEventListener("click",t=>{t.currentTarget.href=l[Math.floor(Math.random()*l.length)].href});const m="flwe-games-played",p=()=>{try{const t=JSON.parse(localStorage.getItem(m));return Array.isArray(t)?t:[]}catch{return[]}};document.addEventListener("click",t=>{const a=t.target.closest?.("a")?.getAttribute("href"),e=t.target.closest?.("a")?.pathname;if(!(!a||!l.some(r=>r.pathname===e)))try{localStorage.setItem(m,JSON.stringify([e,...p().filter(r=>r!==e)].slice(0,5)))}catch{}});addEventListener("pageshow",()=>{const t=p().map(a=>l.find(e=>e.pathname===a)).filter(Boolean);o(".played").hidden=!t.length,o(".played ul").replaceChildren(...t.map(a=>{const e=document.createElement("li"),r=document.createElement("a");return r.href=a.pathname,r.textContent=a.querySelector("strong").textContent,e.append(r),e}))});
+  <link rel="stylesheet" href="/_astro/games.5e299d97.css" />
+<link rel="stylesheet" href="/_astro/games.ec1d486d.css" /><script type="module">const o=e=>document.querySelector(e),d=e=>[...document.querySelectorAll(e)],h=d(".grid li"),c=d(".tabs button"),u=o(".search input");let r="";const y=matchMedia("(prefers-color-scheme: dark)"),w=d(".themes button"),g=document.documentElement,S=()=>y.matches?"dark":"light",b=()=>g.classList.contains("retro")?"retro":g.dataset.theme??S(),f=()=>{for(const e of w)e.setAttribute("aria-pressed",String(e.dataset.theme===b()))};for(const e of w)e.onclick=()=>{const a=e.dataset.theme,t=a===S()?"":a;if(a===b())return;try{t?localStorage.setItem("flwe-games-theme",t):localStorage.removeItem("flwe-games-theme")}catch{}const n=()=>{window.applyTheme(t),f()};document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches?document.startViewTransition(n):n()};y.addEventListener("change",f);f();function l(){const e=u.value.trim().toLowerCase();let a=0;for(const t of h)t.hidden=!((!r||t.dataset.tags.split(" ").includes(r))&&t.textContent.toLowerCase().includes(e)),t.hidden||a++;for(const t of c)t.setAttribute("aria-pressed",String(t.dataset.tag===r));o("#list").textContent=c.find(t=>t.dataset.tag===r).textContent,o(".feature").hidden=!!(r||e),o(".none").hidden=a>0}function L(){const e=location.hash.slice(1).toLowerCase();r=c.find(a=>a.dataset.tag.toLowerCase()===e)?.dataset.tag??"",l()}for(const e of c)e.onclick=()=>{r=e.dataset.tag,u.value="",history.replaceState(null,"",r?"#"+r.toLowerCase():location.pathname),l()};u.oninput=l;o(".search").onsubmit=e=>{e.preventDefault(),l()};addEventListener("hashchange",L);addEventListener("pageshow",L);const s=o(".big"),p=d(".feature li a");for(const e of p)e.onpointerenter=e.onfocus=()=>{s.href=e.href,s.querySelector("img").src=o(".glow").src=e.dataset.image,s.querySelector("strong").textContent=e.dataset.title,s.querySelector("small").textContent=e.dataset.text;for(const a of p)a.classList.toggle("on",a===e)};for(const e of h)Date.now()-Date.parse(e.dataset.added)<30*864e5&&e.classList.add("new");const i=h.map(e=>e.querySelector("a"));o(".random").addEventListener("click",e=>{e.currentTarget.href=i[Math.floor(Math.random()*i.length)].href});const v="flwe-games-played",C=()=>{try{const e=JSON.parse(localStorage.getItem(v));return Array.isArray(e)?e:[]}catch{return[]}};document.addEventListener("click",e=>{const a=e.target.closest?.("a")?.getAttribute("href"),t=e.target.closest?.("a")?.pathname;if(!(!a||!i.some(n=>n.pathname===t)))try{localStorage.setItem(v,JSON.stringify([t,...C().filter(n=>n!==t)].slice(0,5)))}catch{}});addEventListener("pageshow",()=>{const e=C().map(a=>i.find(t=>t.pathname===a)).filter(Boolean);o(".played").hidden=!e.length,o(".played ul").replaceChildren(...e.map(a=>{const t=document.createElement("li"),n=document.createElement("a");n.href=a.pathname;const m=document.createElement("img");return m.src=a.querySelector("img").src,m.alt="",n.append(m,a.querySelector("strong").textContent),t.append(n),t}))});
 </script></head>
-  <body class="portal">
+  <body>
     <div class="wrap">
       <header class="top">
         <h1><a class="logo" href="/games/" aria-label="flwe games"><span>f</span><span>l</span><span>w</span><span>e</span><b>games</b></a></h1>
@@ -21,6 +33,11 @@
           <input type="search" placeholder="Search games" aria-label="Search games" autocomplete="off">
           <a class="btn random" href="/blackbanner/">Random game</a>
         </form>
+        <div class="themes" role="group" aria-label="Theme">
+          <button type="button" data-theme="light" aria-label="Light" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg></button>
+          <button type="button" data-theme="dark" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg></button>
+          <button type="button" data-theme="retro">Retro</button>
+        </div>
       </header>
 
       <nav class="tabs" aria-label="Categories">
@@ -30,16 +47,17 @@
       <div class="cols">
         <main>
           <section class="box feature" aria-label="Featured games">
+            <img class="glow" src="/blackbanner/preview.jpg" alt="">
             <a class="big" href="/blackbanner/">
               <img src="/blackbanner/preview.jpg" alt="" width="640" height="360">
               <span class="bar"><span><strong>Black Banner</strong><small>Lead a Qin army or fight in it</small></span><span class="btn">Play</span></span>
             </a>
             <ul>
-              <li><a href="/blackbanner/" data-image="/blackbanner/preview.jpg" data-title="Black Banner" data-text="Lead a Qin army or fight in it" class="on"><img src="/blackbanner/preview.jpg" alt="" width="160" height="90"><span>Black Banner</span></a></li><li><a href="/smooshpit/" data-image="/smooshpit/preview.jpg" data-title="Smoosh Pit" data-text="Merge jelly monsters in 100 levels"><img src="/smooshpit/preview.jpg" alt="" width="160" height="90"><span>Smoosh Pit</span></a></li><li><a href="/tektonika/" data-image="/tektonika/preview.jpg" data-title="Tektonika" data-text="Three against three lane brawler"><img src="/tektonika/preview.jpg" alt="" width="160" height="90"><span>Tektonika</span></a></li><li><a href="/fusebox/" data-image="/fusebox/preview.jpg" data-title="Fusebox" data-text="Bomb arena for 1 to 8 players"><img src="/fusebox/preview.jpg" alt="" width="160" height="90"><span>Fusebox</span></a></li><li><a href="/brasswind/" data-image="/brasswind/preview.jpg" data-title="Brasswind" data-text="Steampunk airship battles"><img src="/brasswind/preview.jpg" alt="" width="160" height="90"><span>Brasswind</span></a></li>
+              <li><a href="/blackbanner/" data-image="/blackbanner/preview.jpg" data-title="Black Banner" data-text="Lead a Qin army or fight in it" class="on"><img src="/blackbanner/preview.jpg" alt="" width="160" height="90"><span>Black Banner<small>Lead a Qin army or fight in it</small></span></a></li><li><a href="/smooshpit/" data-image="/smooshpit/preview.jpg" data-title="Smoosh Pit" data-text="Merge jelly monsters in 100 levels"><img src="/smooshpit/preview.jpg" alt="" width="160" height="90"><span>Smoosh Pit<small>Merge jelly monsters in 100 levels</small></span></a></li><li><a href="/tektonika/" data-image="/tektonika/preview.jpg" data-title="Tektonika" data-text="Three against three lane brawler"><img src="/tektonika/preview.jpg" alt="" width="160" height="90"><span>Tektonika<small>Three against three lane brawler</small></span></a></li><li><a href="/fusebox/" data-image="/fusebox/preview.jpg" data-title="Fusebox" data-text="Bomb arena for 1 to 8 players"><img src="/fusebox/preview.jpg" alt="" width="160" height="90"><span>Fusebox<small>Bomb arena for 1 to 8 players</small></span></a></li><li><a href="/brasswind/" data-image="/brasswind/preview.jpg" data-title="Brasswind" data-text="Steampunk airship battles"><img src="/brasswind/preview.jpg" alt="" width="160" height="90"><span>Brasswind<small>Steampunk airship battles</small></span></a></li>
             </ul>
           </section>
 
-          <section class="box">
+          <section class="box games">
             <h2 id="list">All games</h2>
             <ul class="grid">
               <li data-tags="Action Strategy Multiplayer" data-added="2026-12-26">
@@ -79,7 +97,7 @@
         </main>
 
         <aside>
-          <section class="box">
+          <section class="box newest">
             <h2>New games</h2>
             <ol class="rank">
               <li><a href="/blackbanner/">Black Banner</a><time datetime="2026-12-26">26 Dec 2026</time></li><li><a href="/smooshpit/">Smoosh Pit</a><time datetime="2026-12-26">26 Dec 2026</time></li><li><a href="/tektonika/">Tektonika</a><time datetime="2026-12-24">24 Dec 2026</time></li><li><a href="/fusebox/">Fusebox</a><time datetime="2026-12-24">24 Dec 2026</time></li><li><a href="/brasswind/">Brasswind</a><time datetime="2026-12-24">24 Dec 2026</time></li>
@@ -89,7 +107,7 @@
             <h2>Last played</h2>
             <ul class="mini"></ul>
           </section>
-          <section class="box">
+          <section class="box links">
             <h2>Links</h2>
             <ul class="mini">
               <li><a href="https://www.ghoulschool.games/" target="_blank" rel="noopener noreferrer">Ghoul School Games</a></li>

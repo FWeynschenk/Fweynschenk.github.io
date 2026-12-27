@@ -10,7 +10,7 @@ const description = "Free browser games: action, strategy, puzzle and board game
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="modern">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -19,10 +19,22 @@ const description = "Free browser games: action, strategy, puzzle and board game
     <meta property="og:title" content="Games - flwe.nl" />
     <meta property="og:description" content={description} />
     <meta property="og:image" content="https://flwe.nl/smooshpit/preview.jpg" />
-    <meta name="theme-color" content="#0a56ad" />
+    <meta name="theme-color" content="#f4f5f7" data-for="light" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101216" data-for="dark" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // Runs before the page is drawn. Without a saved choice, light or dark follows the system.
+      function applyTheme(theme) {
+        const root = document.documentElement, colors = { light: "#f4f5f7", dark: "#101216", retro: "#0a56ad" };
+        root.className = theme === "retro" ? "retro" : "modern";
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+        else delete root.dataset.theme;
+        for (const m of document.querySelectorAll("meta[name=theme-color]")) m.content = colors[theme] || colors[m.dataset.for];
+      }
+      try { applyTheme(localStorage.getItem("flwe-games-theme")); } catch {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body class="portal">
+  <body>
     <div class="wrap">
       <header class="top">
         <h1><a class="logo" href="/games/" aria-label="flwe games">{[..."flwe"].map((c) => <span>{c}</span>)}<b>games</b></a></h1>
@@ -30,6 +42,11 @@ const description = "Free browser games: action, strategy, puzzle and board game
           <input type="search" placeholder="Search games" aria-label="Search games" autocomplete="off" />
           <a class="btn random" href={all[0].href}>Random game</a>
         </form>
+        <div class="themes" role="group" aria-label="Theme">
+          <button type="button" data-theme="light" aria-label="Light" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg></button>
+          <button type="button" data-theme="dark" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg></button>
+          <button type="button" data-theme="retro">Retro</button>
+        </div>
       </header>
 
       <nav class="tabs" aria-label="Categories">
@@ -39,18 +56,19 @@ const description = "Free browser games: action, strategy, puzzle and board game
       <div class="cols">
         <main>
           <section class="box feature" aria-label="Featured games">
+            <img class="glow" src={top[0].image} alt="" />
             <a class="big" href={top[0].href}>
               <img src={top[0].image} alt="" width="640" height="360" />
               <span class="bar"><span><strong>{top[0].title}</strong><small>{top[0].text}</small></span><span class="btn">Play</span></span>
             </a>
             <ul>
               {top.map((g, i) => (
-                <li><a href={g.href} data-image={g.image} data-title={g.title} data-text={g.text} class:list={{ on: !i }}><img src={g.image} alt="" width="160" height="90" /><span>{g.title}</span></a></li>
+                <li><a href={g.href} data-image={g.image} data-title={g.title} data-text={g.text} class:list={{ on: !i }}><img src={g.image} alt="" width="160" height="90" /><span>{g.title}<small>{g.text}</small></span></a></li>
               ))}
             </ul>
           </section>
 
-          <section class="box">
+          <section class="box games">
             <h2 id="list">All games</h2>
             <ul class="grid">
               {all.map((g) => (
@@ -65,7 +83,7 @@ const description = "Free browser games: action, strategy, puzzle and board game
         </main>
 
         <aside>
-          <section class="box">
+          <section class="box newest">
             <h2>New games</h2>
             <ol class="rank">
               {top.map((g) => <li><a href={g.href}>{g.title}</a><time datetime={g.added}>{day(g.added)}</time></li>)}
@@ -75,7 +93,7 @@ const description = "Free browser games: action, strategy, puzzle and board game
             <h2>Last played</h2>
             <ul class="mini"></ul>
           </section>
-          <section class="box">
+          <section class="box links">
             <h2>Links</h2>
             <ul class="mini">
               <li><a href="https://www.ghoulschool.games/" target="_blank" rel="noopener noreferrer">Ghoul School Games</a></li>
@@ -95,6 +113,23 @@ const description = "Free browser games: action, strategy, puzzle and board game
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
   const tiles = $$(".grid li"), tabs = $$(".tabs button"), search = $(".search input");
   let tag = "";
+
+  // Theme. Picking what the system already uses goes back to following the system.
+  const dark = matchMedia("(prefers-color-scheme: dark)"), themes = $$(".themes button");
+  const root = document.documentElement;
+  const system = () => dark.matches ? "dark" : "light";
+  const current = () => root.classList.contains("retro") ? "retro" : root.dataset.theme ?? system();
+  const mark = () => { for (const b of themes) b.setAttribute("aria-pressed", String(b.dataset.theme === current())); };
+  for (const b of themes) b.onclick = () => {
+    const pick = b.dataset.theme, save = pick === system() ? "" : pick;
+    if (pick === current()) return;
+    try { save ? localStorage.setItem("flwe-games-theme", save) : localStorage.removeItem("flwe-games-theme"); } catch {}
+    const change = () => { window.applyTheme(save); mark(); };
+    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(change);
+    else change();
+  };
+  dark.addEventListener("change", mark);
+  mark();
 
   // Categories and search
   function show() {
@@ -129,7 +164,7 @@ const description = "Free browser games: action, strategy, puzzle and board game
   const big = $(".big"), small = $$(".feature li a");
   for (const a of small) a.onpointerenter = a.onfocus = () => {
     big.href = a.href;
-    big.querySelector("img").src = a.dataset.image;
+    big.querySelector("img").src = $(".glow").src = a.dataset.image;
     big.querySelector("strong").textContent = a.dataset.title;
     big.querySelector("small").textContent = a.dataset.text;
     for (const s of small) s.classList.toggle("on", s === a);
@@ -154,7 +189,10 @@ const description = "Free browser games: action, strategy, puzzle and board game
     $(".played ul").replaceChildren(...played.map((l) => {
       const li = document.createElement("li"), a = document.createElement("a");
       a.href = l.pathname;
-      a.textContent = l.querySelector("strong").textContent;
+      const img = document.createElement("img");
+      img.src = l.querySelector("img").src;
+      img.alt = "";
+      a.append(img, l.querySelector("strong").textContent);
       li.append(a);
       return li;
     }));
@@ -162,81 +200,202 @@ const description = "Free browser games: action, strategy, puzzle and board game
 </script>
 
 <style is:global>
-  body.portal { margin: 0; padding: 12px 8px 24px; min-height: 100vh; background: #8fd0f5 linear-gradient(#0a4a98, #2f8fdc 320px, #8fd0f5 900px) no-repeat; font: 13px/1.4 Verdana, Geneva, Tahoma, sans-serif; color: #333; }
-  .portal [hidden] { display: none !important; }
-  .portal ul, .portal ol { list-style: none; margin: 0; padding: 0; }
-  .portal img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-  .portal a { color: #0a4fb3; text-decoration: underline; }
-  .portal a:hover { color: #d94a00; }
-  .portal :focus-visible { outline: 3px solid #ffd21f; outline-offset: 1px; box-shadow: 0 0 0 1px #333; }
-  .portal .wrap { max-width: 980px; margin: 0 auto; background: #fff; border: 3px solid #fff; border-radius: 12px; box-shadow: 0 2px 12px #00285a99; overflow: hidden; }
+  @font-face { font-family: Bricolage; src: url("/games/bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+  [hidden] { display: none !important; }
+  .themes svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-  .portal .top { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; padding: 12px 18px; border-radius: 9px 9px 0 0; background: linear-gradient(#5cb8f7, #1f86dd 50%, #0a6acb 50%, #0f7fe0); }
-  .portal .top h1 { margin: 0; }
-  .portal .logo, .portal .logo:hover { display: inline-flex; align-items: center; font: 900 50px/1 "Arial Rounded MT Bold", "Trebuchet MS", Verdana, sans-serif; letter-spacing: -1px; text-decoration: none; color: #fff; }
-  .portal .logo span { -webkit-text-stroke: 7px #fff; paint-order: stroke fill; filter: drop-shadow(0 3px 0 #06386f); }
-  .portal .logo span:nth-child(1) { color: #ff3b2f; transform: rotate(-8deg); }
-  .portal .logo span:nth-child(2) { color: #ff9a00; transform: translateY(-3px); }
-  .portal .logo span:nth-child(3) { color: #35a800; transform: rotate(5deg); }
-  .portal .logo span:nth-child(4) { color: #b02fd0; transform: rotate(-4deg) translateY(-2px); }
-  .portal .logo b { margin-left: 12px; font-size: 32px; color: #ffe14a; text-shadow: 0 2px 0 #06386f, 0 0 2px #06386f; }
-  .portal .search { display: flex; gap: 8px; margin: 0; }
-  .portal .search input { width: 180px; min-width: 0; padding: 6px 9px; font: inherit; color: #333; background: #fff; border: 2px solid #06488c; border-radius: 6px; box-shadow: inset 0 2px 3px #0003; }
-  .portal .btn, .portal .btn:hover { display: inline-block; padding: 6px 14px; font-weight: bold; white-space: nowrap; text-decoration: none; color: #4a2500; background: linear-gradient(#ffe88a, #ffc21a 50%, #ffa800 50%, #ffc53d); border: 2px solid #b86a00; border-radius: 7px; }
-  .portal .btn:hover, .portal .big:hover .btn { background: linear-gradient(#fff4c2, #ffd54f 50%, #ffbe2e 50%, #ffd76b); }
+  /* Modern, light and dark */
+  .modern {
+    color-scheme: light dark;
+    --bg: light-dark(#f4f5f7, #101216);
+    --card: light-dark(#fff, #1b1e25);
+    --line: light-dark(#dfe2e7, #2b303a);
+    --ink: light-dark(#14161a, #f2f3f5);
+    --soft: light-dark(#59606b, #a6adb9);
+    --sun: #ffc21a;
+    --head: Bricolage, system-ui, sans-serif;
+  }
+  .modern[data-theme="light"] { color-scheme: light; }
+  .modern[data-theme="dark"] { color-scheme: dark; }
+  .modern body { margin: 0; min-height: 100vh; overflow-x: clip; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .modern ul { list-style: none; margin: 0; padding: 0; }
+  .modern a { color: inherit; text-decoration: none; }
+  .modern img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .modern button { font: inherit; color: inherit; cursor: pointer; }
+  .modern :focus-visible { outline: 3px solid light-dark(#1769e0, #7fb2ff); outline-offset: 2px; }
+  .modern .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 
-  .portal .tabs { display: flex; flex-wrap: wrap; gap: 3px; padding: 6px 8px 0; background: #0a56ad; border-bottom: 4px solid #ffb300; }
-  .portal .tabs button { flex: 1 0 auto; padding: 7px 12px; font: bold 13px Verdana, Geneva, Tahoma, sans-serif; cursor: pointer; color: #fff; border: 0; border-radius: 7px 7px 0 0; background: linear-gradient(#3f8edb, #1c6cc0 50%, #0f5cae 50%, #1a6abc); }
-  .portal .tabs button:hover { background: linear-gradient(#5aa4ea, #2f7fd0 50%, #1f6dc0 50%, #2d7ccc); }
-  .portal .tabs button[aria-pressed="true"] { color: #4a2500; background: linear-gradient(#ffe88a, #ffc935 50%, #ffb300 50%); }
+  .modern .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 14px 0; background: var(--bg); }
+  .modern .top::before { content: ""; position: absolute; inset: 0 -50vw; z-index: -1; background: var(--bg); }
+  .modern .top h1 { margin: 0; }
+  .modern .logo { display: flex; font: 800 28px/1 var(--head); letter-spacing: -.03em; }
+  .modern .logo b { margin-left: 7px; font-weight: 400; }
+  .modern .search { flex: 1; display: flex; justify-content: flex-end; gap: 10px; margin: 0; }
+  .modern .search input { flex: 0 1 300px; min-width: 0; height: 42px; padding: 0 16px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 21px; }
+  .modern .search input::placeholder { color: var(--soft); opacity: 1; }
+  .modern .btn { display: inline-flex; align-items: center; height: 42px; padding: 0 20px; font-weight: 650; white-space: nowrap; color: #1f1700; background: var(--sun); border-radius: 21px; transition: background .15s; }
+  .modern .btn:hover, .modern .big:hover .btn { background: #ffd55c; }
+  .modern .search .btn { color: var(--ink); background: var(--card); border: 1px solid var(--line); }
+  .modern .search .btn:hover { border-color: var(--soft); }
+  .modern .themes { display: flex; padding: 3px; background: var(--card); border: 1px solid var(--line); border-radius: 21px; }
+  .modern .themes button { display: grid; place-items: center; min-width: 36px; height: 34px; padding: 0 9px; font-size: 14px; font-weight: 600; color: var(--soft); background: none; border: 0; border-radius: 17px; }
+  .modern .themes button:hover { color: var(--ink); }
+  .modern .themes button[aria-pressed="true"] { color: var(--bg); background: var(--ink); }
 
-  .portal .cols { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 10px; padding: 10px; background: #e4f2fc; }
-  .portal aside { order: -1; }
-  .portal .box { margin-bottom: 10px; background: #fff; border: 1px solid #7db8e6; border-radius: 8px; overflow: hidden; }
-  .portal .box h2 { margin: 0; padding: 5px 10px; font: bold 14px Verdana, Geneva, Tahoma, sans-serif; color: #fff; background: linear-gradient(#4fa9ee, #1f7fd6 50%, #0f6cc4 50%, #1f7fd6); }
+  .modern .tabs { display: flex; gap: 8px; margin: 4px -20px 18px; padding: 4px 20px; overflow-x: auto; scrollbar-width: none; }
+  .modern .tabs button { flex: none; height: 38px; padding: 0 16px; font-weight: 600; color: var(--soft); background: none; border: 1px solid var(--line); border-radius: 19px; }
+  .modern .tabs button:hover { color: var(--ink); border-color: var(--soft); }
+  .modern .tabs button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
 
-  .portal .feature { display: grid; grid-template-columns: minmax(0, 1fr) 122px; gap: 6px; padding: 6px; background: #0a56ad; }
-  .portal .big { position: relative; display: block; border-radius: 5px; overflow: hidden; }
-  .portal .big img { height: 100%; }
-  .portal .big .bar { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; color: #fff; background: #04244dd9; }
-  .portal .big strong { display: block; font-size: 20px; line-height: 1.2; }
-  .portal .big small { font-size: 13px; }
-  .portal .big .btn { padding: 8px 24px; font-size: 17px; }
-  .portal .feature ul { display: grid; gap: 5px; }
-  .portal .feature li a { position: relative; display: block; border: 2px solid #5ba6e6; border-radius: 5px; overflow: hidden; }
-  .portal .feature li a.on { border-color: #ffc21a; }
-  .portal .feature li span { position: absolute; inset: auto 0 0; padding: 1px 5px; font-size: 11px; font-weight: bold; color: #fff; background: #04244dd9; }
+  .modern .cols { display: flex; flex-direction: column; gap: 36px; }
+  .modern main, .modern aside { display: contents; }
+  .modern .played { order: 1; }
+  .modern .games { order: 2; }
+  .modern .links { order: 3; }
+  .modern .newest, .modern .links h2 { display: none; }
+  .modern h2 { margin: 0 0 14px; font: 700 26px/1.2 var(--head); letter-spacing: -.02em; }
 
-  .portal .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 10px; padding: 10px; }
-  .portal .grid li { position: relative; padding: 6px 6px 8px; text-align: center; border: 1px solid #c4dff4; border-radius: 7px; background: linear-gradient(#fff, #edf7fe); }
-  .portal .grid li:hover { border-color: #ffa800; background: #fff8dc; }
-  .portal .grid .pic { display: block; margin-bottom: 5px; border: 2px solid #1f7fd6; border-radius: 5px; overflow: hidden; }
-  .portal .grid li:hover .pic { border-color: #ffa800; }
-  .portal .grid strong { font-size: 14px; }
-  .portal .grid p { margin: 1px 0 0; font-size: 12px; }
-  .portal .grid .new::after { content: "New"; position: absolute; top: 2px; right: 2px; padding: 3px 9px; font-size: 12px; font-weight: bold; color: #fff; background: #d81e05; border: 2px solid #fff; border-radius: 12px; transform: rotate(8deg); }
-  .portal .none { margin: 0; padding: 30px 10px; text-align: center; }
+  .modern .feature { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; }
+  .modern .glow { position: absolute; inset: 6% 4%; z-index: -1; width: 92%; height: 92%; aspect-ratio: auto; filter: blur(60px) saturate(1.5); opacity: .45; pointer-events: none; }
+  .modern .big { display: flex; flex-direction: column; background: var(--card); border-radius: 20px; overflow: hidden; }
+  .modern .big img { flex: 1; min-height: 0; aspect-ratio: 2 / 1; }
+  .modern .big .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; }
+  .modern .big strong { display: block; font: 800 30px/1.1 var(--head); letter-spacing: -.02em; }
+  .modern .big small { font-size: 15px; color: var(--soft); }
+  .modern .big .btn { height: 48px; padding: 0 34px; font-size: 17px; border-radius: 24px; }
+  .modern .feature ul { display: grid; grid-auto-rows: 1fr; gap: 6px; padding: 8px; background: var(--card); border-radius: 20px; }
+  .modern .feature li a { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; gap: 13px; height: 100%; padding: 8px; border-radius: 13px; }
+  .modern .feature li a.on { background: var(--bg); }
+  .modern .feature li img { border-radius: 8px; }
+  .modern .feature li span { font-weight: 650; line-height: 1.25; }
+  .modern .feature li small { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; color: var(--soft); }
 
-  .portal .rank { counter-reset: n; }
-  .portal .rank li { display: grid; grid-template-columns: 22px 1fr; column-gap: 8px; padding: 6px 8px; counter-increment: n; border-top: 1px solid #dcecf8; }
-  .portal .rank li::before { content: counter(n); grid-row: span 2; align-self: center; line-height: 22px; font-weight: bold; text-align: center; color: #fff; background: #d95200; border-radius: 5px; }
-  .portal .rank a { font-weight: bold; }
-  .portal .rank time { grid-column: 2; font-size: 11px; color: #5a6672; }
-  .portal .mini li { padding: 6px 10px; border-top: 1px solid #dcecf8; }
+  .modern .played ul, .modern .links ul { display: flex; flex-wrap: wrap; gap: 10px; }
+  .modern .played a { display: flex; align-items: center; gap: 11px; padding: 6px 18px 6px 6px; font-weight: 600; background: var(--card); border: 1px solid var(--line); border-radius: 13px; }
+  .modern .played a:hover { border-color: var(--soft); }
+  .modern .played img { width: 64px; border-radius: 8px; }
 
-  .portal footer { padding: 9px 14px; font-size: 12px; text-align: center; color: #fff; background: #0a56ad; border-radius: 0 0 9px 9px; }
-  .portal footer a, .portal footer a:hover { margin-left: 10px; color: #ffe14a; }
+  .modern .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 26px 18px; }
+  .modern .grid li { position: relative; }
+  .modern .grid li a::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+  .modern .grid li a:focus-visible { outline: none; }
+  .modern .grid li a:focus-visible::after { outline: 3px solid light-dark(#1769e0, #7fb2ff); outline-offset: 4px; }
+  .modern .grid .pic { display: block; margin-bottom: 10px; border-radius: 16px; overflow: hidden; background: var(--card); }
+  .modern .grid .pic img { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  .modern .grid li:hover .pic img { transform: scale(1.05); }
+  .modern .grid strong { font: 700 18px/1.25 var(--head); letter-spacing: -.01em; }
+  .modern .grid p { margin: 2px 0 0; font-size: 14px; color: var(--soft); }
+  .modern .grid .new::before { content: "New"; position: absolute; top: 10px; left: 10px; z-index: 1; padding: 2px 10px; font-size: 13px; font-weight: 700; color: #1f1700; background: var(--sun); border-radius: 11px; pointer-events: none; }
+  .modern .none { margin: 0; padding: 50px 0; color: var(--soft); }
+
+  .modern .links { padding-top: 22px; border-top: 1px solid var(--line); }
+  .modern .links ul { gap: 8px 24px; }
+  .modern .links a, .modern footer a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+  .modern .links a:hover, .modern footer a:hover { text-decoration-color: currentColor; }
+  .modern footer { padding: 14px 0 36px; font-size: 14px; color: var(--soft); }
+  .modern footer a { margin-left: 14px; }
+
+  @media (max-width: 900px) {
+    .modern .feature { grid-template-columns: minmax(0, 1fr); }
+    .modern .feature ul { display: none; }
+  }
+  @media (max-width: 680px) {
+    .modern .wrap { padding: 0 14px; }
+    .modern .top { flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 10px 0; }
+    .modern .search { order: 1; flex: 1 1 100%; }
+    .modern .search input { flex: 1; font-size: 16px; }
+    .modern .tabs { margin: 2px -14px 12px; padding: 4px 14px; }
+    .modern .cols { gap: 28px; }
+    .modern .big .bar { padding: 13px 14px; }
+    .modern .big strong { font-size: 24px; }
+    .modern .big .btn { padding: 0 24px; }
+    .modern .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+    .modern .grid strong { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .modern .grid .pic img { transition: none; } }
+
+  /* Retro, like the Flash game sites of the 2000s */
+  .retro body { margin: 0; padding: 12px 8px 24px; min-height: 100vh; background: #8fd0f5 linear-gradient(#0a4a98, #2f8fdc 320px, #8fd0f5 900px) no-repeat; font: 13px/1.4 Verdana, Geneva, Tahoma, sans-serif; color: #333; }
+  .retro ul, .retro ol { list-style: none; margin: 0; padding: 0; }
+  .retro img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .retro a { color: #0a4fb3; text-decoration: underline; }
+  .retro a:hover { color: #d94a00; }
+  .retro :focus-visible { outline: 3px solid #ffd21f; outline-offset: 1px; box-shadow: 0 0 0 1px #333; }
+  .retro .wrap { max-width: 980px; margin: 0 auto; background: #fff; border: 3px solid #fff; border-radius: 12px; box-shadow: 0 2px 12px #00285a99; overflow: hidden; }
+
+  .retro .glow, .retro .feature li small, .retro .played img { display: none; }
+
+  .retro .top { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; padding: 12px 18px; border-radius: 9px 9px 0 0; background: linear-gradient(#5cb8f7, #1f86dd 50%, #0a6acb 50%, #0f7fe0); }
+  .retro .top h1 { margin: 0; }
+  .retro .logo, .retro .logo:hover { display: inline-flex; align-items: center; font: 900 50px/1 "Arial Rounded MT Bold", "Trebuchet MS", Verdana, sans-serif; letter-spacing: -1px; text-decoration: none; color: #fff; }
+  .retro .logo span { -webkit-text-stroke: 7px #fff; paint-order: stroke fill; filter: drop-shadow(0 3px 0 #06386f); }
+  .retro .logo span:nth-child(1) { color: #ff3b2f; transform: rotate(-8deg); }
+  .retro .logo span:nth-child(2) { color: #ff9a00; transform: translateY(-3px); }
+  .retro .logo span:nth-child(3) { color: #35a800; transform: rotate(5deg); }
+  .retro .logo span:nth-child(4) { color: #b02fd0; transform: rotate(-4deg) translateY(-2px); }
+  .retro .logo b { margin-left: 12px; font-size: 32px; color: #ffe14a; text-shadow: 0 2px 0 #06386f, 0 0 2px #06386f; }
+  .retro .search { display: flex; gap: 8px; margin: 0; }
+  .retro .search input { width: 180px; min-width: 0; padding: 6px 9px; font: inherit; color: #333; background: #fff; border: 2px solid #06488c; border-radius: 6px; box-shadow: inset 0 2px 3px #0003; }
+  .retro .btn, .retro .btn:hover { display: inline-block; padding: 6px 14px; font-weight: bold; white-space: nowrap; text-decoration: none; color: #4a2500; background: linear-gradient(#ffe88a, #ffc21a 50%, #ffa800 50%, #ffc53d); border: 2px solid #b86a00; border-radius: 7px; }
+  .retro .btn:hover, .retro .big:hover .btn { background: linear-gradient(#fff4c2, #ffd54f 50%, #ffbe2e 50%, #ffd76b); }
+
+  .retro .themes { display: flex; gap: 3px; }
+  .retro .themes button { display: grid; place-items: center; height: 34px; min-width: 34px; padding: 0 9px; font: bold 12px Verdana, Geneva, Tahoma, sans-serif; cursor: pointer; color: #fff; background: #0a56ad; border: 2px solid #06488c; border-radius: 6px; }
+  .retro .themes button:hover { background: #2f7fd0; }
+  .retro .themes button[aria-pressed="true"] { color: #4a2500; background: #ffc935; }
+
+  .retro .tabs { display: flex; flex-wrap: wrap; gap: 3px; padding: 6px 8px 0; background: #0a56ad; border-bottom: 4px solid #ffb300; }
+  .retro .tabs button { flex: 1 0 auto; padding: 7px 12px; font: bold 13px Verdana, Geneva, Tahoma, sans-serif; cursor: pointer; color: #fff; border: 0; border-radius: 7px 7px 0 0; background: linear-gradient(#3f8edb, #1c6cc0 50%, #0f5cae 50%, #1a6abc); }
+  .retro .tabs button:hover { background: linear-gradient(#5aa4ea, #2f7fd0 50%, #1f6dc0 50%, #2d7ccc); }
+  .retro .tabs button[aria-pressed="true"] { color: #4a2500; background: linear-gradient(#ffe88a, #ffc935 50%, #ffb300 50%); }
+
+  .retro .cols { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 10px; padding: 10px; background: #e4f2fc; }
+  .retro aside { order: -1; }
+  .retro .box { margin-bottom: 10px; background: #fff; border: 1px solid #7db8e6; border-radius: 8px; overflow: hidden; }
+  .retro .box h2 { margin: 0; padding: 5px 10px; font: bold 14px Verdana, Geneva, Tahoma, sans-serif; color: #fff; background: linear-gradient(#4fa9ee, #1f7fd6 50%, #0f6cc4 50%, #1f7fd6); }
+
+  .retro .feature { display: grid; grid-template-columns: minmax(0, 1fr) 122px; gap: 6px; padding: 6px; background: #0a56ad; }
+  .retro .big { position: relative; display: block; border-radius: 5px; overflow: hidden; }
+  .retro .big img { height: 100%; }
+  .retro .big .bar { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; color: #fff; background: #04244dd9; }
+  .retro .big strong { display: block; font-size: 20px; line-height: 1.2; }
+  .retro .big small { font-size: 13px; }
+  .retro .big .btn { padding: 8px 24px; font-size: 17px; }
+  .retro .feature ul { display: grid; gap: 5px; }
+  .retro .feature li a { position: relative; display: block; border: 2px solid #5ba6e6; border-radius: 5px; overflow: hidden; }
+  .retro .feature li a.on { border-color: #ffc21a; }
+  .retro .feature li span { position: absolute; inset: auto 0 0; padding: 1px 5px; font-size: 11px; font-weight: bold; color: #fff; background: #04244dd9; }
+
+  .retro .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 10px; padding: 10px; }
+  .retro .grid li { position: relative; padding: 6px 6px 8px; text-align: center; border: 1px solid #c4dff4; border-radius: 7px; background: linear-gradient(#fff, #edf7fe); }
+  .retro .grid li:hover { border-color: #ffa800; background: #fff8dc; }
+  .retro .grid .pic { display: block; margin-bottom: 5px; border: 2px solid #1f7fd6; border-radius: 5px; overflow: hidden; }
+  .retro .grid li:hover .pic { border-color: #ffa800; }
+  .retro .grid strong { font-size: 14px; }
+  .retro .grid p { margin: 1px 0 0; font-size: 12px; }
+  .retro .grid .new::after { content: "New"; position: absolute; top: 2px; right: 2px; padding: 3px 9px; font-size: 12px; font-weight: bold; color: #fff; background: #d81e05; border: 2px solid #fff; border-radius: 12px; transform: rotate(8deg); }
+  .retro .none { margin: 0; padding: 30px 10px; text-align: center; }
+
+  .retro .rank { counter-reset: n; }
+  .retro .rank li { display: grid; grid-template-columns: 22px 1fr; column-gap: 8px; padding: 6px 8px; counter-increment: n; border-top: 1px solid #dcecf8; }
+  .retro .rank li::before { content: counter(n); grid-row: span 2; align-self: center; line-height: 22px; font-weight: bold; text-align: center; color: #fff; background: #d95200; border-radius: 5px; }
+  .retro .rank a { font-weight: bold; }
+  .retro .rank time { grid-column: 2; font-size: 11px; color: #5a6672; }
+  .retro .mini li { padding: 6px 10px; border-top: 1px solid #dcecf8; }
+
+  .retro footer { padding: 9px 14px; font-size: 12px; text-align: center; color: #fff; background: #0a56ad; border-radius: 0 0 9px 9px; }
+  .retro footer a, .retro footer a:hover { margin-left: 10px; color: #ffe14a; }
 
   @media (max-width: 760px) {
-    .portal .cols { grid-template-columns: minmax(0, 1fr); padding: 6px; }
-    .portal aside { order: 0; }
-    .portal .search { flex: 1 1 100%; }
-    .portal .search input { flex: 1; font-size: 16px; }
-    .portal .logo, .portal .logo:hover { font-size: 42px; }
-    .portal .tabs button { padding: 9px 10px; }
-    .portal .feature { grid-template-columns: minmax(0, 1fr); }
-    .portal .feature ul { display: none; }
-    .portal .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 6px; }
-    .portal .mini a, .portal .rank a { display: block; padding: 3px 0; }
+    .retro .cols { grid-template-columns: minmax(0, 1fr); padding: 6px; }
+    .retro aside { order: 0; }
+    .retro .search { order: 1; flex: 1 1 100%; }
+    .retro .search input { flex: 1; font-size: 16px; }
+    .retro .logo, .retro .logo:hover { font-size: 42px; }
+    .retro .tabs button { padding: 9px 10px; }
+    .retro .feature { grid-template-columns: minmax(0, 1fr); }
+    .retro .feature ul { display: none; }
+    .retro .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 6px; }
+    .retro .mini a, .retro .rank a { display: block; padding: 3px 0; }
   }
 </style>
