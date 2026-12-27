@@ -1,8 +1,8 @@
 // The road through the worlds: a native scroller with painted ground and one button per level.
 import { S } from './save.js';
-import { MILES } from './data.js';
+import { MILES, MODES } from './data.js';
 import { WORLDS, SIZE } from './worlds.js';
-import { worldOf, hardness } from './levels.js';
+import { worldOf, hardness, modeOf } from './levels.js';
 import { land, beast } from './scenery.js';
 import { W, H } from './sim.js';
 import { $, ico, face, hydrate } from './ui.js';
@@ -45,7 +45,7 @@ export function build(level = S.level) {
     html += `<div class="sign" style="top:${top(k * TALL + 62)}px;left:${px(0.5)}px"><b>${w.name}</b><span>${open ? `${starsIn(k)} of ${SIZE * 3} ${ico('star')}` : `${ico('lock')} Level ${k * SIZE + 1}`}</span></div>`;
     for (let i = 1; i <= SIZE; i++) {
       const n = k * SIZE + i, cls = n < S.level ? 'done' : n === S.level ? 'now' : 'shut', st = S.stars[n] || 0;
-      html += `<button class="node ${cls} h${hardness(n)}" data-n="${n}" aria-label="Level ${n}${cls === 'shut' ? ', locked' : cls === 'done' ? `, ${st} of 3 stars` : ''}" style="left:${px(nodeX(n))}px;top:${top(nodeUp(n))}px">${n}${cls === 'done' && st ? `<i>${[1, 2, 3].map(q => ico('star', q <= st ? '' : 'off')).join('')}</i>` : ''}</button>`;
+      html += `<button class="node ${cls} h${hardness(n)}" data-n="${n}" aria-label="Level ${n}, ${MODES[modeOf(n)][0]}${cls === 'shut' ? ', locked' : cls === 'done' ? `, ${st} of 3 stars` : ''}" style="left:${px(nodeX(n))}px;top:${top(nodeUp(n))}px">${n}${cls === 'done' && st ? `<i>${[1, 2, 3].map(q => ico('star', q <= st ? '' : 'off')).join('')}</i>` : ''}${MODES[modeOf(n)][1] ? `<em>${ico(MODES[modeOf(n)][1])}</em>` : ''}</button>`;
       if (i % 5 === 0) {
         const side = i === SIZE ? 0.3 : nodeX(n) < 0.5 ? 0.3 : -0.3, got = S.miles.includes(n), rdy = mileOpen(n);
         html += `<button class="gift ${i === SIZE ? 'big' : ''} ${got ? 'got' : rdy ? 'ready' : ''}" data-g="${n}" aria-label="Gift for level ${n}${got ? ', taken' : ''}" style="left:${px(nodeX(n) + side)}px;top:${top(nodeUp(n))}px">${ico(got ? 'check' : i === SIZE ? 'chest' : 'gift')}</button>`;

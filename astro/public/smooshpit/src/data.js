@@ -51,4 +51,18 @@ export const SKINS = [
   { id: 'royal', name: 'Royal court', coins: 9000 },
 ];
 
+// [name, map icon, hint]
+export const MODES = {
+  make: ['Smoosh up', '', 'Smoosh your way up to what is shown.'],
+  wild: ['Star power', 'star', 'Star jellies smoosh with any jelly they touch.'],
+  score: ['Point hunt', 'target', 'Several smooshes from one drop make a combo, and combos multiply points.'],
+  free: ['Rescue', 'lock', 'Smoosh right next to a shell to open it.'],
+  rock: ['Rock breaker', 'rock', 'Smoosh right next to a rock to smash it. Bombs work too.'],
+  egg: ['Egg run', 'egg', 'Smoosh away what is underneath. Eggs are safe on the floor.'],
+  rush: ['Rush', 'clock', 'As many drops as you like, but the clock is ticking. It starts with your first drop.'],
+  mix: ['Big mix', 'bomb', 'Stars smoosh with any jelly. Bombs clear rocks and small jellies.'],
+  duo: ['Double job', 'two', ''],
+  boss: ['Pest fight', 'pest', 'Smoosh right next to it to hurt it. Bigger smooshes and bombs hurt more.'],
+};
+
 export const NAMES = ['Pip', 'Nub', 'Bibble', 'Moss', 'Glug', 'Blub', 'Grump', 'Chonk', 'Brute', 'King Smoosh'];

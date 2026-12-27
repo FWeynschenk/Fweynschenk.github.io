@@ -41,6 +41,7 @@ h1{margin:0;text-align:center;font-size:clamp(38px,13vw,58px);line-height:1;colo
 .node.now{background:var(--pink);color:#fff;box-shadow:0 6px 0 var(--deep),0 0 0 6px #fff;width:72px;height:66px;margin:-33px 0 0 -36px;font-size:28px}
 .node i{position:absolute;left:50%;top:78%;transform:translateX(-50%);display:flex;background:var(--ink);border-radius:10px;padding:2px 5px}
 .node svg{width:15px;height:15px;color:#ffc21f}.node .off{color:#7d6590}
+.node em{position:absolute;right:-13px;top:-9px;width:30px;height:30px;border-radius:50%;background:#ffc21f;color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 0 rgba(42,16,64,.5)}.node em svg{width:19px;height:19px;color:inherit}.node em svg path[fill]{fill:var(--ink)}
 .gift{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:16px;background:var(--cream);color:var(--pink);box-shadow:0 5px 0 rgba(42,16,64,.5);display:grid;place-items:center}
 .gift svg{width:34px;height:34px}.gift.big{width:68px;height:68px;margin:-34px 0 0 -34px;background:#ffc21f;color:#8a3b00}.gift.big svg{width:44px;height:44px}
 .gift.got{background:rgba(255,255,255,.75);color:var(--teal)}
@@ -96,6 +97,8 @@ dialog .x{width:44px;height:44px;border-radius:50%;background:var(--sand);displa
 .pics{display:flex;justify-content:center;gap:14px}
 .pics div{text-align:center;font:400 22px/1.1 "Lilita One",sans-serif}
 .pics canvas{display:block;width:92px;height:92px}
+.pics svg{display:block;width:72px;height:72px;margin:10px auto;color:var(--teal)}
+#goals svg{width:26px;height:26px;margin:0 4px 0 7px;color:var(--teal)}
 .stars{display:flex;justify-content:center;gap:6px}
 .stars svg{width:62px;height:62px;color:#e5cf9a}.stars .on{color:#ffab00}
 .row{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:10px 12px}
@@ -124,3 +127,4 @@ dialog .x{width:44px;height:44px;border-radius:50%;background:var(--sand);displa
 summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:800;cursor:pointer;list-style:none}summary::after{content:"+";font-size:24px}details[open] summary::after{content:"\2212"}summary::-webkit-details-marker{display:none}
 @media(max-height:640px){h1{font-size:34px}.go.big{min-height:54px;font-size:23px}#tiles button{min-height:62px}#home,#hud{gap:7px}}
 @media(prefers-reduced-motion:reduce){dialog[open],.gift.ready,#me canvas{animation:none}}
+@media(max-width:380px){dialog .go{font-size:18px;padding-inline:12px}dialog .go small{font-size:13px}}

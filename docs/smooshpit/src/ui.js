@@ -23,10 +23,19 @@ const P = {
   chest: '<path d="M3 11V9a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v2z"/><path fill-rule="evenodd" d="M3 12.500h6V15h6v-2.500h6V20H3zM10.500 11h3v3h-3z"/>',
   map: '<path d="M3 5l6-2v16l-6 2zM10.500 3l4 2v16l-4-2zM16 5l5-2v16l-5 2z"/>',
   lock: '<path d="M6 10V8a6 6 0 0 1 12 0v2h1.500v11h-15V10zm3 0h6V8a3 3 0 0 0-6 0z"/>',
+  target: '<path fill-rule="evenodd" d="M12 1.500l3.200 6.700 7.300 1-5.300 5.100 1.300 7.300L12 18l-6.500 3.600 1.300-7.300L1.500 9.200l7.300-1z" fill="#ffab00"/>',
+  egg: '<path d="M12 2c4 0 7 6.500 7 11.500A6.800 6.800 0 0 1 12 21a6.800 6.800 0 0 1-7-7.500C5 8.500 8 2 12 2z"/>',
+  rock: '<path d="M7 4l8-1 6 7-2 9-9 2-7-6 1-7z"/>',
+  clock: '<path fill-rule="evenodd" d="M12 2a10 10 0 1 0 .1 0zm-1.500 4h3v5.500l4 2.500-1.500 2.500-5.500-3.300z"/>',
+  bomb: '<circle cx="10.500" cy="14" r="8"/><path d="M15 8l3-4 4 1" stroke="currentColor" stroke-width="2.600" fill="none"/>',
+  two: '<circle cx="7.500" cy="12" r="6"/><circle cx="17" cy="12" r="5.500"/>',
+  pest: '<path fill-rule="evenodd" d="M12 1l2 3 3.500-1.500.5 3.700 3.700.8L20 10.300 23 12.500l-3 2 1.200 3.500-3.700.3-.8 3.700-3.200-1.800L11 23l-1.700-3.200L5.700 21l-.4-3.700L1.500 16.500 3.500 13 1 10.500 4.400 9 4 5.300l3.700.2L9 2zM7 9.500l4 2-3.500 2zM17 9.500l-4 2 3.500 2zM8 16.500h8l-4 2.500z"/>',
   noad: '<path d="M3 5h18v12H3zM8 19h8v2.500H8z"/><path d="M4 21L20 2" stroke="#ff2d6f" stroke-width="3" stroke-linecap="round"/>',
 };
 export const ico = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 export const face = (t, skin = '') => `<canvas data-j="${t}" data-s="${skin}"></canvas>`;
+// Picture for a goal: a jelly size, or one of the named kinds
+export const goalPic = t => typeof t === 'number' ? face(t) : { egg: face(-1), rock: face(-2), boss: face(-3), free: ico('lock'), score: ico('target') }[t];
 export const hydrate = root => root.querySelectorAll('canvas[data-j]').forEach(c => icon(c, +c.dataset.j, c.dataset.s || S.skin));
 
 // Opens a dialog and resolves with the data-r value of the button pressed, or null when closed.
