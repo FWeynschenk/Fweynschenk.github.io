@@ -46,7 +46,7 @@ export const games = [
     description: "3D physics tower defence with a deck of cards. Draw a hand each wave and knock the gnomes off the road. Includes a campaign of 120 levels in ten biomes and a daily road with its own rule. \n GitHub.",
     descriptionLinks: github("gnomefall"),
     icon: "🍄",
-    play: { text: "Knock gnomes off the road in 120 levels", image: "/gnomefall/preview.jpg", added: "2026-12-24", tags: ["Strategy"] }
+    play: { text: "Knock gnomes off the road in 120 levels", image: "/gnomefall/preview.jpg", added: "2026-12-24", tags: ["Strategy", "Mobile"] }
   },
   {
     title: "Smoosh Pit",
