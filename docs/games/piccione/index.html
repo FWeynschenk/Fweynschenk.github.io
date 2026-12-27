@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" class="modern">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Piccione: pigeon launch game - play free</title>
+<meta name="description" content="A gondolier tosses a lazy pigeon in the air and hits it with his oar. Time the hit, then steer onto parasols, let opera singers throw you on and skip across the water. Free in the browser.">
+<link rel="canonical" href="https://flwe.nl/games/piccione/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="flwe.nl">
+<meta property="og:title" content="Piccione: pigeon launch game - play free">
+<meta property="og:description" content="A gondolier tosses a lazy pigeon in the air and hits it with his oar. Time the hit, then steer onto parasols, let opera singers throw you on and skip across the water. Free in the browser.">
+<meta property="og:url" content="https://flwe.nl/games/piccione/">
+<meta property="og:image" content="https://flwe.nl/piccione/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Piccione","url":"https://flwe.nl/piccione/","image":"https://flwe.nl/piccione/preview.jpg","description":"A gondolier tosses a lazy pigeon in the air and hits it with his oar. Time the hit, then steer onto parasols, let opera singers throw you on and skip across the water.","genre":["Action"],"playMode":["SinglePlayer"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":1},"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","datePublished":"2026-12-27","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"},"author":{"@type":"Person","name":"Ferdinand Weynschenk","url":"https://flwe.nl/"}}</script>
+    <meta name="theme-color" content="#f4f5f7" data-for="light" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#101216" data-for="dark" media="(prefers-color-scheme: dark)">
+    <script>
+      // Runs before the page is drawn. Without a saved choice, light or dark follows the system.
+      function applyTheme(theme) {
+        const root = document.documentElement, colors = { light: "#f4f5f7", dark: "#101216", retro: "#0a56ad" };
+        root.className = theme === "retro" ? "retro" : "modern";
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+        else delete root.dataset.theme;
+        for (const m of document.querySelectorAll("meta[name=theme-color]")) m.content = colors[theme] || colors[m.dataset.for];
+      }
+      try { applyTheme(localStorage.getItem("flwe-games-theme")); } catch {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/_astro/games.85d85112.css" />
+<link rel="stylesheet" href="/_astro/games.b986d4a4.css" /><script type="module" src="/_astro/hoisted.30132635.js"></script></head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="name"><a class="logo" href="/games/" aria-label="flwe games"><span>f</span><span>l</span><span>w</span><span>e</span> <b>games</b></a></div>
+        
+        <div class="themes" role="group" aria-label="Theme">
+          <button type="button" data-theme="light" aria-label="Light" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg></button>
+          <button type="button" data-theme="dark" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg></button>
+          <button type="button" data-theme="retro">Retro</button>
+        </div>
+      </header>
+      
+  <main class="game">
+    <nav class="back"><a href="/games/">All games</a></nav>
+    <section class="box intro">
+      <a class="shot" data-play href="/piccione/"><img src="/piccione/preview.jpg" alt="Piccione game" width="1200" height="675"></a>
+      <div class="side">
+        <h1>Piccione</h1>
+        <p>Whack a fat pigeon across Italy</p>
+        <a class="btn" data-play href="/piccione/">Play</a>
+        <dl><div><dt>Players</dt><dd>1</dd></div><div><dt>Device</dt><dd>Phone, tablet or computer</dd></div><div><dt>Category</dt><dd>Action, Mobile</dd></div><div><dt>Price</dt><dd>Free</dd></div></dl>
+        <a class="source" href="https://github.com/FWeynschenk/piccione" target="_blank" rel="noopener noreferrer">Source code</a>
+      </div>
+    </section>
+    <div class="pair">
+      <section class="box text">
+        <h2>About</h2>
+        <p>A gondolier tosses a lazy pigeon in the air and hits it with his oar. Time the hit, then steer onto parasols, let opera singers throw you on and skip across the water.</p><p>There are 32 levels along one canal through Venice, Murano, Florence and Rome. Fly far, smash crates and vases, eat crumbs or land on a cake. Every region ends with a boss, and an endless canal opens behind it.</p><p>Coins buy ten upgrades, from a heavier oar to espresso and a gang of pigeons. Nine hats each do something of their own.</p>
+      </section>
+      <section class="box keys">
+        <h2>Controls</h2>
+        <dl><div><dt>Drag, let go</dt><dd>Aim and toss</dd></div><div><dt>Tap in the ring</dt><dd>Hit</dd></div><div><dt>Slide</dt><dd>Steer</dd></div><div><dt>Tap</dt><dd>Flap</dd></div><div><dt>Swipe down</dt><dd>Slam</dd></div><div><dt>Swipe up</dt><dd>Espresso</dd></div></dl>
+      </section>
+    </div>
+    <section class="box games">
+      <h2>More games</h2>
+      <ul class="grid">
+        <li>
+            <a href="/games/fusebox/"><span class="pic"><img src="/fusebox/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Fusebox</strong></a>
+            <p>Bomb arena for 1 to 8 players</p>
+          </li><li>
+            <a href="/games/kusari/"><span class="pic"><img src="/kusari/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Kusari</strong></a>
+            <p>Build a mosaic town with chain-made bridges</p>
+          </li><li>
+            <a href="/games/blackbanner/"><span class="pic"><img src="/blackbanner/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Black Banner</strong></a>
+            <p>Lead a Qin army or fight in it</p>
+          </li><li>
+            <a href="/games/tektonika/"><span class="pic"><img src="/tektonika/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Tektonika</strong></a>
+            <p>Three against three lane brawler</p>
+          </li>
+      </ul>
+    </section>
+  </main>
+
+      <footer>&copy; 2026 Ferdinand Weynschenk <a href="mailto:info@flwe.nl">Contact</a></footer>
+    </div>
+  </body></html>

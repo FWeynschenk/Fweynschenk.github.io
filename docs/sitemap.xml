@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://flwe.nl/</loc></url>
   <url><loc>https://flwe.nl/games/</loc></url>
+  <url><loc>https://flwe.nl/piccione/</loc></url>
   <url><loc>https://flwe.nl/kusari/</loc></url>
   <url><loc>https://flwe.nl/blackbanner/</loc></url>
   <url><loc>https://flwe.nl/tektonika/</loc></url>
@@ -13,6 +14,7 @@
   <url><loc>https://flwe.nl/hex/</loc></url>
   <url><loc>https://flwe.nl/connect4/</loc></url>
   <url><loc>https://flwe.nl/lobby/</loc></url>
+  <url><loc>https://flwe.nl/games/piccione/</loc></url>
   <url><loc>https://flwe.nl/games/kusari/</loc></url>
   <url><loc>https://flwe.nl/games/blackbanner/</loc></url>
   <url><loc>https://flwe.nl/games/tektonika/</loc></url>

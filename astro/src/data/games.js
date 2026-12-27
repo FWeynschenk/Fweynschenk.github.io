@@ -5,6 +5,25 @@ const github = (repo) => ({ "GitHub": `https://github.com/FWeynschenk/${repo}` }
 
 export const games = [
   {
+    title: "Piccione",
+    href: "/piccione/",
+    is3d: true,
+    description: "3D launch game with real physics, made for phones. A gondolier whacks a fat pigeon through Venice, Murano, Florence and Rome. Bounce off parasols and opera singers, smash things, and buy upgrades and hats. Includes 32 levels and four bosses. \n GitHub.",
+    descriptionLinks: github("piccione"),
+    icon: "🐦",
+    play: {
+      text: "Whack a fat pigeon across Italy", image: "/piccione/preview.jpg", added: "2026-12-27", tags: ["Action", "Mobile"],
+      min: 1, max: 1, players: "1", device: "Phone, tablet or computer",
+      seo: "Piccione: pigeon launch game",
+      about: [
+        "A gondolier tosses a lazy pigeon in the air and hits it with his oar. Time the hit, then steer onto parasols, let opera singers throw you on and skip across the water.",
+        "There are 32 levels along one canal through Venice, Murano, Florence and Rome. Fly far, smash crates and vases, eat crumbs or land on a cake. Every region ends with a boss, and an endless canal opens behind it.",
+        "Coins buy ten upgrades, from a heavier oar to espresso and a gang of pigeons. Nine hats each do something of their own."
+      ],
+      controls: [["Drag, let go", "Aim and toss"], ["Tap in the ring", "Hit"], ["Slide", "Steer"], ["Tap", "Flap"], ["Swipe down", "Slam"], ["Swipe up", "Espresso"]]
+    }
+  },
+  {
     title: "Kusari",
     href: "/kusari/",
     is3d: true,
