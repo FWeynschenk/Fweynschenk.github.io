@@ -1,0 +1,242 @@
+---
+import { games } from "../data/games.js";
+
+const all = games.filter((g) => g.play).map((g) => ({ ...g, ...g.play }));
+const newest = [...all].sort((a, b) => b.added.localeCompare(a.added));
+const top = newest.slice(0, 5);
+const tabs = ["All games", "Action", "Strategy", "Puzzle", "Board", "Multiplayer", "Mobile"];
+const day = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const description = "Free browser games: action, strategy, puzzle and board games, alone or online.";
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Games - flwe.nl</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content="Games - flwe.nl" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://flwe.nl/smooshpit/preview.jpg" />
+    <meta name="theme-color" content="#0a56ad" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="portal">
+    <div class="wrap">
+      <header class="top">
+        <h1><a class="logo" href="/games/" aria-label="flwe games">{[..."flwe"].map((c) => <span>{c}</span>)}<b>games</b></a></h1>
+        <form class="search" role="search">
+          <input type="search" placeholder="Search games" aria-label="Search games" autocomplete="off" />
+          <a class="btn random" href={all[0].href}>Random game</a>
+        </form>
+      </header>
+
+      <nav class="tabs" aria-label="Categories">
+        {tabs.map((t, i) => <button type="button" data-tag={i ? t : ""} aria-pressed={i ? "false" : "true"}>{t}</button>)}
+      </nav>
+
+      <div class="cols">
+        <main>
+          <section class="box feature" aria-label="Featured games">
+            <a class="big" href={top[0].href}>
+              <img src={top[0].image} alt="" width="640" height="360" />
+              <span class="bar"><span><strong>{top[0].title}</strong><small>{top[0].text}</small></span><span class="btn">Play</span></span>
+            </a>
+            <ul>
+              {top.map((g, i) => (
+                <li><a href={g.href} data-image={g.image} data-title={g.title} data-text={g.text} class:list={{ on: !i }}><img src={g.image} alt="" width="160" height="90" /><span>{g.title}</span></a></li>
+              ))}
+            </ul>
+          </section>
+
+          <section class="box">
+            <h2 id="list">All games</h2>
+            <ul class="grid">
+              {all.map((g) => (
+                <li data-tags={g.tags.join(" ")} data-added={g.added}>
+                  <a href={g.href}><span class="pic"><img src={g.image} alt="" width="320" height="180" loading="lazy" /></span><strong>{g.title}</strong></a>
+                  <p>{g.text}</p>
+                </li>
+              ))}
+            </ul>
+            <p class="none" hidden>No games found</p>
+          </section>
+        </main>
+
+        <aside>
+          <section class="box">
+            <h2>New games</h2>
+            <ol class="rank">
+              {top.map((g) => <li><a href={g.href}>{g.title}</a><time datetime={g.added}>{day(g.added)}</time></li>)}
+            </ol>
+          </section>
+          <section class="box played" hidden>
+            <h2>Last played</h2>
+            <ul class="mini"></ul>
+          </section>
+          <section class="box">
+            <h2>Links</h2>
+            <ul class="mini">
+              <li><a href="https://www.ghoulschool.games/" target="_blank" rel="noopener noreferrer">Ghoul School Games</a></li>
+              <li><a href="https://github.com/FWeynschenk" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="/">flwe.nl</a></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <footer>&copy; {new Date().getFullYear()} Ferdinand Weynschenk <a href="mailto:info@flwe.nl">Contact</a></footer>
+    </div>
+  </body>
+</html>
+
+<script>
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const tiles = $$(".grid li"), tabs = $$(".tabs button"), search = $(".search input");
+  let tag = "";
+
+  // Categories and search
+  function show() {
+    const q = search.value.trim().toLowerCase();
+    let n = 0;
+    for (const t of tiles) {
+      t.hidden = !((!tag || t.dataset.tags.split(" ").includes(tag)) && t.textContent.toLowerCase().includes(q));
+      if (!t.hidden) n++;
+    }
+    for (const b of tabs) b.setAttribute("aria-pressed", String(b.dataset.tag === tag));
+    $("#list").textContent = tabs.find((b) => b.dataset.tag === tag).textContent;
+    $(".feature").hidden = !!(tag || q);
+    $(".none").hidden = n > 0;
+  }
+  function fromAddress() {
+    const h = location.hash.slice(1).toLowerCase();
+    tag = tabs.find((b) => b.dataset.tag.toLowerCase() === h)?.dataset.tag ?? "";
+    show();
+  }
+  for (const b of tabs) b.onclick = () => {
+    tag = b.dataset.tag;
+    search.value = "";
+    history.replaceState(null, "", tag ? "#" + tag.toLowerCase() : location.pathname);
+    show();
+  };
+  search.oninput = show;
+  $(".search").onsubmit = (e) => { e.preventDefault(); show(); };
+  addEventListener("hashchange", fromAddress);
+  addEventListener("pageshow", fromAddress);
+
+  // Featured: pointing at a small picture shows it large
+  const big = $(".big"), small = $$(".feature li a");
+  for (const a of small) a.onpointerenter = a.onfocus = () => {
+    big.href = a.href;
+    big.querySelector("img").src = a.dataset.image;
+    big.querySelector("strong").textContent = a.dataset.title;
+    big.querySelector("small").textContent = a.dataset.text;
+    for (const s of small) s.classList.toggle("on", s === a);
+  };
+
+  for (const t of tiles) if (Date.now() - Date.parse(t.dataset.added) < 30 * 864e5) t.classList.add("new");
+
+  // Random game, and the list of games played on this device
+  const links = tiles.map((t) => t.querySelector("a"));
+  $(".random").addEventListener("click", (e) => { e.currentTarget.href = links[Math.floor(Math.random() * links.length)].href; });
+
+  const KEY = "flwe-games-played";
+  const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : []; } catch { return []; } };
+  document.addEventListener("click", (e) => {
+    const path = e.target.closest?.("a")?.getAttribute("href"), to = e.target.closest?.("a")?.pathname;
+    if (!path || !links.some((l) => l.pathname === to)) return;
+    try { localStorage.setItem(KEY, JSON.stringify([to, ...read().filter((p) => p !== to)].slice(0, 5))); } catch {}
+  });
+  addEventListener("pageshow", () => {
+    const played = read().map((p) => links.find((l) => l.pathname === p)).filter(Boolean);
+    $(".played").hidden = !played.length;
+    $(".played ul").replaceChildren(...played.map((l) => {
+      const li = document.createElement("li"), a = document.createElement("a");
+      a.href = l.pathname;
+      a.textContent = l.querySelector("strong").textContent;
+      li.append(a);
+      return li;
+    }));
+  });
+</script>
+
+<style is:global>
+  body.portal { margin: 0; padding: 12px 8px 24px; min-height: 100vh; background: #8fd0f5 linear-gradient(#0a4a98, #2f8fdc 320px, #8fd0f5 900px) no-repeat; font: 13px/1.4 Verdana, Geneva, Tahoma, sans-serif; color: #333; }
+  .portal [hidden] { display: none !important; }
+  .portal ul, .portal ol { list-style: none; margin: 0; padding: 0; }
+  .portal img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .portal a { color: #0a4fb3; text-decoration: underline; }
+  .portal a:hover { color: #d94a00; }
+  .portal :focus-visible { outline: 3px solid #ffd21f; outline-offset: 1px; box-shadow: 0 0 0 1px #333; }
+  .portal .wrap { max-width: 980px; margin: 0 auto; background: #fff; border: 3px solid #fff; border-radius: 12px; box-shadow: 0 2px 12px #00285a99; overflow: hidden; }
+
+  .portal .top { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; padding: 12px 18px; border-radius: 9px 9px 0 0; background: linear-gradient(#5cb8f7, #1f86dd 50%, #0a6acb 50%, #0f7fe0); }
+  .portal .top h1 { margin: 0; }
+  .portal .logo, .portal .logo:hover { display: inline-flex; align-items: center; font: 900 50px/1 "Arial Rounded MT Bold", "Trebuchet MS", Verdana, sans-serif; letter-spacing: -1px; text-decoration: none; color: #fff; }
+  .portal .logo span { -webkit-text-stroke: 7px #fff; paint-order: stroke fill; filter: drop-shadow(0 3px 0 #06386f); }
+  .portal .logo span:nth-child(1) { color: #ff3b2f; transform: rotate(-8deg); }
+  .portal .logo span:nth-child(2) { color: #ff9a00; transform: translateY(-3px); }
+  .portal .logo span:nth-child(3) { color: #35a800; transform: rotate(5deg); }
+  .portal .logo span:nth-child(4) { color: #b02fd0; transform: rotate(-4deg) translateY(-2px); }
+  .portal .logo b { margin-left: 12px; font-size: 32px; color: #ffe14a; text-shadow: 0 2px 0 #06386f, 0 0 2px #06386f; }
+  .portal .search { display: flex; gap: 8px; margin: 0; }
+  .portal .search input { width: 180px; min-width: 0; padding: 6px 9px; font: inherit; color: #333; background: #fff; border: 2px solid #06488c; border-radius: 6px; box-shadow: inset 0 2px 3px #0003; }
+  .portal .btn, .portal .btn:hover { display: inline-block; padding: 6px 14px; font-weight: bold; white-space: nowrap; text-decoration: none; color: #4a2500; background: linear-gradient(#ffe88a, #ffc21a 50%, #ffa800 50%, #ffc53d); border: 2px solid #b86a00; border-radius: 7px; }
+  .portal .btn:hover, .portal .big:hover .btn { background: linear-gradient(#fff4c2, #ffd54f 50%, #ffbe2e 50%, #ffd76b); }
+
+  .portal .tabs { display: flex; flex-wrap: wrap; gap: 3px; padding: 6px 8px 0; background: #0a56ad; border-bottom: 4px solid #ffb300; }
+  .portal .tabs button { flex: 1 0 auto; padding: 7px 12px; font: bold 13px Verdana, Geneva, Tahoma, sans-serif; cursor: pointer; color: #fff; border: 0; border-radius: 7px 7px 0 0; background: linear-gradient(#3f8edb, #1c6cc0 50%, #0f5cae 50%, #1a6abc); }
+  .portal .tabs button:hover { background: linear-gradient(#5aa4ea, #2f7fd0 50%, #1f6dc0 50%, #2d7ccc); }
+  .portal .tabs button[aria-pressed="true"] { color: #4a2500; background: linear-gradient(#ffe88a, #ffc935 50%, #ffb300 50%); }
+
+  .portal .cols { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 10px; padding: 10px; background: #e4f2fc; }
+  .portal aside { order: -1; }
+  .portal .box { margin-bottom: 10px; background: #fff; border: 1px solid #7db8e6; border-radius: 8px; overflow: hidden; }
+  .portal .box h2 { margin: 0; padding: 5px 10px; font: bold 14px Verdana, Geneva, Tahoma, sans-serif; color: #fff; background: linear-gradient(#4fa9ee, #1f7fd6 50%, #0f6cc4 50%, #1f7fd6); }
+
+  .portal .feature { display: grid; grid-template-columns: minmax(0, 1fr) 122px; gap: 6px; padding: 6px; background: #0a56ad; }
+  .portal .big { position: relative; display: block; border-radius: 5px; overflow: hidden; }
+  .portal .big img { height: 100%; }
+  .portal .big .bar { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; color: #fff; background: #04244dd9; }
+  .portal .big strong { display: block; font-size: 20px; line-height: 1.2; }
+  .portal .big small { font-size: 13px; }
+  .portal .big .btn { padding: 8px 24px; font-size: 17px; }
+  .portal .feature ul { display: grid; gap: 5px; }
+  .portal .feature li a { position: relative; display: block; border: 2px solid #5ba6e6; border-radius: 5px; overflow: hidden; }
+  .portal .feature li a.on { border-color: #ffc21a; }
+  .portal .feature li span { position: absolute; inset: auto 0 0; padding: 1px 5px; font-size: 11px; font-weight: bold; color: #fff; background: #04244dd9; }
+
+  .portal .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 10px; padding: 10px; }
+  .portal .grid li { position: relative; padding: 6px 6px 8px; text-align: center; border: 1px solid #c4dff4; border-radius: 7px; background: linear-gradient(#fff, #edf7fe); }
+  .portal .grid li:hover { border-color: #ffa800; background: #fff8dc; }
+  .portal .grid .pic { display: block; margin-bottom: 5px; border: 2px solid #1f7fd6; border-radius: 5px; overflow: hidden; }
+  .portal .grid li:hover .pic { border-color: #ffa800; }
+  .portal .grid strong { font-size: 14px; }
+  .portal .grid p { margin: 1px 0 0; font-size: 12px; }
+  .portal .grid .new::after { content: "New"; position: absolute; top: 2px; right: 2px; padding: 3px 9px; font-size: 12px; font-weight: bold; color: #fff; background: #d81e05; border: 2px solid #fff; border-radius: 12px; transform: rotate(8deg); }
+  .portal .none { margin: 0; padding: 30px 10px; text-align: center; }
+
+  .portal .rank { counter-reset: n; }
+  .portal .rank li { display: grid; grid-template-columns: 22px 1fr; column-gap: 8px; padding: 6px 8px; counter-increment: n; border-top: 1px solid #dcecf8; }
+  .portal .rank li::before { content: counter(n); grid-row: span 2; align-self: center; line-height: 22px; font-weight: bold; text-align: center; color: #fff; background: #d95200; border-radius: 5px; }
+  .portal .rank a { font-weight: bold; }
+  .portal .rank time { grid-column: 2; font-size: 11px; color: #5a6672; }
+  .portal .mini li { padding: 6px 10px; border-top: 1px solid #dcecf8; }
+
+  .portal footer { padding: 9px 14px; font-size: 12px; text-align: center; color: #fff; background: #0a56ad; border-radius: 0 0 9px 9px; }
+  .portal footer a, .portal footer a:hover { margin-left: 10px; color: #ffe14a; }
+
+  @media (max-width: 760px) {
+    .portal .cols { grid-template-columns: minmax(0, 1fr); padding: 6px; }
+    .portal aside { order: 0; }
+    .portal .search { flex: 1 1 100%; }
+    .portal .search input { flex: 1; font-size: 16px; }
+    .portal .logo, .portal .logo:hover { font-size: 42px; }
+    .portal .tabs button { padding: 9px 10px; }
+    .portal .feature { grid-template-columns: minmax(0, 1fr); }
+    .portal .feature ul { display: none; }
+    .portal .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 6px; }
+    .portal .mini a, .portal .rank a { display: block; padding: 3px 0; }
+  }
+</style>

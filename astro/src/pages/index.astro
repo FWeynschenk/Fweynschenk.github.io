@@ -2,103 +2,15 @@
 import Layout from "../layouts/Layout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import ProjectGroup from "../components/ProjectGroup.astro";
+import { games } from "../data/games.js";
 
 const sections = [
   {
     title: "Games",
+    link: { title: "All games", href: "/games/" },
     projects: [
-      {
-        title: "3D Browser Games",
-        projects: [
-          {
-            title: "Black Banner",
-            href: "/blackbanner/",
-            description: "Qin dynasty battles with hundreds of soldiers. Command the army from above, or become any soldier or the general and fight in first person, on foot or on horseback. Play alone or online with up to eight players. Includes three historical battles. Keyboard and mouse.",
-            icon: "🏇"
-          },
-          {
-            title: "Tektonika",
-            href: "/tektonika/",
-            description: "Lane brawler for two teams of up to three, drawn like a constructivist poster. Play online or against bots. Includes eight heroes, three maps and ten missions. Keyboard only. \n GitHub.",
-            descriptionLinks: {
-              "GitHub": "https://github.com/FWeynschenk/tektonika"
-            },
-            icon: "🏗️"
-          },
-          {
-            title: "Fusebox",
-            href: "/fusebox/",
-            description: "3D cyberpunk bomb arena for 1 to 8 players. Play online, on one screen or against bots. Includes nine maps, five modes and a 20-level campaign. \n GitHub.",
-            descriptionLinks: {
-              "GitHub": "https://github.com/FWeynschenk/fusebox"
-            },
-            icon: "💣"
-          },
-          {
-            title: "Brasswind",
-            href: "/brasswind/",
-            description: "3D steampunk airship battles between two teams. Fly solo against bots or online, alone or with a pilot and gunner on one ship. Includes a tutorial. \n GitHub.",
-            descriptionLinks: {
-              "GitHub": "https://github.com/FWeynschenk/brasswind"
-            },
-            icon: "🎈"
-          },
-          {
-            title: "Gnomefall",
-            href: "/gnomefall/",
-            description: "3D physics tower defence with a deck of cards. Draw a hand each wave and knock the gnomes off the road. Includes a daily road with its own rule. \n GitHub.",
-            descriptionLinks: {
-              "GitHub": "https://github.com/FWeynschenk/gnomefall"
-            },
-            icon: "🍄"
-          }
-        ]
-      },
-      {
-        title: "Smoosh Pit",
-        href: "/smooshpit/",
-        description: "Physics merge game made for phones. Drop wobbly jelly monsters into a beast and smoosh matching pairs into bigger ones. Travel a winding map through ten worlds, each with its own physics. Includes 100 levels with egg runs, rescues, races and boss fights, and an endless mode.",
-        icon: "👾"
-      },
-      {
-        title: "Platedle",
-        href: "/platedle/",
-        description: "Daily numberplate roll. Get one random plate a day from 35+ countries, discover hidden patterns, collect rarity badges and share your score.",
-        icon: "🚗"
-      },
-      {
-        title: "Hex",
-        href: "/hex/",
-        description: "Strategic connection board game on a hexagonal grid. Features a Monte Carlo Tree Search (MCTS) AI opponent with adjustable board sizes. \n GitHub.",
-        descriptionLinks: {
-          "GitHub": "https://github.com/FWeynschenk/hex"
-        },
-        icon: "⬡"
-      },
-      {
-        title: "Connect4",
-        href: "/connect4/",
-        description: "Classic four-in-a-row strategy game. Includes an online lobby system to find matches and play against opponents in real-time. \n GitHub.",
-        descriptionLinks: {
-          "GitHub": "https://github.com/FWeynschenk/connect4"
-        },
-        icon: "🔴"
-      },
-      {
-        title: "Arcade Lobby",
-        href: "/lobby/",
-        description: "Trystero based lobby system for multiplayer games. Features a chatroom and multiplayer Connect 4 implementation. \n GitHub.",
-        descriptionLinks: {
-          "GitHub": "https://github.com/FWeynschenk/lobby"
-        },
-        icon: "🕹️"
-      },
-      {
-        title: "Ghoul School Games",
-        href: "https://www.ghoulschool.games/",
-        description: "",
-        icon: "👻"
-      }
+      { title: "3D Browser Games", projects: games.filter((g) => g.is3d) },
+      ...games.filter((g) => !g.is3d)
     ]
   },
   {
@@ -214,7 +126,10 @@ const sections = [
     <!-- Projects Sections -->
     {sections.map((section) => (
       <section class="mb-16">
-        <h2 class="text-2xl font-bold text-slate-900 mb-6 border-b pb-2 border-slate-200">{section.title}</h2>
+        <div class="flex items-baseline justify-between mb-6 border-b pb-2 border-slate-200">
+          <h2 class="text-2xl font-bold text-slate-900">{section.title}</h2>
+          {section.link && <a href={section.link.href} class="text-sm text-blue-500 hover:underline">{section.link.title}</a>}
+        </div>
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {section.projects.map((project) => (
             project.projects ? <ProjectGroup group={project} /> : <ProjectCard project={project} />

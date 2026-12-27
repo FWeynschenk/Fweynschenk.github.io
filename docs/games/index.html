@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Games - flwe.nl</title>
+    <meta name="description" content="Free browser games: action, strategy, puzzle and board games, alone or online.">
+    <meta property="og:title" content="Games - flwe.nl">
+    <meta property="og:description" content="Free browser games: action, strategy, puzzle and board games, alone or online.">
+    <meta property="og:image" content="https://flwe.nl/smooshpit/preview.jpg">
+    <meta name="theme-color" content="#0a56ad">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/_astro/games.3999c6a5.css" />
+<link rel="stylesheet" href="/_astro/games.3d3d4888.css" /><script type="module">const o=t=>document.querySelector(t),d=t=>[...document.querySelectorAll(t)],h=d(".grid li"),c=d(".tabs button"),f=o(".search input");let n="";function i(){const t=f.value.trim().toLowerCase();let a=0;for(const e of h)e.hidden=!((!n||e.dataset.tags.split(" ").includes(n))&&e.textContent.toLowerCase().includes(t)),e.hidden||a++;for(const e of c)e.setAttribute("aria-pressed",String(e.dataset.tag===n));o("#list").textContent=c.find(e=>e.dataset.tag===n).textContent,o(".feature").hidden=!!(n||t),o(".none").hidden=a>0}function g(){const t=location.hash.slice(1).toLowerCase();n=c.find(a=>a.dataset.tag.toLowerCase()===t)?.dataset.tag??"",i()}for(const t of c)t.onclick=()=>{n=t.dataset.tag,f.value="",history.replaceState(null,"",n?"#"+n.toLowerCase():location.pathname),i()};f.oninput=i;o(".search").onsubmit=t=>{t.preventDefault(),i()};addEventListener("hashchange",g);addEventListener("pageshow",g);const s=o(".big"),u=d(".feature li a");for(const t of u)t.onpointerenter=t.onfocus=()=>{s.href=t.href,s.querySelector("img").src=t.dataset.image,s.querySelector("strong").textContent=t.dataset.title,s.querySelector("small").textContent=t.dataset.text;for(const a of u)a.classList.toggle("on",a===t)};for(const t of h)Date.now()-Date.parse(t.dataset.added)<30*864e5&&t.classList.add("new");const l=h.map(t=>t.querySelector("a"));o(".random").addEventListener("click",t=>{t.currentTarget.href=l[Math.floor(Math.random()*l.length)].href});const m="flwe-games-played",p=()=>{try{const t=JSON.parse(localStorage.getItem(m));return Array.isArray(t)?t:[]}catch{return[]}};document.addEventListener("click",t=>{const a=t.target.closest?.("a")?.getAttribute("href"),e=t.target.closest?.("a")?.pathname;if(!(!a||!l.some(r=>r.pathname===e)))try{localStorage.setItem(m,JSON.stringify([e,...p().filter(r=>r!==e)].slice(0,5)))}catch{}});addEventListener("pageshow",()=>{const t=p().map(a=>l.find(e=>e.pathname===a)).filter(Boolean);o(".played").hidden=!t.length,o(".played ul").replaceChildren(...t.map(a=>{const e=document.createElement("li"),r=document.createElement("a");return r.href=a.pathname,r.textContent=a.querySelector("strong").textContent,e.append(r),e}))});
+</script></head>
+  <body class="portal">
+    <div class="wrap">
+      <header class="top">
+        <h1><a class="logo" href="/games/" aria-label="flwe games"><span>f</span><span>l</span><span>w</span><span>e</span><b>games</b></a></h1>
+        <form class="search" role="search">
+          <input type="search" placeholder="Search games" aria-label="Search games" autocomplete="off">
+          <a class="btn random" href="/blackbanner/">Random game</a>
+        </form>
+      </header>
+
+      <nav class="tabs" aria-label="Categories">
+        <button type="button" data-tag="" aria-pressed="true">All games</button><button type="button" data-tag="Action" aria-pressed="false">Action</button><button type="button" data-tag="Strategy" aria-pressed="false">Strategy</button><button type="button" data-tag="Puzzle" aria-pressed="false">Puzzle</button><button type="button" data-tag="Board" aria-pressed="false">Board</button><button type="button" data-tag="Multiplayer" aria-pressed="false">Multiplayer</button><button type="button" data-tag="Mobile" aria-pressed="false">Mobile</button>
+      </nav>
+
+      <div class="cols">
+        <main>
+          <section class="box feature" aria-label="Featured games">
+            <a class="big" href="/blackbanner/">
+              <img src="/blackbanner/preview.jpg" alt="" width="640" height="360">
+              <span class="bar"><span><strong>Black Banner</strong><small>Lead a Qin army or fight in it</small></span><span class="btn">Play</span></span>
+            </a>
+            <ul>
+              <li><a href="/blackbanner/" data-image="/blackbanner/preview.jpg" data-title="Black Banner" data-text="Lead a Qin army or fight in it" class="on"><img src="/blackbanner/preview.jpg" alt="" width="160" height="90"><span>Black Banner</span></a></li><li><a href="/smooshpit/" data-image="/smooshpit/preview.jpg" data-title="Smoosh Pit" data-text="Merge jelly monsters in 100 levels"><img src="/smooshpit/preview.jpg" alt="" width="160" height="90"><span>Smoosh Pit</span></a></li><li><a href="/tektonika/" data-image="/tektonika/preview.jpg" data-title="Tektonika" data-text="Three against three lane brawler"><img src="/tektonika/preview.jpg" alt="" width="160" height="90"><span>Tektonika</span></a></li><li><a href="/fusebox/" data-image="/fusebox/preview.jpg" data-title="Fusebox" data-text="Bomb arena for 1 to 8 players"><img src="/fusebox/preview.jpg" alt="" width="160" height="90"><span>Fusebox</span></a></li><li><a href="/brasswind/" data-image="/brasswind/preview.jpg" data-title="Brasswind" data-text="Steampunk airship battles"><img src="/brasswind/preview.jpg" alt="" width="160" height="90"><span>Brasswind</span></a></li>
+            </ul>
+          </section>
+
+          <section class="box">
+            <h2 id="list">All games</h2>
+            <ul class="grid">
+              <li data-tags="Action Strategy Multiplayer" data-added="2026-12-26">
+                  <a href="/blackbanner/"><span class="pic"><img src="/blackbanner/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Black Banner</strong></a>
+                  <p>Lead a Qin army or fight in it</p>
+                </li><li data-tags="Action Multiplayer" data-added="2026-12-24">
+                  <a href="/tektonika/"><span class="pic"><img src="/tektonika/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Tektonika</strong></a>
+                  <p>Three against three lane brawler</p>
+                </li><li data-tags="Action Multiplayer Mobile" data-added="2026-12-24">
+                  <a href="/fusebox/"><span class="pic"><img src="/fusebox/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Fusebox</strong></a>
+                  <p>Bomb arena for 1 to 8 players</p>
+                </li><li data-tags="Action Multiplayer" data-added="2026-12-24">
+                  <a href="/brasswind/"><span class="pic"><img src="/brasswind/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Brasswind</strong></a>
+                  <p>Steampunk airship battles</p>
+                </li><li data-tags="Puzzle Mobile" data-added="2026-12-26">
+                  <a href="/smooshpit/"><span class="pic"><img src="/smooshpit/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Smoosh Pit</strong></a>
+                  <p>Merge jelly monsters in 100 levels</p>
+                </li><li data-tags="Puzzle Mobile" data-added="2026-06-12">
+                  <a href="/platedle/"><span class="pic"><img src="/games/platedle.svg" alt="" width="320" height="180" loading="lazy"></span><strong>Platedle</strong></a>
+                  <p>One random numberplate a day</p>
+                </li><li data-tags="Strategy Board" data-added="2025-11-20">
+                  <a href="/hex/"><span class="pic"><img src="/games/hex.svg" alt="" width="320" height="180" loading="lazy"></span><strong>Hex</strong></a>
+                  <p>Connect your sides against the computer</p>
+                </li><li data-tags="Board Multiplayer" data-added="2025-11-19">
+                  <a href="/connect4/"><span class="pic"><img src="/games/connect4.svg" alt="" width="320" height="180" loading="lazy"></span><strong>Connect4</strong></a>
+                  <p>Four in a row, online</p>
+                </li><li data-tags="Board Multiplayer" data-added="2025-11-20">
+                  <a href="/lobby/"><span class="pic"><img src="/games/lobby.svg" alt="" width="320" height="180" loading="lazy"></span><strong>Arcade Lobby</strong></a>
+                  <p>Board games with a chatroom</p>
+                </li>
+            </ul>
+            <p class="none" hidden>No games found</p>
+          </section>
+        </main>
+
+        <aside>
+          <section class="box">
+            <h2>New games</h2>
+            <ol class="rank">
+              <li><a href="/blackbanner/">Black Banner</a><time datetime="2026-12-26">26 Dec 2026</time></li><li><a href="/smooshpit/">Smoosh Pit</a><time datetime="2026-12-26">26 Dec 2026</time></li><li><a href="/tektonika/">Tektonika</a><time datetime="2026-12-24">24 Dec 2026</time></li><li><a href="/fusebox/">Fusebox</a><time datetime="2026-12-24">24 Dec 2026</time></li><li><a href="/brasswind/">Brasswind</a><time datetime="2026-12-24">24 Dec 2026</time></li>
+            </ol>
+          </section>
+          <section class="box played" hidden>
+            <h2>Last played</h2>
+            <ul class="mini"></ul>
+          </section>
+          <section class="box">
+            <h2>Links</h2>
+            <ul class="mini">
+              <li><a href="https://www.ghoulschool.games/" target="_blank" rel="noopener noreferrer">Ghoul School Games</a></li>
+              <li><a href="https://github.com/FWeynschenk" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="/">flwe.nl</a></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <footer>&copy; 2026 Ferdinand Weynschenk <a href="mailto:info@flwe.nl">Contact</a></footer>
+    </div>
+  
+
+</body></html>
