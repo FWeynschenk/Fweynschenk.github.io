@@ -174,7 +174,7 @@ export const games = [
   {
     title: "Arcade Lobby",
     href: "/lobby/",
-    description: "Trystero based lobby system for multiplayer games. Features a chatroom and multiplayer Connect 4 implementation. \n GitHub.",
+    description: "Trystero based lobby system for multiplayer games. Play Connect 4 and Hex against others or the computer. \n GitHub.",
     descriptionLinks: github("lobby"),
     icon: "🕹️",
     play: {
