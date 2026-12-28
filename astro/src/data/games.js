@@ -65,19 +65,19 @@ export const games = [
     title: "Kusari",
     href: "/kusari/",
     is3d: true,
-    description: "3D town builder with real physics, made for phones. Hang a chain, turn it over, and it becomes a stone bridge. Gather goods, house people and grow a mosaic town across six islands, up to the temple. \n GitHub.",
+    description: "3D town builder with real physics, made for phones. Fit cut stones into an arch and it becomes a bridge. Gather goods, house people and grow a mosaic town across six islands, up to the temple. \n GitHub.",
     descriptionLinks: github("kusari"),
     icon: "⛩️",
     play: {
-      text: "Build a mosaic town with chain-made bridges", image: "/kusari/preview.jpg", added: "2026-12-27", tags: ["Strategy", "Mobile"],
+      text: "Build a mosaic town, fit stones into bridges", image: "/kusari/preview.jpg", added: "2026-12-27", tags: ["Strategy", "Mobile"],
       min: 1, max: 1, players: "1", device: "Phone, tablet or computer",
       seo: "Kusari: town builder with real physics",
       about: [
         "Grow a town of Japanese houses with mosaic roofs across six islands. Gather wood, stone, clay, tea and glass, and place homes near the things people love.",
-        "Bridges are designed with a hanging chain. Pull it into shape, hang sandbags where the weight will be, and turn it over. The stones have no glue, so the wrong shape falls down.",
+        "Every bridge is a puzzle. Fit the cut stones into the plan of its arch until it is full, then drop the scaffold. Each plan has exactly one answer, and later ones add lanterns to match and stones to turn.",
         "A path of 35 steps opens new buildings and bridges one by one, and ends with a temple."
       ],
-      controls: [["Swipe over goods", "Bring them in"], ["Drag", "Move the view"], ["Pinch or scroll", "Zoom"], ["Tap a building", "Upgrade or move it"], ["Pull the chain", "Change the shape of the bridge"], ["Drag a sandbag", "Hang it on the chain"]]
+      controls: [["Swipe over goods", "Bring them in"], ["Drag", "Move the view"], ["Pinch or scroll", "Zoom"], ["Tap a building", "Upgrade or move it"], ["Drag a stone", "Fit it into the arch"], ["Tap a stone", "Turn it, on later bridges"]]
     }
   },
   {
