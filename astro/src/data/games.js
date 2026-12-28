@@ -8,19 +8,19 @@ export const games = [
     title: "Wendingen",
     href: "/wendingen/",
     is3d: true,
-    description: "Rhythm game inside turning towers, made for phones held sideways. Face the door, strike on the beat and climb. Includes five towers, each with its own architecture, print technique, music and boss, plus an endless mode and a daily climb. \n GitHub.",
+    description: "Rhythm game made for phones held sideways. Face the door, strike on the beat and climb. Includes eight towers in five architecture styles, each style with its own print technique, plus bosses, an endless mode and a daily climb. \n GitHub.",
     descriptionLinks: github("wendingen"),
     icon: "🧱",
     play: {
-      text: "Fight up five turning towers on the beat", image: "/wendingen/preview.jpg", added: "2026-12-28", tags: ["Action", "Mobile"],
+      text: "Fight up eight towers on the beat", image: "/wendingen/preview.jpg", added: "2026-12-28", tags: ["Action", "Mobile"],
       min: 1, max: 1, players: "1", device: "Phone, tablet or computer",
-      seo: "Wendingen: rhythm game in turning towers",
+      seo: "Wendingen: rhythm game in eight towers",
       about: [
-        "You stand inside a turning tower while enemies step out of its doors on the beat. Turn to face them, strike as they land, and climb.",
+        "You stand inside a tower while enemies step out of its doors on the beat. Turn to face them, strike as they land, and climb.",
         "Every enemy asks for something else. Strike the twins twice, hold on to the bellringer, follow the skipper to the next door, and turn away from the iron owl.",
-        "There are five towers, each in its own style of architecture, print technique and music, from an Amsterdam School woodcut to Hungarian embroidery. A master waits at the top of each. There is also an endless mode and a daily climb."
+        "There are eight towers, each with its own music. The first four are Amsterdam School woodcuts that teach you the enemies. Then it speeds up through four more styles, ending in Hungarian embroidery. A master waits at the top of each. There is also an endless mode and a daily climb."
       ],
-      controls: [["Left thumb on the dial", "Turn"], ["Right thumb", "Strike, or hold for the bellringer"], ["Mouse", "Point to turn, click to strike"], ["Arrows or W A S D", "Turn, two keys for a diagonal"], ["Space", "Strike"], ["Esc", "Pause"]]
+      controls: [["Drag with the left thumb", "Turn"], ["Right thumb", "Strike, or hold for the bellringer"], ["Mouse", "Point to turn, click to strike"], ["Arrows or W A S D", "Turn, two keys for a diagonal"], ["Space", "Strike"], ["Esc", "Pause"]]
     }
   },
   {
