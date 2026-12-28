@@ -8,7 +8,7 @@ export const games = [
     title: "Akhet",
     href: "/akhet/",
     is3d: true,
-    description: "Desert puzzle game with real sand. Break clay seals so the sand drains out from under carved pillars, and bring the sun down to a falcon in the dark with the mirrors on top. Includes twelve tombs with wax, ropes and turning mirrors, plus hints and unlimited rewind. \n GitHub.",
+    description: "Desert puzzle game with real sand. Break clay seals so the sand drains out from under carved pillars, and bring the sun down to a falcon in the dark with the mirrors on top. Includes 72 tombs in nine chapters, with wax, ropes, sand stores, windowed pillars and rock crystal, plus hints and unlimited rewind. \n GitHub.",
     descriptionLinks: github("akhet"),
     icon: "🏜️",
     play: {
@@ -18,7 +18,7 @@ export const games = [
       about: [
         "Carved pillars stand on sand, with mirrors on top. Break a clay seal and the sand runs out grain by grain, the pillar sinks, and the sunlight moves with it. Get the light to the stone falcon.",
         "Sand never goes back up, so the order matters. Strokes under each room show how far a pillar sinks when it fills. Wax melts where the light rests, ropes pull one pillar up as another goes down, and sand buries mirrors you still need.",
-        "There are twelve tombs, and each one can be solved. Rewind as often as you like, or ask for a hint: it knows the next move, and tells you when there is none left."
+        "There are 72 tombs in nine chapters, and each one can be solved. Most chapters bring one new thing and then explore it: doors that a sinking pillar shuts, stores that fill a room before you do, pillars with a window, dry rope that burns, and crystal that splits the light for two falcons. Others only combine what you know. Rewind as often as you like, or ask for a hint: it knows the next move, and tells you when there is none left."
       ],
       controls: [["Tap or click a clay seal", "Break it"], ["Tap or click a mirror on a blue foot", "Turn it"], ["Z", "Rewind a move"], ["R", "Restart the tomb"], ["H", "Hint"], ["M", "Sound on or off"], ["N", "Next tomb, once solved"]]
     }
