@@ -8,7 +8,8 @@ export const games = [
     title: "Wendingen",
     href: "/wendingen/",
     is3d: true,
-    description: "Rhythm game inside turning towers, made for phones held sideways. Face the door, strike on the beat and climb. Includes five towers, each with its own architecture, print technique, music and boss, plus an endless mode and a daily climb.",
+    description: "Rhythm game inside turning towers, made for phones held sideways. Face the door, strike on the beat and climb. Includes five towers, each with its own architecture, print technique, music and boss, plus an endless mode and a daily climb. \n GitHub.",
+    descriptionLinks: github("wendingen"),
     icon: "🧱",
     play: {
       text: "Fight up five turning towers on the beat", image: "/wendingen/preview.jpg", added: "2026-12-28", tags: ["Action", "Mobile"],
