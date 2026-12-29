@@ -5,6 +5,25 @@ const github = (repo) => ({ "GitHub": `https://github.com/FWeynschenk/${repo}` }
 
 export const games = [
   {
+    title: "Kopstoot",
+    href: "/kopstoot/",
+    is3d: true,
+    description: "Drunken bar fight among friends. Three sided guard, real fighting styles and a body that falls over by itself, so watch out for the pavement. Includes a night of six fights, brawls with four trucker hats and online rooms for up to eight. \n GitHub.",
+    descriptionLinks: github("kopstoot"),
+    icon: "🍻",
+    play: {
+      text: "Drunken bar fight among friends", image: "/kopstoot/preview.jpg", added: "2026-12-29", tags: ["Action", "Multiplayer"],
+      min: 1, max: 8, players: "1 to 8, alone or online", device: "Computer with keyboard and mouse",
+      seo: "Kopstoot: drunken bar fight game",
+      about: [
+        "Everybody in the café is a friend, and everybody has had too much. Move your guard to one of three sides with the mouse, strike from the side they leave open and parry the heavy blows. Your hands wander, and you have to walk after your own head to stay upright.",
+        "What you fall on matters more than who hit you. A rug is fine, pavement is not, and a kerb can kill. Catch the head of someone who goes down cold, or hug the one who sees stars. If somebody dies the evening is over, and their hat goes above the bar.",
+        "Eight fighters under four trucker hats each have a real style, from boxing and savate to sumo, capoeira and drunken fist. Play one long night of six fights, a duel, a brawl or hat thieves, or open a room and give the code to your friends. The best moment of every fight ends up as a painting on the wall."
+      ],
+      controls: [["Mouse", "Flick up, left or right to guard"], ["Left and right click", "Quick and heavy blow"], ["W A S D", "Walk and keep your balance"], ["Space", "Dodge, or tuck your chin in a fall"], ["F", "Grab and throw, or hug"], ["Q", "Headbutt"], ["R", "Signature move"], ["E", "Catch a head, help up, drink, pick up"]]
+    }
+  },
+  {
     title: "Simoom",
     href: "/simoom/",
     is3d: true,
