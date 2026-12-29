@@ -5,6 +5,25 @@ const github = (repo) => ({ "GitHub": `https://github.com/FWeynschenk/${repo}` }
 
 export const games = [
   {
+    title: "Simoom",
+    href: "/simoom/",
+    is3d: true,
+    description: "Bubble Trouble in first person, on a desert planet. Split bouncing bubbles of spice gas with a harpoon line while every bounce calls the worm. Includes 24 levels in four regions with a boss each, six upgrades and endless waves. \n GitHub.",
+    descriptionLinks: github("simoom"),
+    icon: "🪱",
+    play: {
+      text: "Pop the bubbles before the worm comes", image: "/simoom/preview.jpg", added: "2026-12-29", tags: ["Action", "Mobile"],
+      min: 1, max: 1, players: "1", device: "Phone, tablet or computer",
+      seo: "Simoom: first person bubble shooter",
+      about: [
+        "Bubbles of spice gas burst out of the sand and bounce around you. Your harpoon line splits each one in two, and the halves again, until nothing is left. The whole line pops bubbles, not just the tip.",
+        "Every bounce drums on the sand, and drums call the worm. It bites a circle out of the ground and swallows bubbles whole. Stand on rock when it comes, or plant a thumper to choose where it strikes.",
+        "There are 24 levels in four regions, each with a boss at the end. Spice pays for upgrades and fills the Sight, which slows the world and draws the path of every bubble. Endless waves open after the first region."
+      ],
+      controls: [["Left thumb or W A S D", "Walk"], ["Right thumb or mouse", "Look around"], ["Tap or click", "Shoot"], ["Eye button or E", "Sight"], ["Thumper button or Q", "Plant a thumper"], ["P", "Pause"]]
+    }
+  },
+  {
     title: "Akhet",
     href: "/akhet/",
     is3d: true,
