@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://flwe.nl/</loc></url>
   <url><loc>https://flwe.nl/games/</loc></url>
+  <url><loc>https://flwe.nl/hearsay/</loc></url>
   <url><loc>https://flwe.nl/kopstoot/</loc></url>
   <url><loc>https://flwe.nl/simoom/</loc></url>
   <url><loc>https://flwe.nl/akhet/</loc></url>
@@ -18,6 +19,7 @@
   <url><loc>https://flwe.nl/hex/</loc></url>
   <url><loc>https://flwe.nl/connect4/</loc></url>
   <url><loc>https://flwe.nl/lobby/</loc></url>
+  <url><loc>https://flwe.nl/games/hearsay/</loc></url>
   <url><loc>https://flwe.nl/games/kopstoot/</loc></url>
   <url><loc>https://flwe.nl/games/simoom/</loc></url>
   <url><loc>https://flwe.nl/games/akhet/</loc></url>

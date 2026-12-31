@@ -5,6 +5,24 @@ const github = (repo) => ({ "GitHub": `https://github.com/FWeynschenk/${repo}` }
 
 export const games = [
   {
+    title: "Hearsay",
+    href: "/hearsay/",
+    description: "Story puzzle in Amsterdam, 1655. Draw a sea you have never seen from what sailors tell you, and then they sail by what you drew. Nobody lies, but everybody is wrong in their own way. Includes seven chapters and three endings, in copper engraving and Delft blue. \n GitHub.",
+    descriptionLinks: github("hearsay"),
+    icon: "🧭",
+    play: {
+      text: "Draw the sea from what sailors tell you", image: "/hearsay/preview.jpg", added: "2026-12-31", tags: ["Puzzle", "Mobile"],
+      min: 1, max: 1, players: "1", device: "Phone, tablet or computer",
+      seo: "Hearsay: story puzzle about a mapmaker",
+      about: [
+        "Amsterdam, 1655. Pieter Vos drew the sea for forty years and has gone blind, so his daughter Maritge draws it instead. Sailors come in and tell her where the islands are. She draws the chart, and then they sail by it.",
+        "Nobody lies, but everybody is wrong in their own way. The cook counts suppers, the surgeon keeps his compass next to his saws, and the navigator says the canoe stays still and the islands move. Find out how somebody is wrong, and you can use everything they say.",
+        "Draw pencil lines and circles until the stories meet, and put the island there. A mistake can sink a ship. What comes home may be coloured in. There are seven chapters, and the last one leaves you a choice with three endings."
+      ],
+      controls: [["Drag from an island", "Draw a pencil line"], ["Dividers, then drag", "Draw a circle, from chapter five"], ["Drag a card", "Put an island on the chart"], ["Tap or click a line", "Rub it out"], ["Give them the chart", "Send the ship"], ["Ask Father", "Hint"]]
+    }
+  },
+  {
     title: "Kopstoot",
     href: "/kopstoot/",
     is3d: true,
