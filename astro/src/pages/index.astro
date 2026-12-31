@@ -1,18 +1,18 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import ProjectGroup from "../components/ProjectGroup.astro";
 import { games } from "../data/games.js";
 
+const playable = games.filter((g) => g.play);
+const newest = playable.reduce((a, b) => (b.play.added > a.play.added ? b : a));
+const gamesCard = {
+  title: "Games",
+  href: "/games/",
+  description: `${playable.length} free games to play in your browser, alone or with friends. The newest is ${newest.title}.`,
+  icon: "🎮"
+};
+
 const sections = [
-  {
-    title: "Games",
-    link: { title: "All games", href: "/games/" },
-    projects: [
-      { title: "3D Browser Games", projects: games.filter((g) => g.is3d) },
-      ...games.filter((g) => !g.is3d)
-    ]
-  },
   {
     title: "Web Tools",
     projects: [
@@ -127,17 +127,16 @@ const sections = [
       </p>
     </div>
 
+    <div class="mb-16">
+      <ProjectCard project={gamesCard} />
+    </div>
+
     <!-- Projects Sections -->
     {sections.map((section) => (
       <section class="mb-16">
-        <div class="flex items-baseline justify-between mb-6 border-b pb-2 border-slate-200">
-          <h2 class="text-2xl font-bold text-slate-900">{section.title}</h2>
-          {section.link && <a href={section.link.href} class="text-sm text-blue-500 hover:underline">{section.link.title}</a>}
-        </div>
+        <h2 class="text-2xl font-bold text-slate-900 mb-6 border-b pb-2 border-slate-200">{section.title}</h2>
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {section.projects.map((project) => (
-            project.projects ? <ProjectGroup group={project} /> : <ProjectCard project={project} />
-          ))}
+          {section.projects.map((project) => <ProjectCard project={project} />)}
         </div>
       </section>
     ))}

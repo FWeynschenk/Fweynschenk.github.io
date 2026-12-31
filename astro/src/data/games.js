@@ -1,4 +1,4 @@
-// Every game on flwe.nl. The home page shows all of them, /games/ shows the ones with `play`.
+// Every game on flwe.nl. /games/ shows the ones with `play`, the home page only links there.
 // Each game lives in its own repo; preview.jpg comes from there too.
 // `play` also fills the page about the game, /games/<name>/. min and max are numbers of players.
 const github = (repo) => ({ "GitHub": `https://github.com/FWeynschenk/${repo}` });
