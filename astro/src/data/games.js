@@ -7,7 +7,7 @@ export const games = [
   {
     title: "Hearsay",
     href: "/hearsay/",
-    description: "Story puzzle in Amsterdam, 1655. Draw a sea you have never seen from what sailors tell you, and then they sail by what you drew. Nobody lies, but everybody is wrong in their own way. Includes seven chapters and three endings, in copper engraving and Delft blue. \n GitHub.",
+    description: "Story puzzle in Amsterdam, 1655. Draw a sea you have never seen from what sailors tell you, and then they sail by what you drew. Nobody lies, but everybody is wrong in their own way. Includes seven chapters and three endings, in copper engraving and cut paper. \n GitHub.",
     descriptionLinks: github("hearsay"),
     icon: "🧭",
     play: {
