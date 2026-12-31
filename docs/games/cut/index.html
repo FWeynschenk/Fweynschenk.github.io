@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" class="modern">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cut: stained glass action game - play free</title>
+<meta name="description" content="The lamp is out. You are a glass dragonfly that came loose from the picture, and your slash is how you move. Everything it crosses falls apart along that line, and every kill lights more of the glass. Free in the browser.">
+<link rel="canonical" href="https://flwe.nl/games/cut/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="flwe.nl">
+<meta property="og:title" content="Cut: stained glass action game - play free">
+<meta property="og:description" content="The lamp is out. You are a glass dragonfly that came loose from the picture, and your slash is how you move. Everything it crosses falls apart along that line, and every kill lights more of the glass. Free in the browser.">
+<meta property="og:url" content="https://flwe.nl/games/cut/">
+<meta property="og:image" content="https://flwe.nl/cut/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Cut","url":"https://flwe.nl/cut/","image":"https://flwe.nl/cut/preview.jpg","description":"The lamp is out. You are a glass dragonfly that came loose from the picture, and your slash is how you move. Everything it crosses falls apart along that line, and every kill lights more of the glass.","genre":["Action"],"playMode":["SinglePlayer"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":1},"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","datePublished":"2026-12-31","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"},"author":{"@type":"Person","name":"Ferdinand Weynschenk","url":"https://flwe.nl/"}}</script>
+    <meta name="theme-color" content="#f4f5f7" data-for="light" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#101216" data-for="dark" media="(prefers-color-scheme: dark)">
+    <script>
+      // Runs before the page is drawn. Without a saved choice, light or dark follows the system.
+      function applyTheme(theme) {
+        const root = document.documentElement, colors = { light: "#f4f5f7", dark: "#101216", retro: "#0a56ad" };
+        root.className = theme === "retro" ? "retro" : "modern";
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+        else delete root.dataset.theme;
+        for (const m of document.querySelectorAll("meta[name=theme-color]")) m.content = colors[theme] || colors[m.dataset.for];
+      }
+      try { applyTheme(localStorage.getItem("flwe-games-theme")); } catch {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/_astro/games.54f15659.css" />
+<link rel="stylesheet" href="/_astro/games.b986d4a4.css" /><script type="module" src="/_astro/hoisted.30132635.js"></script></head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="name"><a class="logo" href="/games/" aria-label="flwe games"><span>f</span><span>l</span><span>w</span><span>e</span> <b>games</b></a></div>
+        
+        <div class="themes" role="group" aria-label="Theme">
+          <button type="button" data-theme="light" aria-label="Light" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg></button>
+          <button type="button" data-theme="dark" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg></button>
+          <button type="button" data-theme="retro">Retro</button>
+        </div>
+      </header>
+      
+  <main class="game">
+    <nav class="back"><a href="/games/">All games</a></nav>
+    <section class="box intro">
+      <a class="shot" data-play href="/cut/"><img src="/cut/preview.jpg" alt="Cut game" width="1200" height="675"></a>
+      <div class="side">
+        <h1>Cut</h1>
+        <p>Slash through a stained glass lamp</p>
+        <a class="btn" data-play href="/cut/">Play</a>
+        <dl><div><dt>Players</dt><dd>1</dd></div><div><dt>Device</dt><dd>Computer with mouse or gamepad</dd></div><div><dt>Category</dt><dd>Action</dd></div><div><dt>Price</dt><dd>Free</dd></div></dl>
+        <a class="source" href="https://github.com/FWeynschenk/cut" target="_blank" rel="noopener noreferrer">Source code</a>
+      </div>
+    </section>
+    <div class="pair">
+      <section class="box text">
+        <h2>About</h2>
+        <p>The lamp is out. You are a glass dragonfly that came loose from the picture, and your slash is how you move. Everything it crosses falls apart along that line, and every kill lights more of the glass.</p><p>After every wave three pieces of coloured glass float in front of you. Cut the one you want and it goes into a wing. Ruby makes what you cut burst into shards that cut too, cobalt leaves your cut hanging in the air, and some pieces make each other stronger. Your wings are also your lives, so a broken wing takes its power with it.</p><p>This is an early version: one lamp, six waves, and the carp that lives behind the glass. More lamps are on the way.</p>
+      </section>
+      <section class="box keys">
+        <h2>Controls</h2>
+        <dl><div><dt>Hold the mouse button</dt><dd>Aim, time almost stops</dd></div><div><dt>Let go</dt><dd>Cut</dd></div><div><dt>W A S D</dt><dd>Fly</dd></div><div><dt>Gamepad</dt><dd>Left stick flies, hold A or the right trigger to aim</dd></div><div><dt>M</dt><dd>Sound on or off</dd></div><div><dt>Esc</dt><dd>Pause and see your glass</dd></div></dl>
+      </section>
+    </div>
+    <section class="box games">
+      <h2>More games</h2>
+      <ul class="grid">
+        <li>
+            <a href="/games/kopstoot/"><span class="pic"><img src="/kopstoot/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Kopstoot</strong></a>
+            <p>Drunken bar fight among friends</p>
+          </li><li>
+            <a href="/games/simoom/"><span class="pic"><img src="/simoom/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Simoom</strong></a>
+            <p>Pop the bubbles before the worm comes</p>
+          </li><li>
+            <a href="/games/wendingen/"><span class="pic"><img src="/wendingen/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Wendingen</strong></a>
+            <p>Fight up eight towers on the beat</p>
+          </li><li>
+            <a href="/games/piccione/"><span class="pic"><img src="/piccione/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Piccione</strong></a>
+            <p>Whack a fat pigeon across Italy</p>
+          </li>
+      </ul>
+    </section>
+  </main>
+
+      <footer>&copy; 2026 Ferdinand Weynschenk <a href="mailto:info@flwe.nl">Contact</a></footer>
+    </div>
+  </body></html>

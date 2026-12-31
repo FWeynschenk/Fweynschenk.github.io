@@ -5,6 +5,24 @@ const github = (repo) => ({ "GitHub": `https://github.com/FWeynschenk/${repo}` }
 
 export const games = [
   {
+    title: "Cut",
+    href: "/cut/",
+    description: "Action game on a stained glass lamp. You are a glass dragonfly that came loose, and everything your slash crosses splits along that line. Choose coloured glass with powers for your wings and light the lamp pane by pane. Early version with one lamp and its boss. \n GitHub.",
+    descriptionLinks: github("cut"),
+    icon: "🪟",
+    play: {
+      text: "Slash through a stained glass lamp", image: "/cut/preview.jpg", added: "2026-12-31", tags: ["Action"],
+      min: 1, max: 1, players: "1", device: "Computer with mouse or gamepad",
+      seo: "Cut: stained glass action game",
+      about: [
+        "The lamp is out. You are a glass dragonfly that came loose from the picture, and your slash is how you move. Everything it crosses falls apart along that line, and every kill lights more of the glass.",
+        "After every wave three pieces of coloured glass float in front of you. Cut the one you want and it goes into a wing. Ruby makes what you cut burst into shards that cut too, cobalt leaves your cut hanging in the air, and some pieces make each other stronger. Your wings are also your lives, so a broken wing takes its power with it.",
+        "This is an early version: one lamp, six waves, and the carp that lives behind the glass. More lamps are on the way."
+      ],
+      controls: [["Hold the mouse button", "Aim, time almost stops"], ["Let go", "Cut"], ["W A S D", "Fly"], ["Gamepad", "Left stick flies, hold A or the right trigger to aim"], ["M", "Sound on or off"], ["Esc", "Pause and see your glass"]]
+    }
+  },
+  {
     title: "Hearsay",
     href: "/hearsay/",
     description: "Story puzzle in Amsterdam, 1655. Draw a sea you have never seen from what sailors tell you, and then they sail by what you drew. Nobody lies, but everybody is wrong in their own way. Includes seven chapters and three endings, in copper engraving and cut paper. \n GitHub.",
