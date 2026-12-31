@@ -8,7 +8,7 @@ export const games = [
     title: "Decoy",
     href: "/decoy/",
     is3d: true,
-    description: "Getaway game on a crook's tabletop. Drive five toy cars one after another in the same fifteen seconds, and every run you already drove happens again around you. Ram a roadblock with one car so the car with the money gets through. Early version with three nights to play and one box of matches: every drive burns one. \n GitHub.",
+    description: "Getaway game on a crook's tabletop. Drive five toy cars one after another in the same fifteen seconds, and every run you already drove happens again around you. Ram a roadblock with one car so the car with the money gets through. Early version with a whole week to play and one box of matches: every drive burns one. \n GitHub.",
     descriptionLinks: github("decoy"),
     icon: "🚗",
     play: {
@@ -18,8 +18,8 @@ export const games = [
       about: [
         "One bank, one boat, fifteen seconds and five cars. The first car has the money and will not make it, because the police have blocked every way over the river. Then the clock goes back to zero. The first car drives again exactly like you drove it, and now you are in the second.",
         "Ram a roadblock and both cars are wrecks, but the road is open. Or let the police chase you instead. When the first car reaches the place where it was stopped and nobody stops it, it drives on to the boat. Then you get to see the film, with every car you drove in one chase.",
-        "The town is a map on a crook's tabletop, with matchboxes, a coffee cup and a necktie for a river. Fewer cars leave more money, and money teaches the crew tricks: a ramp for the next car, a pot of coffee under the police, two wheels through a gap, or a siren they all follow.",
-        "This is an early version with three nights to play. From the second night on you pick the job and who drives, on a marble bar with a river of wine or a workbench with an open zip. Every drive burns a match, and when the box is empty, the week is over. A setting makes the matches endless."
+        "The town is a map on a crook's tabletop, with matchboxes, a coffee cup and a necktie for a river. Fewer cars leave more money, and money buys new drivers and tricks: a ramp for the next car, a pot of coffee under the police, a siren they all follow, or a firecracker rolled into a roadblock. One driver throws the money across the river, and somebody has to be there to catch it.",
+        "This is an early version with a whole week to play: seven nights on seven tables, each with its own river. There is wine on a marble bar, spaghetti in an Italian kitchen and a feather boa in a casino. Most nights you pick one of two jobs. The police learn too. They put down drawing pins, send a helicopter, and on the last night, on the police chief's own desk, an inspector waits where the money was stopped last time. Every drive burns a match, and when the box is empty, the week is over. A setting makes the matches endless."
       ],
       controls: [["A D or arrow keys", "Steer"], ["Space", "Slide"], ["S", "Brake and reverse"], ["Mouse", "Point where to go, left button slides, right button brakes"], ["Gamepad", "Stick steers, A slides, B brakes"], ["E, X or the mouse wheel button", "Do the driver's trick"], ["Q E or LB RB", "Choose who drives"], ["R", "Drive the car once more"], ["Esc", "Pause and settings"]]
     }
