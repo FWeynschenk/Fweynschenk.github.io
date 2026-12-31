@@ -5,6 +5,25 @@ const github = (repo) => ({ "GitHub": `https://github.com/FWeynschenk/${repo}` }
 
 export const games = [
   {
+    title: "Decoy",
+    href: "/decoy/",
+    is3d: true,
+    description: "Getaway game on a crook's tabletop. Drive five toy cars one after another in the same fifteen seconds, and every run you already drove happens again around you. Ram a roadblock with one car so the car with the money gets through. Early version with one job. \n GitHub.",
+    descriptionLinks: github("decoy"),
+    icon: "🚗",
+    play: {
+      text: "Drive all five getaway cars yourself", image: "/decoy/preview.jpg", added: "2026-12-31", tags: ["Action"],
+      min: 1, max: 1, players: "1", device: "Computer with keyboard, mouse or gamepad",
+      seo: "Decoy: getaway game in five cars",
+      about: [
+        "One bank, one boat, fifteen seconds and five cars. The first car has the money and will not make it, because the police have blocked every way over the river. Then the clock goes back to zero. The first car drives again exactly like you drove it, and now you are in the second.",
+        "Ram a roadblock and both cars are wrecks, but the road is open. Or let the police chase you instead. When the first car reaches the place where it was stopped and nobody stops it, it drives on to the boat. Then you get to see the film, with every car you drove in one chase.",
+        "The town is a map on a crook's tabletop, with matchboxes, a coffee cup and a necktie for a river. Fewer cars means a bigger share for everybody. This is an early version with one job, and more are on the way."
+      ],
+      controls: [["A D or arrow keys", "Steer"], ["Space", "Slide"], ["S", "Brake and reverse"], ["Mouse", "Point where to go, left button slides, right button brakes"], ["Gamepad", "Stick steers, A slides, B brakes"], ["R", "Drive the car once more"], ["Esc", "Pause and settings"]]
+    }
+  },
+  {
     title: "Cut",
     href: "/cut/",
     description: "Action game on a stained glass lamp. You are a glass dragonfly that came loose, and everything your slash crosses splits along that line. Choose coloured glass with powers for your wings and light the lamp pane by pane. Early version with one lamp and its boss. \n GitHub.",

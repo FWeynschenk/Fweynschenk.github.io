@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" class="modern">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Decoy: getaway game in five cars - play free</title>
+<meta name="description" content="One bank, one boat, fifteen seconds and five cars. The first car has the money and will not make it, because the police have blocked every way over the river. Then the clock goes back to zero. The first car drives again exactly like you drove it, and now you are in the second. Free in the browser.">
+<link rel="canonical" href="https://flwe.nl/games/decoy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="flwe.nl">
+<meta property="og:title" content="Decoy: getaway game in five cars - play free">
+<meta property="og:description" content="One bank, one boat, fifteen seconds and five cars. The first car has the money and will not make it, because the police have blocked every way over the river. Then the clock goes back to zero. The first car drives again exactly like you drove it, and now you are in the second. Free in the browser.">
+<meta property="og:url" content="https://flwe.nl/games/decoy/">
+<meta property="og:image" content="https://flwe.nl/decoy/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Decoy","url":"https://flwe.nl/decoy/","image":"https://flwe.nl/decoy/preview.jpg","description":"One bank, one boat, fifteen seconds and five cars. The first car has the money and will not make it, because the police have blocked every way over the river. Then the clock goes back to zero. The first car drives again exactly like you drove it, and now you are in the second.","genre":["Action"],"playMode":["SinglePlayer"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":1},"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","datePublished":"2026-12-31","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"},"author":{"@type":"Person","name":"Ferdinand Weynschenk","url":"https://flwe.nl/"}}</script>
+    <meta name="theme-color" content="#f4f5f7" data-for="light" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#101216" data-for="dark" media="(prefers-color-scheme: dark)">
+    <script>
+      // Runs before the page is drawn. Without a saved choice, light or dark follows the system.
+      function applyTheme(theme) {
+        const root = document.documentElement, colors = { light: "#f4f5f7", dark: "#101216", retro: "#0a56ad" };
+        root.className = theme === "retro" ? "retro" : "modern";
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+        else delete root.dataset.theme;
+        for (const m of document.querySelectorAll("meta[name=theme-color]")) m.content = colors[theme] || colors[m.dataset.for];
+      }
+      try { applyTheme(localStorage.getItem("flwe-games-theme")); } catch {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/_astro/games.54f15659.css" />
+<link rel="stylesheet" href="/_astro/games.b986d4a4.css" /><script type="module" src="/_astro/hoisted.30132635.js"></script></head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="name"><a class="logo" href="/games/" aria-label="flwe games"><span>f</span><span>l</span><span>w</span><span>e</span> <b>games</b></a></div>
+        
+        <div class="themes" role="group" aria-label="Theme">
+          <button type="button" data-theme="light" aria-label="Light" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg></button>
+          <button type="button" data-theme="dark" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg></button>
+          <button type="button" data-theme="retro">Retro</button>
+        </div>
+      </header>
+      
+  <main class="game">
+    <nav class="back"><a href="/games/">All games</a></nav>
+    <section class="box intro">
+      <a class="shot" data-play href="/decoy/"><img src="/decoy/preview.jpg" alt="Decoy game" width="1200" height="675"></a>
+      <div class="side">
+        <h1>Decoy</h1>
+        <p>Drive all five getaway cars yourself</p>
+        <a class="btn" data-play href="/decoy/">Play</a>
+        <dl><div><dt>Players</dt><dd>1</dd></div><div><dt>Device</dt><dd>Computer with keyboard, mouse or gamepad</dd></div><div><dt>Category</dt><dd>Action</dd></div><div><dt>Price</dt><dd>Free</dd></div></dl>
+        <a class="source" href="https://github.com/FWeynschenk/decoy" target="_blank" rel="noopener noreferrer">Source code</a>
+      </div>
+    </section>
+    <div class="pair">
+      <section class="box text">
+        <h2>About</h2>
+        <p>One bank, one boat, fifteen seconds and five cars. The first car has the money and will not make it, because the police have blocked every way over the river. Then the clock goes back to zero. The first car drives again exactly like you drove it, and now you are in the second.</p><p>Ram a roadblock and both cars are wrecks, but the road is open. Or let the police chase you instead. When the first car reaches the place where it was stopped and nobody stops it, it drives on to the boat. Then you get to see the film, with every car you drove in one chase.</p><p>The town is a map on a crook&#39;s tabletop, with matchboxes, a coffee cup and a necktie for a river. Fewer cars means a bigger share for everybody. This is an early version with one job, and more are on the way.</p>
+      </section>
+      <section class="box keys">
+        <h2>Controls</h2>
+        <dl><div><dt>A D or arrow keys</dt><dd>Steer</dd></div><div><dt>Space</dt><dd>Slide</dd></div><div><dt>S</dt><dd>Brake and reverse</dd></div><div><dt>Mouse</dt><dd>Point where to go, left button slides, right button brakes</dd></div><div><dt>Gamepad</dt><dd>Stick steers, A slides, B brakes</dd></div><div><dt>R</dt><dd>Drive the car once more</dd></div><div><dt>Esc</dt><dd>Pause and settings</dd></div></dl>
+      </section>
+    </div>
+    <section class="box games">
+      <h2>More games</h2>
+      <ul class="grid">
+        <li>
+            <a href="/games/cut/"><span class="pic"><img src="/cut/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Cut</strong></a>
+            <p>Slash through a stained glass lamp</p>
+          </li><li>
+            <a href="/games/kopstoot/"><span class="pic"><img src="/kopstoot/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Kopstoot</strong></a>
+            <p>Drunken bar fight among friends</p>
+          </li><li>
+            <a href="/games/simoom/"><span class="pic"><img src="/simoom/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Simoom</strong></a>
+            <p>Pop the bubbles before the worm comes</p>
+          </li><li>
+            <a href="/games/wendingen/"><span class="pic"><img src="/wendingen/preview.jpg" alt="" width="320" height="180" loading="lazy"></span><strong>Wendingen</strong></a>
+            <p>Fight up eight towers on the beat</p>
+          </li>
+      </ul>
+    </section>
+  </main>
+
+      <footer>&copy; 2026 Ferdinand Weynschenk <a href="mailto:info@flwe.nl">Contact</a></footer>
+    </div>
+  </body></html>
